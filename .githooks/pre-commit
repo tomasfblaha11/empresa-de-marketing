@@ -1,0 +1,22 @@
+#!/bin/sh
+# Blocks a commit that adds something that looks like a key, token or password, or a .env file.
+# Enable once per clone:  git config core.hooksPath .githooks
+# A false alarm can be skipped with  git commit --no-verify  (only after checking it really is not a secret).
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+bad_files=$(printf '%s\n' "$staged" | grep -E '(^|/)\.env(\..+)?$|\.pem$|\.key$|id_(rsa|ed25519)$' | grep -v '\.env\.example$')
+if [ -n "$bad_files" ]; then
+  echo "Bloqueado: estos archivos no se suben nunca a Git:"; echo "$bad_files"; exit 1
+fi
+
+pattern='AIza[0-9A-Za-z_-]{35}|sk_(live|test)_[0-9A-Za-z]{16,}|ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}|gho_[0-9A-Za-z]{36}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[baprs]-[0-9A-Za-z-]{10,}|sk-[A-Za-z0-9_-]{32,}|sk_[0-9a-f]{40,}|vercel_[0-9A-Za-z]{20,}|npg_[0-9A-Za-z]{12,}|postgres(ql)?://[^:/ ]+:[^@ ]+@'
+hits=$(git diff --cached -U0 -- $staged | grep -E '^\+' | grep -nE "$pattern")
+if [ -n "$hits" ]; then
+  echo "Bloqueado: parece que el commit incluye una clave o contraseña:"
+  echo "$hits" | cut -c1-120
+  echo "Sacala del archivo y usá los secretos del entorno (ver docs/seguridad.md)."
+  exit 1
+fi
+exit 0

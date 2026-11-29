@@ -79,6 +79,7 @@ no se escribe contenido de un cliente directamente en los componentes.
 - `.env*` está en `.gitignore`; solo se versiona `.env.example` sin valores.
 - No instalar paquetes, skills, plugins ni servidores MCP desconocidos sin revisar antes su
   código, licencia, permisos y hooks. Fijar versiones (lockfile, commit de skills).
+- Estado de seguridad y pendientes: `docs/seguridad.md`. Hook anti-claves: `git config core.hooksPath .githooks`.
 
 ## Herramientas de Claude Code en este proyecto
 
