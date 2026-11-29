@@ -1,0 +1,17 @@
+---
+// Photo credits: the CC licences ask for author, source and licence to be visible to visitors.
+import Base from '../layouts/Base.astro';
+import agency from '../data/inmobiliaria.json';
+import creditos from '../data/creditos.json';
+---
+<Base title={`Créditos de fotos | ${agency.nombre}`} description="Autores y licencias de las fotos usadas en el sitio." path="/creditos/">
+  <article class="wrap prose">
+    <h1>Créditos de fotos</h1>
+    <p>Las fotos de ejemplo vienen de Wikimedia Commons, con licencias libres. Fueron recortadas y redimensionadas.</p>
+    <ul>
+      {creditos.map((c) => (
+        <li><a href={c.fuente} rel="noopener">{c.titulo}</a>{c.autor && <> · {c.autor}</>} · <a href={c.licenciaUrl} rel="license noopener">{c.licencia}</a></li>
+      ))}
+    </ul>
+  </article>
+</Base>
