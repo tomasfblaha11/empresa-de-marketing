@@ -13,9 +13,21 @@
     "barrio": "Parque Urquiza",
     "ciudad": "Paraná",
     "descripcion": "Casa de dos plantas en una de las zonas más lindas de la ciudad. Living comedor con salida al jardín, cocina integrada, tres dormitorios (uno en suite) y cochera para dos autos. A pasos del parque y de la costanera.",
-    "caracteristicas": ["Cochera doble", "Jardín con parrilla", "Dormitorio en suite", "Calefacción central", "Apta crédito"],
+    "caracteristicas": [
+      "Cochera doble",
+      "Jardín con parrilla",
+      "Dormitorio en suite",
+      "Calefacción central",
+      "Apta crédito"
+    ],
     "destacada": true,
-    "fotos": ["fachada-a", "living-a", "cocina-a", "dormitorio-a", "jardin-a"],
+    "fotos": [
+      "fachada-a",
+      "living-a",
+      "cocina-a",
+      "dormitorio-a",
+      "jardin-a"
+    ],
     "publicada": "2026-11-20"
   },
   {
@@ -32,9 +44,19 @@
     "barrio": "Centro",
     "ciudad": "Paraná",
     "descripcion": "Luminoso, en piso alto, con balcón corrido y vista abierta hacia el río. Edificio con ascensor y portero eléctrico, a metros de la peatonal. Ideal primera vivienda o inversión para alquilar.",
-    "caracteristicas": ["Balcón con vista", "Ascensor", "Piso alto", "Apto profesional"],
+    "caracteristicas": [
+      "Balcón con vista",
+      "Ascensor",
+      "Piso alto",
+      "Apto profesional"
+    ],
     "destacada": true,
-    "fotos": ["edificio-a", "living-b", "dormitorio-b", "bano-a"],
+    "fotos": [
+      "edificio-a",
+      "living-b",
+      "dormitorio-b",
+      "bano-a"
+    ],
     "publicada": "2026-11-24"
   },
   {
@@ -51,9 +73,20 @@
     "barrio": "Oro Verde",
     "ciudad": "Oro Verde",
     "descripcion": "Para vivir todo el año o para los fines de semana: casa amplia con galería, pileta, quincho y un parque con árboles grandes. A 15 minutos del centro de Paraná por ruta asfaltada.",
-    "caracteristicas": ["Pileta", "Quincho", "Galería", "Parque de 2.500 m²", "Pozo y red de agua"],
+    "caracteristicas": [
+      "Pileta",
+      "Quincho",
+      "Galería",
+      "Parque de 2.500 m²",
+      "Pozo y red de agua"
+    ],
     "destacada": true,
-    "fotos": ["pileta-a", "quinta-a", "living-c", "jardin-b"],
+    "fotos": [
+      "pileta-a",
+      "quinta-a",
+      "living-c",
+      "jardin-b"
+    ],
     "publicada": "2026-11-12"
   },
   {
@@ -70,9 +103,18 @@
     "barrio": "Centro",
     "ciudad": "Paraná",
     "descripcion": "A estrenar, con cocina separada y lavadero. Edificio nuevo con terraza común y parrillero. Cerca de facultades, bancos y paradas de colectivo.",
-    "caracteristicas": ["A estrenar", "Terraza común", "Lavadero", "Acepta mascotas"],
+    "caracteristicas": [
+      "A estrenar",
+      "Terraza común",
+      "Lavadero",
+      "Acepta mascotas"
+    ],
     "destacada": false,
-    "fotos": ["living-d", "cocina-b", "dormitorio-c"],
+    "fotos": [
+      "living-d",
+      "cocina-b",
+      "dormitorio-a"
+    ],
     "publicada": "2026-11-26"
   },
   {
@@ -89,14 +131,24 @@
     "barrio": "Barrio del Parque",
     "ciudad": "Paraná",
     "descripcion": "Casa cómoda en barrio tranquilo, con patio, parrilla y cochera. Living amplio, cocina comedor y tres dormitorios con placares. Contrato a 2 años.",
-    "caracteristicas": ["Cochera", "Patio con parrilla", "Placares", "Barrio tranquilo"],
+    "caracteristicas": [
+      "Cochera",
+      "Patio con parrilla",
+      "Placares",
+      "Barrio tranquilo"
+    ],
     "destacada": true,
-    "fotos": ["fachada-b", "living-a", "cocina-a", "jardin-a"],
+    "fotos": [
+      "jardin-a",
+      "living-a",
+      "cocina-a",
+      "dormitorio-b"
+    ],
     "publicada": "2026-11-18"
   },
   {
-    "id": "terreno-san-benito-600-m2",
-    "titulo": "Terreno de 600 m² en San Benito, listo para construir",
+    "id": "terreno-villa-urquiza-600-m2",
+    "titulo": "Terreno de 600 m² en Villa Urquiza, a metros del río",
     "operacion": "venta",
     "tipo": "terreno",
     "precio": 28000,
@@ -105,12 +157,20 @@
     "banos": 0,
     "m2Cubiertos": 0,
     "m2Terreno": 600,
-    "barrio": "San Benito",
-    "ciudad": "San Benito",
-    "descripcion": "Lote de 15 x 40 m con luz, agua y calle mejorada. Zona residencial en crecimiento, a minutos de Paraná. Escritura inmediata.",
-    "caracteristicas": ["15 x 40 m", "Luz y agua", "Escritura inmediata", "Financiación"],
+    "barrio": "Villa Urquiza",
+    "ciudad": "Villa Urquiza",
+    "descripcion": "Lote de 15 x 40 m con luz, agua y calle mejorada, a una cuadra de la costa. Zona residencial en crecimiento, a 25 minutos de Paraná. Escritura inmediata.",
+    "caracteristicas": [
+      "15 x 40 m",
+      "Luz y agua",
+      "Escritura inmediata",
+      "Financiación"
+    ],
     "destacada": false,
-    "fotos": ["terreno-a", "jardin-b"],
+    "fotos": [
+      "costanera-a",
+      "vista-a"
+    ],
     "publicada": "2026-10-30"
   },
   {
@@ -126,9 +186,19 @@
     "barrio": "Thompson",
     "ciudad": "Paraná",
     "descripcion": "PH al frente, sin expensas, totalmente reciclado: pisos nuevos, cocina a medida y baño completo. Patio con lavadero y terraza propia con vista a la ciudad.",
-    "caracteristicas": ["Sin expensas", "Terraza propia", "Reciclado a nuevo", "Al frente"],
+    "caracteristicas": [
+      "Sin expensas",
+      "Terraza propia",
+      "Reciclado a nuevo",
+      "Al frente"
+    ],
     "destacada": true,
-    "fotos": ["fachada-c", "living-b", "cocina-b", "vista-a"],
+    "fotos": [
+      "living-b",
+      "cocina-b",
+      "dormitorio-a",
+      "bano-a"
+    ],
     "publicada": "2026-11-08"
   },
   {
@@ -144,9 +214,15 @@
     "barrio": "Centro",
     "ciudad": "Paraná",
     "descripcion": "Local con vidriera de 6 metros sobre la peatonal, entrepiso para depósito y baño. Excelente circulación de gente todo el año.",
-    "caracteristicas": ["Vidriera de 6 m", "Entrepiso", "Alta circulación"],
+    "caracteristicas": [
+      "Vidriera de 6 m",
+      "Entrepiso",
+      "Alta circulación"
+    ],
     "destacada": false,
-    "fotos": ["local-a", "living-d"],
+    "fotos": [
+      "local-a"
+    ],
     "publicada": "2026-11-02"
   },
   {
@@ -163,9 +239,19 @@
     "barrio": "Bajada Grande",
     "ciudad": "Paraná",
     "descripcion": "Casa sobre la barranca, con deck de madera y una vista al río Paraná que no se repite. Dos dormitorios, estudio y un living con ventanales de piso a techo.",
-    "caracteristicas": ["Vista al río", "Deck", "Estudio", "Ventanales"],
+    "caracteristicas": [
+      "Vista al río",
+      "Deck",
+      "Estudio",
+      "Ventanales"
+    ],
     "destacada": true,
-    "fotos": ["vista-a", "fachada-a", "living-c", "dormitorio-a"],
+    "fotos": [
+      "vista-a",
+      "living-c",
+      "dormitorio-a",
+      "bano-a"
+    ],
     "publicada": "2026-11-27"
   },
   {
@@ -182,9 +268,17 @@
     "barrio": "Las Rosas",
     "ciudad": "Paraná",
     "descripcion": "Planta baja con patio propio, cochera cubierta y dos dormitorios con placares. Cerca de escuelas y del supermercado.",
-    "caracteristicas": ["Cochera cubierta", "Patio propio", "Placares"],
+    "caracteristicas": [
+      "Cochera cubierta",
+      "Patio propio",
+      "Placares"
+    ],
     "destacada": false,
-    "fotos": ["edificio-a", "dormitorio-b", "cocina-a"],
+    "fotos": [
+      "edificio-a",
+      "dormitorio-b",
+      "cocina-a"
+    ],
     "publicada": "2026-11-15"
   }
 ]
