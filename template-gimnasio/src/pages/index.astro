@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Timetable from '../components/Timetable.astro';
+import Spaces from '../components/Spaces.astro';
+import Plans from '../components/Plans.astro';
+import Visit from '../components/Visit.astro';
+import { gym, actividades } from '../lib/gym';
+import { foto } from '../lib/photos';
+const og = await foto('hero', 1200, 630);
+const lista = actividades.map((a) => a.nombre.toLowerCase()).join(', ');
+---
+<Base title={`${gym.nombre} | Gimnasio en ${gym.ciudad}`} description={`Gimnasio en ${gym.barrio}, ${gym.ciudad}. Musculación y clases de ${lista}. Horarios, precios y primera clase gratis.`} image={og.src}>
+  <Hero />
+  <Timetable />
+  <Spaces />
+  <Plans />
+  <Visit />
+</Base>

@@ -1,0 +1,21 @@
+---
+import espacios from '../data/espacios.json';
+import { foto } from '../lib/photos';
+const items = await Promise.all(espacios.map(async (e, i) => ({ ...e, img: await foto(e.foto, i < 2 ? 1000 : 720, i < 2 ? 688 : 540) })));
+---
+<section id="espacios" class="section" aria-labelledby="espacios-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="espacios-title">El gimnasio por dentro</h2>
+      <p class="lead">Así es cada espacio, para que sepas con qué te vas a encontrar antes de venir.</p>
+    </div>
+    <div class="spaces">
+      {items.map((e) => (
+        <figure class="space" style="margin:0">
+          <img src={e.img.src} width={e.img.width} height={e.img.height} alt={e.titulo} loading="lazy" decoding="async" />
+          <figcaption><h3>{e.titulo}</h3><p>{e.texto}</p></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

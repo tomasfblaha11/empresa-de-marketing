@@ -1,0 +1,145 @@
+---
+// The week's classes. Desktop: a grid with days as columns and start times as rows. Phones: one day
+// at a time with tabs. Every class is a button that opens the activity's details; chips filter by activity.
+import { horario, actividades, actividad, diasConClases, horas, DIAS, DIAS_CORTOS, hora, INTENSIDAD } from '../lib/gym';
+const slotLabel = (c: { dia: number; hora: string; act: string; profe: string }) => `${actividad(c.act).nombre}, ${DIAS[c.dia].toLowerCase()} a las ${hora(c.hora)}, con ${c.profe}`;
+---
+<section id="clases" class="section timetable" aria-labelledby="clases-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="clases-title">Clases de la semana</h2>
+      <p class="lead">Tocá una clase para ver de qué se trata, quién la da y qué traer. Si querés ver una sola actividad, elegila acá abajo.</p>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filtrar por actividad">
+      <button type="button" class="chip chip-all" aria-pressed="true" data-filter="">Todas</button>
+      {actividades.map((a) => (
+        <button type="button" class="chip" data-color={a.color} aria-pressed="false" data-filter={a.id}><span class="plate"></span>{a.nombre}</button>
+      ))}
+    </div>
+
+    <div class="week" style={`--days:${diasConClases.length}`} data-week>
+      <span></span>
+      {diasConClases.map((d) => <p class="week-day" data-day={d}>{DIAS[d]}</p>)}
+      {horas.map((h) => (
+        <>
+          <p class="week-time">{hora(h)}</p>
+          {diasConClases.map((d) => {
+            const c = horario.find((x) => x.dia === d && x.hora === h);
+            if (!c) return <span class="week-cell"></span>;
+            const a = actividad(c.act);
+            return (
+              <div class="week-cell">
+                <button type="button" class="slot" data-color={a.color} data-act={a.id} data-dia={d} data-hora={c.hora} data-profe={c.profe} aria-label={slotLabel(c)}>
+                  <strong>{a.nombre}</strong><span>{c.profe}</span>
+                </button>
+              </div>
+            );
+          })}
+        </>
+      ))}
+    </div>
+
+    <div class="days-tabs" role="tablist" aria-label="Día">
+      {diasConClases.map((d, i) => (
+        <button type="button" role="tab" class="day-tab" id={`tab-${d}`} aria-controls={`dia-${d}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={d}>{DIAS_CORTOS[d]}</button>
+      ))}
+    </div>
+    <div class="day-lists">
+      {diasConClases.map((d, i) => (
+        <ol class="day-list" id={`dia-${d}`} role="tabpanel" aria-labelledby={`tab-${d}`} hidden={i !== 0}>
+          {horario.filter((c) => c.dia === d).map((c) => {
+            const a = actividad(c.act);
+            return (
+              <li>
+                <button type="button" class="slot" data-color={a.color} data-act={a.id} data-dia={d} data-hora={c.hora} data-profe={c.profe} aria-label={slotLabel(c)}>
+                  <time>{hora(c.hora)}</time><strong>{a.nombre}</strong><span>{c.profe} · {a.lugar}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      ))}
+    </div>
+
+    <div class="acts">
+      {actividades.map((a) => (
+        <article class="act" data-color={a.color} id={`actividad-${a.id}`}>
+          <h3><span class="plate"></span>{a.nombre}</h3>
+          <p>{a.descripcion}</p>
+          <p class="facts">{a.duracion} minutos. Intensidad {INTENSIDAD[a.intensidad].toLowerCase()}. En {a.lugar.toLowerCase()}.</p>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="act-dialog" data-dialog aria-labelledby="dlg-title">
+    <div class="bar"></div>
+    <button type="button" class="close" data-close aria-label="Cerrar">✕</button>
+    <div class="body">
+      <h2 id="dlg-title" data-d-title></h2>
+      <p class="when" data-d-when></p>
+      <p data-d-desc></p>
+      <dl>
+        <dt>Dura</dt><dd data-d-dur></dd>
+        <dt>Intensidad</dt><dd data-d-int></dd>
+        <dt>Dónde</dt><dd data-d-where></dd>
+        <dt>Cupo</dt><dd data-d-cupo></dd>
+        <dt>Qué traer</dt><dd data-d-bring></dd>
+      </dl>
+      <a class="btn" data-d-wa rel="noopener" target="_blank">Reservar por WhatsApp</a>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import { actividad, DIAS, hora, INTENSIDAD, waLink, ahoraEnArgentina } from '../lib/gym';
+
+  const root = document.getElementById('clases')!;
+  const slots = [...root.querySelectorAll<HTMLButtonElement>('.slot')];
+
+  // Filter chips: one activity at a time, or all.
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter!;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    slots.forEach((s) => s.classList.toggle('is-dim', Boolean(f) && s.dataset.act !== f));
+  }));
+
+  // Phone tabs, with arrow keys between days.
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.day-tab')];
+  function pick(tab: HTMLButtonElement) {
+    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(`dia-${t.dataset.tab}`)!.hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+    });
+  });
+  // Start on today (in Argentina) when it has classes, and mark it in the grid.
+  const { dia } = ahoraEnArgentina();
+  const todayTab = tabs.find((t) => Number(t.dataset.tab) === dia);
+  if (todayTab) pick(todayTab);
+  root.querySelector(`.week-day[data-day="${dia}"]`)?.classList.add('is-today');
+
+  // Details dialog.
+  const dlg = root.querySelector<HTMLDialogElement>('[data-dialog]')!;
+  const set = (k: string, v: string) => { dlg.querySelector<HTMLElement>(`[data-d-${k}]`)!.textContent = v; };
+  root.addEventListener('click', (e) => {
+    const s = (e.target as HTMLElement).closest<HTMLButtonElement>('.slot');
+    if (!s) return;
+    const a = actividad(s.dataset.act!);
+    const cuando = `${DIAS[Number(s.dataset.dia)]} a las ${hora(s.dataset.hora!)}, con ${s.dataset.profe}`;
+    dlg.dataset.color = a.color;
+    set('title', a.nombre); set('when', cuando); set('desc', a.descripcion);
+    set('dur', `${a.duracion} minutos`); set('int', INTENSIDAD[a.intensidad]); set('where', a.lugar);
+    set('cupo', `${a.cupo} personas`); set('bring', a.traer);
+    dlg.querySelector<HTMLAnchorElement>('[data-d-wa]')!.href = waLink(`Hola, quiero ir a ${a.nombre} el ${DIAS[Number(s.dataset.dia)].toLowerCase()} a las ${hora(s.dataset.hora!)}. ¿Hay lugar?`);
+    dlg.showModal();
+  });
+  dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

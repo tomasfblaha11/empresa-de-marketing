@@ -1,0 +1,218 @@
+[
+ {
+  "dia": 1,
+  "hora": "07:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 1,
+  "hora": "08:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 1,
+  "hora": "09:30",
+  "act": "pilates",
+  "profe": "Vero"
+ },
+ {
+  "dia": 1,
+  "hora": "18:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 1,
+  "hora": "19:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 1,
+  "hora": "20:00",
+  "act": "boxeo",
+  "profe": "Nico"
+ },
+ {
+  "dia": 1,
+  "hora": "21:00",
+  "act": "funcional",
+  "profe": "Juan"
+ },
+ {
+  "dia": 2,
+  "hora": "07:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 2,
+  "hora": "08:30",
+  "act": "pilates",
+  "profe": "Vero"
+ },
+ {
+  "dia": 2,
+  "hora": "10:00",
+  "act": "yoga",
+  "profe": "Ana"
+ },
+ {
+  "dia": 2,
+  "hora": "18:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 2,
+  "hora": "19:00",
+  "act": "yoga",
+  "profe": "Ana"
+ },
+ {
+  "dia": 2,
+  "hora": "20:00",
+  "act": "ritmos",
+  "profe": "Meli"
+ },
+ {
+  "dia": 2,
+  "hora": "21:00",
+  "act": "funcional",
+  "profe": "Juan"
+ },
+ {
+  "dia": 3,
+  "hora": "07:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 3,
+  "hora": "08:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 3,
+  "hora": "09:30",
+  "act": "pilates",
+  "profe": "Vero"
+ },
+ {
+  "dia": 3,
+  "hora": "18:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 3,
+  "hora": "19:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 3,
+  "hora": "20:00",
+  "act": "boxeo",
+  "profe": "Nico"
+ },
+ {
+  "dia": 3,
+  "hora": "21:00",
+  "act": "funcional",
+  "profe": "Juan"
+ },
+ {
+  "dia": 4,
+  "hora": "07:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 4,
+  "hora": "08:30",
+  "act": "pilates",
+  "profe": "Vero"
+ },
+ {
+  "dia": 4,
+  "hora": "10:00",
+  "act": "yoga",
+  "profe": "Ana"
+ },
+ {
+  "dia": 4,
+  "hora": "18:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 4,
+  "hora": "19:00",
+  "act": "yoga",
+  "profe": "Ana"
+ },
+ {
+  "dia": 4,
+  "hora": "20:00",
+  "act": "ritmos",
+  "profe": "Meli"
+ },
+ {
+  "dia": 4,
+  "hora": "21:00",
+  "act": "funcional",
+  "profe": "Juan"
+ },
+ {
+  "dia": 5,
+  "hora": "07:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 5,
+  "hora": "08:00",
+  "act": "spinning",
+  "profe": "Caro"
+ },
+ {
+  "dia": 5,
+  "hora": "09:30",
+  "act": "pilates",
+  "profe": "Vero"
+ },
+ {
+  "dia": 5,
+  "hora": "18:00",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 5,
+  "hora": "19:00",
+  "act": "ritmos",
+  "profe": "Meli"
+ },
+ {
+  "dia": 5,
+  "hora": "20:00",
+  "act": "boxeo",
+  "profe": "Nico"
+ },
+ {
+  "dia": 6,
+  "hora": "09:30",
+  "act": "funcional",
+  "profe": "Lucas"
+ },
+ {
+  "dia": 6,
+  "hora": "11:00",
+  "act": "yoga",
+  "profe": "Ana"
+ }
+]

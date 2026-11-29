@@ -1,0 +1,32 @@
+---
+import { gym, apertura, DIAS, hora, waLink } from '../lib/gym';
+const orden = [1, 2, 3, 4, 5, 6, 0];
+---
+<section id="visitanos" class="section" style="padding-top:0" aria-labelledby="visitanos-title">
+  <div class="wrap visit">
+    <div>
+      <h2 id="visitanos-title">Vení a conocernos</h2>
+      <address>{gym.direccion}<br />{gym.barrio}, {gym.ciudad}</address>
+      <p class="about">{gym.nosotros}</p>
+      <div class="visit-actions">
+        <a class="btn" href={waLink('Hola, quiero ir a conocer el gimnasio.')} rel="noopener" target="_blank">Escribinos por WhatsApp</a>
+        <a class="btn btn-line" href={gym.mapa} rel="noopener" target="_blank">Cómo llegar</a>
+      </div>
+      {gym.instagram && <p style="margin-top:18px">Instagram: <a href={`https://www.instagram.com/${gym.instagram}/`} rel="noopener" target="_blank">@{gym.instagram}</a></p>}
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">Horario del gimnasio</h3>
+      <dl class="hours" data-hours>
+        {orden.map((d) => {
+          const h = apertura[String(d)];
+          return <><dt data-d={d}>{DIAS[d]}</dt><dd data-d={d}>{h ? `${hora(h[0]).replace(' h', '')} a ${hora(h[1])}` : 'Cerrado'}</dd></>;
+        })}
+      </dl>
+    </div>
+  </div>
+</section>
+<script>
+  import { ahoraEnArgentina } from '../lib/gym';
+  const { dia } = ahoraEnArgentina();
+  document.querySelectorAll(`[data-hours] [data-d="${dia}"]`).forEach((el) => el.classList.add('is-today'));
+</script>

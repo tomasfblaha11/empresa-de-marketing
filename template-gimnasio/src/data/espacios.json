@@ -1,0 +1,8 @@
+[
+  { "id": "musculacion", "titulo": "Sala de musculación", "texto": "Máquinas guiadas, rack de sentadillas, mancuernas hasta 40 kg y discos olímpicos. Siempre hay un profe en la sala para armarte la rutina.", "foto": "musculacion" },
+  { "id": "funcional", "titulo": "Box funcional", "texto": "Piso de goma, kettlebells, sogas, cajones y barras. Acá se dan las clases de funcional.", "foto": "funcional" },
+  { "id": "spinning", "titulo": "Sala de spinning", "texto": "Dieciséis bicis regulables, ventiladores y luces bajas para las clases de la noche.", "foto": "spinning" },
+  { "id": "salon", "titulo": "Salón", "texto": "Espejos y piso de madera para yoga, pilates y ritmos. Las colchonetas y los elementos los ponemos nosotros.", "foto": "salon" },
+  { "id": "boxeo", "titulo": "Zona de bolsas", "texto": "Seis bolsas pesadas y espacio para trabajar con el profe. Guantes en préstamo para las primeras clases.", "foto": "boxeo" },
+  { "id": "vestuarios", "titulo": "Vestuarios", "texto": "Duchas con agua caliente y lockers con candado propio.", "foto": "vestuarios" }
+]

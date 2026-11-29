@@ -1,0 +1,11 @@
+---
+import { gym } from '../lib/gym';
+import Logo from './Logo.astro';
+const base = import.meta.env.BASE_URL;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href={base}><Logo light /><span>{gym.nombre}</span></a>
+    <p>{gym.direccion} · <a href={`${base}privacidad/`}>Privacidad</a> · <a href={`${base}creditos/`}>Créditos de fotos</a></p>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { gym } from '../lib/gym';
+---
+<Base title={`Privacidad | ${gym.nombre}`} description="Cómo tratamos tus datos." path="/privacidad/">
+  <article class="wrap prose">
+    <h1>Privacidad</h1>
+    <p>Este sitio no usa cookies de seguimiento ni herramientas de publicidad. No guardamos datos de las visitas.</p>
+    <h2 style="font-size:2rem">Cuando nos escribís</h2>
+    <p>Si nos contactás por WhatsApp, teléfono o email, usamos tus datos solo para responderte. No los vendemos ni los compartimos con terceros.</p>
+    <h2 style="font-size:2rem">Tus derechos</h2>
+    <p>Podés pedirnos ver, corregir o borrar tus datos escribiendo a <a href={`mailto:${gym.email}`}>{gym.email}</a>, según la Ley 25.326 de Protección de Datos Personales.</p>
+  </article>
+</Base>

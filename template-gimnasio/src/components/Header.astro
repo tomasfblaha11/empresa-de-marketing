@@ -1,0 +1,17 @@
+---
+import { gym, waLink } from '../lib/gym';
+import Logo from './Logo.astro';
+const base = import.meta.env.BASE_URL;
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={base}><Logo /><span>{gym.nombre}</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href={`${base}#clases`}>Clases</a>
+      <a href={`${base}#espacios`}>Espacios</a>
+      <a href={`${base}#planes`}>Planes</a>
+      <a href={`${base}#visitanos`}>Cómo llegar</a>
+      <a class="btn" href={waLink('Hola, quiero hacer una consulta.')} rel="noopener" target="_blank">WhatsApp</a>
+    </nav>
+  </div>
+</header>

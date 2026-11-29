@@ -1,0 +1,27 @@
+{
+  "nombre": "Tacurú Entrenamiento",
+  "corto": "Tacurú",
+  "slogan": "Musculación, clases y profes que te conocen por tu nombre. En el barrio, a dos cuadras de la plaza.",
+  "ciudad": "Paraná",
+  "provincia": "Entre Ríos",
+  "barrio": "Barrio del Parque",
+  "direccion": "Calle de ejemplo 1234, Paraná",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Paran%C3%A1%2C%20Entre%20R%C3%ADos",
+  "siteUrl": "https://tacuru-entrenamiento.example.com",
+  "demo": true,
+  "whatsapp": "5493430000000",
+  "telefono": "+54 343 400-0000",
+  "email": "hola@tacuru.example.com",
+  "instagram": "tacuru.entrenamiento",
+  "apertura": {
+    "1": ["07:00", "22:30"],
+    "2": ["07:00", "22:30"],
+    "3": ["07:00", "22:30"],
+    "4": ["07:00", "22:30"],
+    "5": ["07:00", "22:00"],
+    "6": ["09:00", "13:00"],
+    "0": null
+  },
+  "primeraClase": "La primera clase es gratis. Escribinos y te guardamos un lugar.",
+  "nosotros": "Abrimos en 2009 en un galpón del barrio y fuimos creciendo con la gente que entrena acá. Somos un gimnasio chico a propósito: los profes te arman la rutina, te corrigen la técnica y se acuerdan de cómo te fue la semana pasada."
+}

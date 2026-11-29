@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { gym } from '../lib/gym';
+import creditosRaw from '../data/creditos.json';
+type Credito = { titulo: string; autor: string; licencia: string; licenciaUrl: string; fuente: string };
+const creditos = creditosRaw as Credito[];
+---
+<Base title={`Créditos de fotos | ${gym.nombre}`} description="Autores y licencias de las fotos del sitio." path="/creditos/">
+  <article class="wrap prose">
+    <h1>Créditos de fotos</h1>
+    <p>Las fotos de ejemplo vienen de Wikimedia Commons, con licencias libres. Fueron recortadas y redimensionadas.</p>
+    <ul>
+      {creditos.map((c) => <li><a href={c.fuente} rel="noopener">{c.titulo}</a>{c.autor && <>, de {c.autor}</>}. <a href={c.licenciaUrl} rel="license noopener">{c.licencia}</a></li>)}
+    </ul>
+  </article>
+</Base>

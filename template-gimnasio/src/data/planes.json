@@ -1,0 +1,5 @@
+[
+  { "id": "musculacion", "nombre": "Musculación", "precio": 28000, "detalle": "Sala de musculación libre, de lunes a sábado, con rutina armada por el profe.", "incluye": ["Rutina personalizada", "Seguimiento cada mes"] },
+  { "id": "clases", "nombre": "Clases", "precio": 26000, "detalle": "Dos clases por semana, de la actividad que quieras.", "incluye": ["Cualquier actividad de la grilla", "Tres por semana: $ 32.000"] },
+  { "id": "pase-libre", "nombre": "Pase libre", "precio": 38000, "detalle": "Musculación y todas las clases que quieras, sin límite.", "incluye": ["Todo el gimnasio", "Una clase de prueba para un amigo por mes"], "destacado": true }
+]
