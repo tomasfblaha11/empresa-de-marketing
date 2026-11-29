@@ -6,12 +6,13 @@ import Listing from '../components/Listing.astro';
 import About from '../components/About.astro';
 import agency from '../data/inmobiliaria.json';
 import { propiedades } from '../lib/photos';
+import { t } from '../i18n';
 
 const all = await propiedades();
 const featured = all.filter((p) => p.destacada);
-const barrios = [...new Set(all.map((p) => p.barrio))].sort((a, b) => a.localeCompare(b, 'es'));
+const barrios = [...new Set(all.map((p) => p.barrio))].sort((a, b) => a.localeCompare(b, t.htmlLang));
 ---
-<Base title={`${agency.nombre} | Inmobiliaria en ${agency.ciudad}`} description={`${agency.slogan}. Fotos, metros y precio de cada propiedad. Tasaciones sin cargo.`} image={featured[0]?.img[0]?.lg}>
+<Base title={t.homeTitle(agency.nombre, agency.ciudad)} description={t.homeDesc(agency.slogan)} image={featured[0]?.img[0]?.lg}>
   <Hero barrios={barrios} />
   <Wheel items={featured} />
   <Listing items={all} barrios={barrios} />

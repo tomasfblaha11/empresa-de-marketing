@@ -3,11 +3,12 @@
 import Base from '../layouts/Base.astro';
 import agency from '../data/inmobiliaria.json';
 import creditos from '../data/creditos.json';
+import { t } from '../i18n';
 ---
-<Base title={`Créditos de fotos | ${agency.nombre}`} description="Autores y licencias de las fotos usadas en el sitio." path="/creditos/">
+<Base title={`${t.credits.title} | ${agency.nombre}`} description={t.credits.desc} path="/creditos/">
   <article class="wrap prose">
-    <h1>Créditos de fotos</h1>
-    <p>Las fotos de ejemplo vienen de Wikimedia Commons, con licencias libres. Fueron recortadas y redimensionadas.</p>
+    <h1>{t.credits.title}</h1>
+    <p>{t.credits.text}</p>
     <ul>
       {creditos.map((c) => (
         <li><a href={c.fuente} rel="noopener">{c.titulo}</a>{c.autor && <> · {c.autor}</>} · <a href={c.licenciaUrl} rel="license noopener">{c.licencia}</a></li>

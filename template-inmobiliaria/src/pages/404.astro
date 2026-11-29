@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import agency from '../data/inmobiliaria.json';
+import { t } from '../i18n';
 const base = import.meta.env.BASE_URL;
 ---
-<Base title={`Página no encontrada | ${agency.nombre}`} description="La página que buscás no existe." path="/404/" noindex>
+<Base title={`${t.notFound.title} | ${agency.nombre}`} description={t.notFound.desc} path="/404/" noindex>
   <div class="wrap prose">
-    <h1>No encontramos esta página</h1>
-    <p>Puede que la propiedad ya no esté publicada.</p>
-    <p><a class="btn" href={`${base}#propiedades`}>Ver todas las propiedades</a></p>
+    <h1>{t.notFound.h1}</h1>
+    <p>{t.notFound.text}</p>
+    <p><a class="btn" href={`${base}#propiedades`}>{t.notFound.cta}</a></p>
   </div>
 </Base>

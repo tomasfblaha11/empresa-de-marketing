@@ -1,0 +1,25 @@
+{
+  "idioma": "en",
+  "nombre": "Riverstone Property",
+  "slogan": "Homes, sections and lifestyle blocks in Whanganui and the river valley",
+  "ciudad": "Whanganui",
+  "siteUrl": "https://riverstone-property.example.com",
+  "demo": true,
+  "objetivos": [
+    { "titulo": "Honest appraisals", "texto": "We tell you what your home is worth and why, within 48 hours and with no obligation." },
+    { "titulo": "Everything up front", "texto": "Real photos, floor area, land size and condition for every listing. No surprises at the open home." },
+    { "titulo": "With you to settlement", "texto": "One agent looks after you from the first viewing to the day you get the keys." }
+  ],
+  "nosotros": "We're a family-owned agency based in Whanganui. We live in the suburbs we sell in, and we'd rather show you fewer homes that are the right fit than waste your Saturday.",
+  "telefono": "+64 6 000 0000",
+  "whatsapp": "",
+  "email": "hello@riverstone-property.example.com",
+  "direccion": "Whanganui",
+  "horario": "Mon–Fri 8:30am–5pm · Sat 9am–12pm",
+  "matricula": "Licensed REAA 2008 (sample licence)",
+  "ciudadBase": "Whanganui",
+  "monedas": { "venta": "NZD", "alquiler": "NZD" },
+  "alquilerPeriodo": "semana",
+  "direccionSchema": { "localidad": "Whanganui", "region": "Manawatū-Whanganui", "pais": "NZ" },
+  "horarioSchema": ["Mo-Fr 08:30-17:00", "Sa 09:00-12:00"]
+}

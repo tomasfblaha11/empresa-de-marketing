@@ -5,6 +5,7 @@
 import type { Propiedad } from '../lib/types';
 import { TIPOS } from '../lib/types';
 import { cardHTML } from '../lib/render';
+import { t } from '../i18n';
 
 interface Props { items: Propiedad[]; barrios: string[] }
 const { items, barrios } = Astro.props;
@@ -12,46 +13,46 @@ const base = import.meta.env.BASE_URL;
 ---
 <section id="propiedades" class="section" aria-labelledby="propiedades-title">
   <div class="wrap section-head">
-    <h2 id="propiedades-title">Todas las propiedades</h2>
-    <p>Filtrá por lo que necesitás. Cada propiedad tiene fotos, metros y precio a la vista.</p>
+    <h2 id="propiedades-title">{t.listing.title}</h2>
+    <p>{t.listing.lead}</p>
   </div>
 
   <div class="filters">
     <div class="wrap">
-      <form data-filters aria-label="Filtros de búsqueda">
+      <form data-filters aria-label={t.listing.filters}>
         <fieldset class="seg">
-          <legend>Operación</legend>
-          <label><input type="radio" name="op" value="" checked /><span>Todas</span></label>
-          <label><input type="radio" name="op" value="venta" /><span>Comprar</span></label>
-          <label><input type="radio" name="op" value="alquiler" /><span>Alquilar</span></label>
+          <legend>{t.search.legend}</legend>
+          <label><input type="radio" name="op" value="" checked /><span>{t.search.all}</span></label>
+          <label><input type="radio" name="op" value="venta" /><span>{t.search.buy}</span></label>
+          <label><input type="radio" name="op" value="alquiler" /><span>{t.search.rent}</span></label>
         </fieldset>
-        <label class="field">Tipo
+        <label class="field">{t.search.type}
           <select name="tipo">
-            <option value="">Todos</option>
+            <option value="">{t.search.allTypes}</option>
             {Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}
           </select>
         </label>
-        <label class="field">Dormitorios
+        <label class="field">{t.listing.beds}
           <select name="dorm">
-            <option value="">Cualquiera</option>
-            {[1, 2, 3, 4].map((n) => <option value={n}>{n} o más</option>)}
+            <option value="">{t.listing.anyBeds}</option>
+            {[1, 2, 3, 4].map((n) => <option value={n}>{t.listing.bedsMin(n)}</option>)}
           </select>
         </label>
-        <label class="field">Barrio o localidad
+        <label class="field">{t.search.area}
           <select name="barrio">
-            <option value="">Todos</option>
+            <option value="">{t.search.allAreas}</option>
             {barrios.map((b) => <option value={b}>{b}</option>)}
           </select>
         </label>
-        <label class="field"><span data-max-label>Precio hasta</span>
-          <input name="max" type="number" inputmode="numeric" min="0" step="1000" placeholder="Elegí comprar o alquilar" disabled />
+        <label class="field"><span data-max-label>{t.listing.price}</span>
+          <input name="max" type="number" inputmode="numeric" min="0" step="1000" placeholder={t.listing.pickOp} disabled />
         </label>
-        <label class="field">Ordenar
+        <label class="field">{t.listing.sort}
           <select name="orden">
-            <option value="recientes">Más recientes</option>
-            <option value="precio-asc">Menor precio</option>
-            <option value="precio-desc">Mayor precio</option>
-            <option value="m2">Más metros</option>
+            <option value="recientes">{t.listing.newest}</option>
+            <option value="precio-asc">{t.listing.cheapest}</option>
+            <option value="precio-desc">{t.listing.dearest}</option>
+            <option value="m2">{t.listing.biggest}</option>
           </select>
         </label>
       </form>
@@ -60,13 +61,13 @@ const base = import.meta.env.BASE_URL;
 
   <div class="wrap">
     <div class="filters-meta">
-      <p aria-live="polite"><strong data-count>{items.length}</strong> <span data-count-label>propiedades</span></p>
-      <button type="button" class="link-btn" data-clear>Limpiar filtros</button>
+      <p aria-live="polite"><strong data-count>{items.length}</strong> <span data-count-label>{items.length === 1 ? t.listing.one : t.listing.many}</span></p>
+      <button type="button" class="link-btn" data-clear>{t.listing.clear}</button>
     </div>
     <div class="grid" data-grid set:html={items.map((p) => cardHTML(p, base)).join('')} />
     <div class="empty" data-empty hidden>
-      <p><strong>No encontramos propiedades con esos filtros.</strong></p>
-      <p class="muted">Probá con otro barrio o un precio más alto, o escribinos y te avisamos cuando entre algo así.</p>
+      <p><strong>{t.listing.emptyTitle}</strong></p>
+      <p class="muted">{t.listing.emptyText}</p>
     </div>
   </div>
 </section>
@@ -75,6 +76,7 @@ const base = import.meta.env.BASE_URL;
   import { list } from '../lib/store';
   import { cardHTML } from '../lib/render';
   import type { Propiedad } from '../lib/types';
+  import { t } from '../i18n';
 
   const form = document.querySelector<HTMLFormElement>('[data-filters]');
   const grid = document.querySelector<HTMLElement>('[data-grid]');
@@ -133,12 +135,12 @@ const base = import.meta.env.BASE_URL;
     const f = read();
     const max = form!.elements.namedItem('max') as HTMLInputElement;
     max.disabled = !f.op;
-    form!.querySelector('[data-max-label]')!.textContent = f.op === 'venta' ? 'Precio hasta (US$)' : f.op === 'alquiler' ? 'Alquiler hasta ($/mes)' : 'Precio hasta';
-    max.placeholder = f.op ? 'Sin límite' : 'Elegí comprar o alquilar';
+    form!.querySelector('[data-max-label]')!.textContent = f.op === 'venta' ? t.listing.priceBuy : f.op === 'alquiler' ? t.listing.priceRent : t.listing.price;
+    max.placeholder = f.op ? t.listing.noLimit : t.listing.pickOp;
     const found = all.filter((p) => matches(p, f)).sort(sorters[f.orden] ?? sorters.recientes);
     grid!.innerHTML = found.map((p) => cardHTML(p, base)).join('');
     document.querySelector('[data-count]')!.textContent = String(found.length);
-    document.querySelector('[data-count-label]')!.textContent = found.length === 1 ? 'propiedad' : 'propiedades';
+    document.querySelector('[data-count-label]')!.textContent = found.length === 1 ? t.listing.one : t.listing.many;
     (document.querySelector('[data-empty]') as HTMLElement).hidden = found.length > 0;
     reveal();
     if (updateUrl) {
@@ -153,7 +155,7 @@ const base = import.meta.env.BASE_URL;
   const known = new Set(all.map((p) => p.barrio));
   document.querySelectorAll<HTMLSelectElement>('select[name="barrio"]').forEach((sel) => {
     const have = new Set([...sel.options].map((o) => o.value));
-    [...known].filter((b) => !have.has(b)).sort((a, b) => a.localeCompare(b, 'es')).forEach((b) => sel.add(new Option(b, b)));
+    [...known].filter((b) => !have.has(b)).sort((a, b) => a.localeCompare(b, t.htmlLang)).forEach((b) => sel.add(new Option(b, b)));
   });
 
   if (form && grid) {

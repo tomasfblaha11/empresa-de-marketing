@@ -1,6 +1,7 @@
 ---
 import agency from '../data/inmobiliaria.json';
 import Logo from './Logo.astro';
+import { t } from '../i18n';
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
 ---
@@ -8,6 +9,6 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <a class="brand" href={base}><Logo light /><span>{agency.nombre}</span></a>
     <p>{agency.matricula} · {agency.ciudad}</p>
-    <p>© {year} · <a href={`${base}privacidad/`}>Privacidad</a> · <a href={`${base}creditos/`}>Créditos de fotos</a> · <a href={`${base}admin/`}>Administración</a></p>
+    <p>© {year} · <a href={`${base}privacidad/`}>{t.footer.privacy}</a> · <a href={`${base}creditos/`}>{t.footer.credits}</a> · <a href={`${base}admin/`}>{t.footer.admin}</a></p>
   </div>
 </footer>

@@ -1,16 +1,29 @@
 // HTML for cards, wheel items and the property page, as strings. The same functions run at build
 // time (Astro inserts them with set:html) and in the browser (listing filters, admin changes), so
 // what search engines see and what the visitor sees after a change are the same markup.
+import agency from '../data/inmobiliaria.json';
+import { t, lang, nf } from '../i18n';
 import { TIPOS, OPERACIONES, type Propiedad } from './types';
 
 export const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-const nf = new Intl.NumberFormat('es-AR');
+// Currency signs as people write them in each market (in New Zealand "$" already means NZ$).
+const SIGN: Record<string, string> = lang === 'en'
+  ? { NZD: '$', AUD: '$', USD: 'US$', ARS: 'AR$' }
+  : { USD: 'US$ ', ARS: '$ ', NZD: 'NZ$ ', AUD: 'A$ ' };
+const period = agency.alquilerPeriodo === 'semana' ? t.perWeek : t.perMonth;
+
 export function precio(p: Pick<Propiedad, 'precio' | 'moneda' | 'operacion'>) {
-  const n = nf.format(p.precio);
-  const s = p.moneda === 'USD' ? `US$ ${n}` : `$ ${n}`;
-  return p.operacion === 'alquiler' ? `${s} /mes` : s;
+  const s = `${SIGN[p.moneda] ?? ''}${nf.format(p.precio)}`;
+  return p.operacion === 'alquiler' ? `${s}${lang === 'es' ? ' ' : ''}${period}` : s;
+}
+
+/** Where "contact us" buttons go: WhatsApp when the agency uses it, otherwise an email with the message ready. */
+export function contactHref(msg: string, subject: string) {
+  return agency.whatsapp
+    ? `https://wa.me/${agency.whatsapp}?text=${encodeURIComponent(msg)}`
+    : `mailto:${agency.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
 }
 
 /** Link to a property's page; ones made in the admin only exist in this browser, so they use the client-rendered page. */
@@ -27,14 +40,14 @@ const icon = {
 
 export function datos(p: Propiedad) {
   const out: string[] = [];
-  if (p.dormitorios) out.push(`<li>${icon.cama}<span>${p.dormitorios} dorm.</span></li>`);
-  if (p.banos) out.push(`<li>${icon.bano}<span>${p.banos} baño${p.banos > 1 ? 's' : ''}</span></li>`);
+  if (p.dormitorios) out.push(`<li>${icon.cama}<span>${t.card.beds(p.dormitorios)}</span></li>`);
+  if (p.banos) out.push(`<li>${icon.bano}<span>${t.card.baths(p.banos)}</span></li>`);
   const m2 = p.m2Cubiertos || p.m2Terreno;
-  if (m2) out.push(`<li>${icon.area}<span>${nf.format(m2)} m²${p.m2Cubiertos ? '' : ' de terreno'}</span></li>`);
+  if (m2) out.push(`<li>${icon.area}<span>${nf.format(m2)} m²${p.m2Cubiertos ? '' : t.card.land}</span></li>`);
   return `<ul class="datos">${out.join('')}</ul>`;
 }
 
-const alt = (p: Propiedad, i: number) => `${TIPOS[p.tipo]} en ${p.barrio}${i ? `, foto ${i + 1}` : ''}`;
+const alt = (p: Propiedad, i: number) => t.card.alt(TIPOS[p.tipo], p.barrio, i);
 
 export function cardHTML(p: Propiedad, base = '/') {
   const [a, b] = p.img;
@@ -64,23 +77,23 @@ export function wheelItemHTML(p: Propiedad, i: number, base = '/') {
 }
 
 /** The body of a property page (gallery, price, data, description, contact). */
-export function detailHTML(p: Propiedad, whatsapp: string) {
-  const msg = encodeURIComponent(`Hola, me interesa "${p.titulo}" (${precio(p)}). ¿Puedo coordinar una visita?`);
+export function detailHTML(p: Propiedad) {
+  const contact = contactHref(t.detail.msg(p.titulo, precio(p)), p.titulo);
   const fotos = p.img.length ? p.img : [];
   return `<div class="detail">
   <div class="gallery" data-gallery>
     <div class="gallery-main">${fotos[0] ? `<img src="${esc(fotos[0].lg)}" alt="${esc(alt(p, 0))}" width="1600" height="1067" fetchpriority="high">` : '<div class="no-photo"></div>'}</div>
-    ${fotos.length > 1 ? `<div class="gallery-thumbs" role="list">${fotos.map((f, i) => `<button type="button" role="listitem" class="thumb${i ? '' : ' is-on'}" data-lg="${esc(f.lg)}" aria-label="Ver foto ${i + 1}"><img src="${esc(f.sm)}" alt="" width="160" height="120" loading="lazy"></button>`).join('')}</div>` : ''}
+    ${fotos.length > 1 ? `<div class="gallery-thumbs" role="list">${fotos.map((f, i) => `<button type="button" role="listitem" class="thumb${i ? '' : ' is-on'}" data-lg="${esc(f.lg)}" aria-label="${esc(t.detail.photo(i + 1))}"><img src="${esc(f.sm)}" alt="" width="160" height="120" loading="lazy"></button>`).join('')}</div>` : ''}
   </div>
   <div class="detail-info">
     <p class="eyebrow"><span class="tag tag-${p.operacion}">${OPERACIONES[p.operacion]}</span> ${TIPOS[p.tipo]} · ${esc(p.barrio)}, ${esc(p.ciudad)}</p>
     <h1>${esc(p.titulo)}</h1>
     <p class="detail-price">${esc(precio(p))}</p>
-    ${p.expensas ? `<p class="muted">Expensas: $ ${nf.format(p.expensas)} /mes</p>` : ''}
+    ${p.expensas ? `<p class="muted">${t.detail.fees}: ${esc(precio({ precio: p.expensas, moneda: p.moneda, operacion: 'venta' }))}</p>` : ''}
     ${datos(p)}
     <p class="detail-desc">${esc(p.descripcion)}</p>
     ${p.caracteristicas.length ? `<ul class="feats">${p.caracteristicas.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-    <a class="btn btn-wa" href="https://wa.me/${esc(whatsapp)}?text=${msg}" rel="noopener" target="_blank">Consultar por WhatsApp</a>
+    <a class="btn${agency.whatsapp ? ' btn-wa' : ''}" href="${esc(contact)}" rel="noopener" target="_blank">${agency.whatsapp ? t.detail.enquireWa : t.detail.enquireEmail}</a>
   </div>
 </div>`;
 }

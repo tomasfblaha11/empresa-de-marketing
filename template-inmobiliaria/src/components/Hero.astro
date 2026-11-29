@@ -4,6 +4,7 @@
 import agency from '../data/inmobiliaria.json';
 import Logo from './Logo.astro';
 import { TIPOS } from '../lib/types';
+import { t } from '../i18n';
 
 interface Props { barrios: string[] }
 const { barrios } = Astro.props;
@@ -50,23 +51,23 @@ const { barrios } = Astro.props;
 
     <form class="search" action="#propiedades" data-quick-search>
       <fieldset class="seg">
-        <legend>Operación</legend>
-        <label><input type="radio" name="op" value="venta" checked /><span>Comprar</span></label>
-        <label><input type="radio" name="op" value="alquiler" /><span>Alquilar</span></label>
+        <legend>{t.search.legend}</legend>
+        <label><input type="radio" name="op" value="venta" checked /><span>{t.search.buy}</span></label>
+        <label><input type="radio" name="op" value="alquiler" /><span>{t.search.rent}</span></label>
       </fieldset>
-      <label>Tipo
+      <label>{t.search.type}
         <select name="tipo">
-          <option value="">Todos</option>
+          <option value="">{t.search.allTypes}</option>
           {Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}
         </select>
       </label>
-      <label>Barrio o localidad
+      <label>{t.search.area}
         <select name="barrio">
-          <option value="">Todos</option>
+          <option value="">{t.search.allAreas}</option>
           {barrios.map((b) => <option value={b}>{b}</option>)}
         </select>
       </label>
-      <button class="btn" type="submit">Buscar</button>
+      <button class="btn" type="submit">{t.search.go}</button>
     </form>
   </div>
 </section>

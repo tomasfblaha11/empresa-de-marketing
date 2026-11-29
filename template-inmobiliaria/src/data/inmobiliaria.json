@@ -1,13 +1,23 @@
 {
+  "idioma": "es",
   "nombre": "Ribera Propiedades",
   "slogan": "Casas, departamentos y terrenos en Paraná y la costa entrerriana",
   "ciudad": "Paraná, Entre Ríos",
   "siteUrl": "https://ribera-propiedades.example.com",
   "demo": true,
   "objetivos": [
-    { "titulo": "Tasaciones claras", "texto": "Te decimos cuánto vale tu propiedad y por qué, en 48 horas y sin compromiso." },
-    { "titulo": "Todo a la vista", "texto": "Fotos reales, metros, expensas y estado de cada propiedad. Sin sorpresas en la visita." },
-    { "titulo": "Hasta la escritura", "texto": "Te acompañamos en la reserva, los papeles y la firma, con un solo asesor de principio a fin." }
+    {
+      "titulo": "Tasaciones claras",
+      "texto": "Te decimos cuánto vale tu propiedad y por qué, en 48 horas y sin compromiso."
+    },
+    {
+      "titulo": "Todo a la vista",
+      "texto": "Fotos reales, metros, expensas y estado de cada propiedad. Sin sorpresas en la visita."
+    },
+    {
+      "titulo": "Hasta la escritura",
+      "texto": "Te acompañamos en la reserva, los papeles y la firma, con un solo asesor de principio a fin."
+    }
   ],
   "nosotros": "Somos una inmobiliaria familiar de Paraná. Conocemos cada barrio porque vivimos en ellos, y preferimos mostrarte menos propiedades pero bien elegidas.",
   "telefono": "+54 343 400-0000",
@@ -15,5 +25,20 @@
   "email": "hola@ribera-propiedades.example.com",
   "direccion": "Paraná, Entre Ríos",
   "horario": "Lunes a viernes de 9 a 18 h · Sábados de 9 a 13 h",
-  "matricula": "Corredor inmobiliario matriculado (número de ejemplo)"
+  "matricula": "Corredor inmobiliario matriculado (número de ejemplo)",
+  "ciudadBase": "Paraná",
+  "monedas": {
+    "venta": "USD",
+    "alquiler": "ARS"
+  },
+  "alquilerPeriodo": "mes",
+  "direccionSchema": {
+    "localidad": "Paraná",
+    "region": "Entre Ríos",
+    "pais": "AR"
+  },
+  "horarioSchema": [
+    "Mo-Fr 09:00-18:00",
+    "Sa 09:00-13:00"
+  ]
 }

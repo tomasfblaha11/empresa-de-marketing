@@ -1,0 +1,274 @@
+[
+  {
+    "id": "st-johns-hill-family-home",
+    "titulo": "Modern family home with a garden, St Johns Hill",
+    "operacion": "venta",
+    "tipo": "casa",
+    "precio": 689000,
+    "moneda": "NZD",
+    "dormitorios": 4,
+    "banos": 2,
+    "m2Cubiertos": 190,
+    "m2Terreno": 720,
+    "barrio": "St Johns Hill",
+    "ciudad": "Whanganui",
+    "descripcion": "Architect-designed family home on a sunny, fully fenced section. Open-plan kitchen and living flow out to a big deck, with a separate lounge for the kids and a double garage with internal access.",
+    "caracteristicas": [
+      "Double garage",
+      "Heat pump",
+      "Fully fenced",
+      "Deck"
+    ],
+    "destacada": true,
+    "fotos": [
+      "fachada-a",
+      "living-a",
+      "cocina-a",
+      "dormitorio-a",
+      "jardin-a"
+    ],
+    "publicada": "2026-11-20"
+  },
+  {
+    "id": "city-centre-apartment-river-views",
+    "titulo": "Two-bedroom apartment with river views, City Centre",
+    "operacion": "venta",
+    "tipo": "departamento",
+    "precio": 425000,
+    "moneda": "NZD",
+    "dormitorios": 2,
+    "banos": 1,
+    "m2Cubiertos": 78,
+    "barrio": "City Centre",
+    "ciudad": "Whanganui",
+    "descripcion": "Low-maintenance apartment a short walk from the river, cafés and Victoria Avenue. Balcony facing the river, secure parking and a lift.",
+    "caracteristicas": [
+      "River views",
+      "Secure parking",
+      "Lift",
+      "Balcony"
+    ],
+    "destacada": true,
+    "fotos": [
+      "edificio-a",
+      "living-b",
+      "dormitorio-b",
+      "bano-a"
+    ],
+    "publicada": "2026-11-24"
+  },
+  {
+    "id": "fordell-lifestyle-block-pool",
+    "titulo": "Lifestyle block with pool and mature trees, Fordell",
+    "operacion": "venta",
+    "tipo": "quinta",
+    "precio": 1150000,
+    "moneda": "NZD",
+    "dormitorios": 4,
+    "banos": 2,
+    "m2Cubiertos": 240,
+    "m2Terreno": 40000,
+    "barrio": "Fordell",
+    "ciudad": "Whanganui",
+    "descripcion": "Four hectares 15 minutes from town, with a spacious family home, swimming pool, established gardens and paddocks for a few animals.",
+    "caracteristicas": [
+      "4 hectares",
+      "Swimming pool",
+      "Implement shed",
+      "Tank water"
+    ],
+    "destacada": true,
+    "fotos": [
+      "pileta-a",
+      "quinta-a",
+      "living-c",
+      "jardin-b"
+    ],
+    "publicada": "2026-11-12"
+  },
+  {
+    "id": "springvale-one-bedroom-unit",
+    "titulo": "One-bedroom unit close to town, Springvale",
+    "operacion": "alquiler",
+    "tipo": "departamento",
+    "precio": 390,
+    "moneda": "NZD",
+    "dormitorios": 1,
+    "banos": 1,
+    "m2Cubiertos": 45,
+    "barrio": "Springvale",
+    "ciudad": "Whanganui",
+    "descripcion": "Tidy, warm unit with its own entrance and carpark. Close to the hospital, shops and bus route. Meets Healthy Homes standards.",
+    "caracteristicas": [
+      "Heat pump",
+      "Off-street parking",
+      "Healthy Homes compliant"
+    ],
+    "destacada": false,
+    "fotos": [
+      "living-d",
+      "cocina-b",
+      "dormitorio-a"
+    ],
+    "publicada": "2026-11-26"
+  },
+  {
+    "id": "gonville-three-bedroom-home-rent",
+    "titulo": "Three-bedroom home with a fenced yard, Gonville",
+    "operacion": "alquiler",
+    "tipo": "casa",
+    "precio": 520,
+    "moneda": "NZD",
+    "dormitorios": 3,
+    "banos": 1,
+    "m2Cubiertos": 120,
+    "barrio": "Gonville",
+    "ciudad": "Whanganui",
+    "descripcion": "Sunny family home with a fully fenced back yard, single garage and a heat pump. Close to schools and the Gonville shops. Pets considered.",
+    "caracteristicas": [
+      "Fully fenced",
+      "Single garage",
+      "Pets considered"
+    ],
+    "destacada": true,
+    "fotos": [
+      "jardin-a",
+      "living-a",
+      "cocina-a",
+      "dormitorio-b"
+    ],
+    "publicada": "2026-11-18"
+  },
+  {
+    "id": "aramoho-section-near-river",
+    "titulo": "800 m² section near the river, Aramoho",
+    "operacion": "venta",
+    "tipo": "terreno",
+    "precio": 185000,
+    "moneda": "NZD",
+    "dormitorios": 0,
+    "banos": 0,
+    "m2Cubiertos": 0,
+    "m2Terreno": 800,
+    "barrio": "Aramoho",
+    "ciudad": "Whanganui",
+    "descripcion": "Flat, sunny section ready to build on, with power and water at the boundary. A short walk from the river walkway and Aramoho school.",
+    "caracteristicas": [
+      "Flat site",
+      "Services at boundary",
+      "Close to the river walkway"
+    ],
+    "destacada": false,
+    "fotos": [
+      "costanera-a",
+      "vista-a"
+    ],
+    "publicada": "2026-10-30"
+  },
+  {
+    "id": "whanganui-east-renovated-townhouse",
+    "titulo": "Renovated townhouse with a courtyard, Whanganui East",
+    "operacion": "venta",
+    "tipo": "ph",
+    "precio": 495000,
+    "moneda": "NZD",
+    "dormitorios": 2,
+    "banos": 1,
+    "m2Cubiertos": 96,
+    "barrio": "Whanganui East",
+    "ciudad": "Whanganui",
+    "descripcion": "Fully renovated two-bedroom townhouse with a private, sunny courtyard. New kitchen and bathroom, insulation and double glazing throughout.",
+    "caracteristicas": [
+      "Double glazing",
+      "Private courtyard",
+      "New kitchen"
+    ],
+    "destacada": true,
+    "fotos": [
+      "living-b",
+      "cocina-b",
+      "dormitorio-a",
+      "bano-a"
+    ],
+    "publicada": "2026-11-08"
+  },
+  {
+    "id": "victoria-avenue-retail-space",
+    "titulo": "Retail space on Victoria Avenue",
+    "operacion": "alquiler",
+    "tipo": "local",
+    "precio": 650,
+    "moneda": "NZD",
+    "dormitorios": 0,
+    "banos": 1,
+    "m2Cubiertos": 110,
+    "barrio": "City Centre",
+    "ciudad": "Whanganui",
+    "descripcion": "Street-front retail space on the main street, with a large display window, storeroom and staff toilet. Rent plus GST and outgoings.",
+    "caracteristicas": [
+      "Street frontage",
+      "Display window",
+      "Storeroom"
+    ],
+    "destacada": false,
+    "fotos": [
+      "local-a"
+    ],
+    "publicada": "2026-11-02"
+  },
+  {
+    "id": "durie-hill-villa-river-views",
+    "titulo": "Character villa with river views, Durie Hill",
+    "operacion": "venta",
+    "tipo": "casa",
+    "precio": 749000,
+    "moneda": "NZD",
+    "dormitorios": 3,
+    "banos": 2,
+    "m2Cubiertos": 165,
+    "m2Terreno": 810,
+    "barrio": "Durie Hill",
+    "ciudad": "Whanganui",
+    "descripcion": "Restored 1910s villa with high stud, native timber floors and wide views over the river and the city. Modern kitchen and a sunny north-facing deck.",
+    "caracteristicas": [
+      "River views",
+      "Character villa",
+      "North-facing deck",
+      "Off-street parking"
+    ],
+    "destacada": true,
+    "fotos": [
+      "living-c",
+      "vista-a",
+      "dormitorio-a",
+      "bano-a"
+    ],
+    "publicada": "2026-11-27"
+  },
+  {
+    "id": "castlecliff-two-bedroom-apartment",
+    "titulo": "Two-bedroom apartment with a carpark, Castlecliff",
+    "operacion": "alquiler",
+    "tipo": "departamento",
+    "precio": 460,
+    "moneda": "NZD",
+    "dormitorios": 2,
+    "banos": 1,
+    "m2Cubiertos": 70,
+    "barrio": "Castlecliff",
+    "ciudad": "Whanganui",
+    "descripcion": "Modern apartment a few minutes from the beach, with an allocated carpark and a sunny balcony. Close to the Castlecliff shops.",
+    "caracteristicas": [
+      "Allocated carpark",
+      "Balcony",
+      "Close to the beach"
+    ],
+    "destacada": false,
+    "fotos": [
+      "edificio-a",
+      "dormitorio-b",
+      "cocina-a"
+    ],
+    "publicada": "2026-11-15"
+  }
+]

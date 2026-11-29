@@ -30,6 +30,23 @@ que `src/data/propiedades.json`.
   (sin extensión); la primera es la portada.
 - Licencias de las fotos: `src/assets/propiedades/LICENSES.md`.
 
+## Idioma y mercado
+
+Los textos de la interfaz están en `src/i18n.ts` (español e inglés). La ficha elige con:
+
+- `idioma`: `"es"` o `"en"`.
+- `monedas`: moneda por defecto para venta y alquiler (`USD`, `ARS`, `NZD`, `AUD`).
+- `alquilerPeriodo`: `"mes"` (Argentina) o `"semana"` (Nueva Zelanda y Australia).
+- `whatsapp`: si está vacío, los botones de contacto abren un email con el mensaje armado.
+- `ciudadBase`, `direccionSchema`, `horarioSchema`: ciudad por defecto del panel y datos para Google.
+
+## Demos
+
+- La demo en español usa `src/data/` tal cual (Ribera Propiedades, Paraná).
+- `demos/nz/`: Riverstone Property (Whanganui, Nueva Zelanda), en inglés. El proyecto de Vercel de esa demo
+  compila con `node scripts/use-demo.mjs nz && npm run build`, que copia sus fichas a `src/data/`.
+- Las pruebas leen las fichas activas, así que sirven para cualquier demo.
+
 ## Comandos
 
 ```bash

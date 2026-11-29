@@ -7,36 +7,40 @@ import agency from '../../data/inmobiliaria.json';
 import Logo from '../../components/Logo.astro';
 import { propiedades } from '../../lib/photos';
 import { TIPOS, OPERACIONES } from '../../lib/types';
+import { t } from '../../i18n';
 
+const a = t.admin;
+const f = t.admin.f;
+const monedas = [...new Set(Object.values(agency.monedas))];
 const all = await propiedades();
 const base = import.meta.env.BASE_URL;
 ---
-<Base title={`Administración | ${agency.nombre}`} description="Panel de administración de propiedades." path="/admin/" noindex bare>
+<Base title={`${a.title} | ${agency.nombre}`} description={a.desc} path="/admin/" noindex bare>
   <div class="admin">
     <header class="a-top">
       <a class="brand" href={base}><Logo /><span>{agency.nombre}</span></a>
-      <span class="a-badge">Administración</span>
-      <a class="link-btn" href={base}>Ver el sitio →</a>
+      <span class="a-badge">{a.badge}</span>
+      <a class="link-btn" href={base}>{a.viewSite}</a>
     </header>
 
     <section class="a-gate" data-gate>
       <form class="a-card" data-gate-form>
-        <h1>Entrar al panel</h1>
-        <label class="field">PIN<input name="pin" type="password" inputmode="numeric" autocomplete="off" required /></label>
-        <p class="muted">Demostración: el PIN es <strong>1234</strong>. En la versión real, cada inmobiliaria entra con su usuario y contraseña.</p>
-        <p class="a-error" data-gate-error hidden>PIN incorrecto.</p>
-        <button class="btn" type="submit">Entrar</button>
+        <h1>{a.gateTitle}</h1>
+        <label class="field">{a.pin}<input name="pin" type="password" inputmode="numeric" autocomplete="off" required /></label>
+        <p class="muted" set:html={a.gateNote} />
+        <p class="a-error" data-gate-error hidden>{a.wrongPin}</p>
+        <button class="btn" type="submit">{a.enter}</button>
       </form>
     </section>
 
     <section class="a-main" data-panel hidden>
-      <p class="a-note"><strong>Modo demostración:</strong> los cambios se guardan solo en este navegador. Abrí el sitio en esta misma ventana para verlos.</p>
+      <p class="a-note" set:html={a.note} />
       <div class="a-bar">
-        <h1>Propiedades <span class="muted" data-total></span></h1>
+        <h1>{a.listTitle} <span class="muted" data-total></span></h1>
         <div class="a-actions">
-          <button class="btn" type="button" data-new>+ Nueva propiedad</button>
-          <button class="btn btn-ghost" type="button" data-export>Descargar datos</button>
-          <button class="btn btn-ghost" type="button" data-reset>Restaurar ejemplo</button>
+          <button class="btn" type="button" data-new>{a.add}</button>
+          <button class="btn btn-ghost" type="button" data-export>{a.export}</button>
+          <button class="btn btn-ghost" type="button" data-reset>{a.reset}</button>
         </div>
       </div>
       <ul class="a-list" data-list></ul>
@@ -45,41 +49,41 @@ const base = import.meta.env.BASE_URL;
     <dialog class="a-dialog" data-dialog aria-labelledby="form-title">
       <form method="dialog" class="a-form" data-form novalidate>
         <div class="a-form-head">
-          <h2 id="form-title" data-form-title>Nueva propiedad</h2>
-          <button type="button" class="link-btn" data-close aria-label="Cerrar">Cerrar ✕</button>
+          <h2 id="form-title" data-form-title>{a.newTitle}</h2>
+          <button type="button" class="link-btn" data-close aria-label={a.close}>{a.closeX}</button>
         </div>
-        <label class="field span2">Título<input name="titulo" required maxlength="90" placeholder="Ej.: Casa con jardín cerca del parque" /></label>
-        <label class="field">Operación
+        <label class="field span2">{f.titulo}<input name="titulo" required maxlength="90" placeholder={f.tituloPh} /></label>
+        <label class="field">{f.operacion}
           <select name="operacion">{Object.entries(OPERACIONES).map(([v, l]) => <option value={v}>{l}</option>)}</select>
         </label>
-        <label class="field">Tipo
+        <label class="field">{f.tipo}
           <select name="tipo">{Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}</select>
         </label>
-        <label class="field">Precio<input name="precio" type="number" min="0" step="100" required /></label>
-        <label class="field">Moneda
-          <select name="moneda"><option value="USD">US$ (dólares)</option><option value="ARS">$ (pesos)</option></select>
+        <label class="field">{f.precio}<input name="precio" type="number" min="0" step="100" required /></label>
+        <label class="field">{f.moneda}
+          <select name="moneda">{monedas.map((m) => <option value={m}>{t.monedas[m] ?? m}</option>)}</select>
         </label>
-        <label class="field">Expensas ($ por mes)<input name="expensas" type="number" min="0" step="100" placeholder="Opcional" /></label>
-        <label class="field">Dormitorios<input name="dormitorios" type="number" min="0" max="20" value="0" /></label>
-        <label class="field">Baños<input name="banos" type="number" min="0" max="20" value="0" /></label>
-        <label class="field">m² cubiertos<input name="m2Cubiertos" type="number" min="0" value="0" /></label>
-        <label class="field">m² de terreno<input name="m2Terreno" type="number" min="0" placeholder="Opcional" /></label>
-        <label class="field">Barrio<input name="barrio" required list="barrios" /></label>
-        <label class="field">Ciudad<input name="ciudad" required value="Paraná" /></label>
+        <label class="field">{f.expensas}<input name="expensas" type="number" min="0" step="1" placeholder={f.optional} /></label>
+        <label class="field">{f.dormitorios}<input name="dormitorios" type="number" min="0" max="20" value="0" /></label>
+        <label class="field">{f.banos}<input name="banos" type="number" min="0" max="20" value="0" /></label>
+        <label class="field">{f.m2Cubiertos}<input name="m2Cubiertos" type="number" min="0" value="0" /></label>
+        <label class="field">{f.m2Terreno}<input name="m2Terreno" type="number" min="0" placeholder={f.optional} /></label>
+        <label class="field">{f.barrio}<input name="barrio" required list="barrios" /></label>
+        <label class="field">{f.ciudad}<input name="ciudad" required value={agency.ciudadBase} /></label>
         <datalist id="barrios">{[...new Set(all.map((p) => p.barrio))].map((b) => <option value={b} />)}</datalist>
-        <label class="field span2">Descripción<textarea name="descripcion" rows="4" maxlength="900"></textarea></label>
-        <label class="field span2">Características (separadas por coma)<input name="caracteristicas" placeholder="Cochera, Pileta, Apta crédito" /></label>
-        <label class="a-check span2"><input type="checkbox" name="destacada" /> Mostrar en la rueda de destacadas</label>
+        <label class="field span2">{f.descripcion}<textarea name="descripcion" rows="4" maxlength="900"></textarea></label>
+        <label class="field span2">{f.caracteristicas}<input name="caracteristicas" placeholder={f.caracteristicasPh} /></label>
+        <label class="a-check span2"><input type="checkbox" name="destacada" /> {f.destacada}</label>
         <fieldset class="span2 a-photos">
-          <legend>Fotos <span class="muted">(la primera es la portada)</span></legend>
+          <legend>{f.fotos} <span class="muted">{f.fotosNote}</span></legend>
           <div class="a-thumbs" data-thumbs></div>
-          <label class="btn btn-ghost a-upload">Agregar fotos<input type="file" accept="image/*" multiple data-files /></label>
-          <p class="muted" data-photo-note>Se achican automáticamente para que carguen rápido.</p>
+          <label class="btn btn-ghost a-upload">{f.addPhotos}<input type="file" accept="image/*" multiple data-files /></label>
+          <p class="muted" data-photo-note>{f.photoNote}</p>
         </fieldset>
         <p class="a-error span2" data-form-error hidden></p>
         <div class="span2 a-form-foot">
-          <button class="btn" type="submit" value="save">Guardar</button>
-          <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+          <button class="btn" type="submit" value="save">{f.save}</button>
+          <button class="btn btn-ghost" type="button" data-close>{f.cancel}</button>
         </div>
       </form>
     </dialog>
@@ -139,6 +143,9 @@ const base = import.meta.env.BASE_URL;
   import { list, save, reset } from '../../lib/store';
   import { precio, esc } from '../../lib/render';
   import { TIPOS, OPERACIONES, type Propiedad, type Foto } from '../../lib/types';
+  import { t } from '../../i18n';
+  import agency from '../../data/inmobiliaria.json';
+  const a = t.admin;
 
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const base = document.documentElement.dataset.base || '/';
@@ -157,7 +164,7 @@ const base = import.meta.env.BASE_URL;
   // ---- list ----
   let items: Propiedad[] = list();
   function persist(msg: string) {
-    if (!save(items)) { toast('El navegador no tiene más lugar: probá con menos fotos o fotos más chicas.'); return false; }
+    if (!save(items)) { toast(a.full); return false; }
     toast(msg); draw(); return true;
   }
   function draw() {
@@ -166,9 +173,9 @@ const base = import.meta.env.BASE_URL;
       ${p.img[0] ? `<img src="${esc(p.img[0].sm)}" alt="" width="96" height="72">` : '<div class="no-photo"></div>'}
       <div><h2>${esc(p.titulo)}</h2><p>${OPERACIONES[p.operacion]} · ${TIPOS[p.tipo]} · ${esc(p.barrio)} · <strong>${esc(precio(p))}</strong></p></div>
       <div class="a-row-actions">
-        <label class="a-star"><input type="checkbox" data-star ${p.destacada ? 'checked' : ''}> Destacada</label>
-        <button class="btn btn-ghost" type="button" data-edit>Editar</button>
-        <button class="btn btn-ghost" type="button" data-del>Borrar</button>
+        <label class="a-star"><input type="checkbox" data-star ${p.destacada ? 'checked' : ''}> ${a.featured}</label>
+        <button class="btn btn-ghost" type="button" data-edit>${a.edit}</button>
+        <button class="btn btn-ghost" type="button" data-del>${a.del}</button>
       </div></li>`).join('');
   }
   $('[data-list]').addEventListener('click', (e) => {
@@ -177,18 +184,18 @@ const base = import.meta.env.BASE_URL;
     const p = items.find((x) => x.id === id);
     if (!p) return;
     if (t.matches('[data-edit]')) edit(p);
-    if (t.matches('[data-del]') && confirm(`¿Borrar "${p.titulo}"?`)) { items = items.filter((x) => x !== p); persist('Propiedad borrada.'); }
+    if (t.matches('[data-del]') && confirm(a.confirmDel(p.titulo))) { items = items.filter((x) => x !== p); persist(a.deleted); }
   });
   $('[data-list]').addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
     if (!t.matches('[data-star]')) return;
     const p = items.find((x) => x.id === t.closest<HTMLElement>('[data-id]')?.dataset.id);
-    if (p) { p.destacada = t.checked; persist(t.checked ? 'Ahora aparece en la rueda de destacadas.' : 'Ya no está en destacadas.'); }
+    if (p) { p.destacada = t.checked; persist(t.checked ? a.starOn : a.starOff); }
   });
   $('[data-new]').addEventListener('click', () => edit(null));
   $('[data-reset]').addEventListener('click', () => {
-    if (!confirm('¿Volver a las propiedades de ejemplo? Se pierden los cambios de este navegador.')) return;
-    reset(); items = list(); draw(); toast('Listo: volvió el ejemplo original.');
+    if (!confirm(a.confirmReset)) return;
+    reset(); items = list(); draw(); toast(a.resetDone);
   });
   $('[data-export]').addEventListener('click', () => {
     // The same format as src/data/propiedades.json, minus the photos made here (they are too big for the file).
@@ -209,8 +216,8 @@ const base = import.meta.env.BASE_URL;
     editing = p;
     form.reset();
     $('[data-form-error]').hidden = true;
-    $('[data-form-title]').textContent = p ? 'Editar propiedad' : 'Nueva propiedad';
-    const v = p ?? ({ operacion: 'venta', tipo: 'casa', moneda: 'USD', ciudad: 'Paraná', dormitorios: 0, banos: 0, m2Cubiertos: 0, caracteristicas: [], destacada: false } as Partial<Propiedad>);
+    $('[data-form-title]').textContent = p ? a.editTitle : a.newTitle;
+    const v = p ?? ({ operacion: 'venta', tipo: 'casa', moneda: agency.monedas.venta, ciudad: agency.ciudadBase, dormitorios: 0, banos: 0, m2Cubiertos: 0, caracteristicas: [], destacada: false } as Partial<Propiedad>);
     for (const k of ['titulo', 'operacion', 'tipo', 'precio', 'moneda', 'expensas', 'dormitorios', 'banos', 'm2Cubiertos', 'm2Terreno', 'barrio', 'ciudad', 'descripcion'] as const) {
       field(k).value = v[k] === undefined ? '' : String(v[k]);
     }
@@ -222,10 +229,10 @@ const base = import.meta.env.BASE_URL;
     field('titulo').focus();
   }
   dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
-  field('operacion').addEventListener('change', () => { field('moneda').value = field('operacion').value === 'venta' ? 'USD' : 'ARS'; });
+  field('operacion').addEventListener('change', () => { field('moneda').value = field('operacion').value === 'venta' ? agency.monedas.venta : agency.monedas.alquiler; });
 
   function drawPhotos() {
-    $('[data-thumbs]').innerHTML = fotos.map((f, i) => `<div class="a-thumb"><img src="${esc(f.sm)}" alt="Foto ${i + 1}">${i ? '' : '<span class="first">Portada</span>'}<button type="button" data-rm="${i}" aria-label="Quitar foto ${i + 1}">✕</button></div>`).join('');
+    $('[data-thumbs]').innerHTML = fotos.map((f, i) => `<div class="a-thumb"><img src="${esc(f.sm)}" alt="${esc(a.f.photo(i + 1))}">${i ? '' : `<span class="first">${esc(a.f.cover)}</span>`}<button type="button" data-rm="${i}" aria-label="${esc(a.f.removePhoto(i + 1))}">✕</button></div>`).join('');
   }
   $('[data-thumbs]').addEventListener('click', (e) => {
     const i = (e.target as HTMLElement).dataset.rm;
@@ -243,12 +250,12 @@ const base = import.meta.env.BASE_URL;
   $<HTMLInputElement>('[data-files]').addEventListener('change', async (e) => {
     const input = e.target as HTMLInputElement;
     const note = $('[data-photo-note]');
-    note.textContent = 'Preparando fotos…';
+    note.textContent = a.f.preparing;
     for (const f of [...(input.files ?? [])].slice(0, 8)) {
-      try { const url = await shrink(f); fotos.push({ sm: url, lg: url }); } catch { toast(`No se pudo leer ${f.name}.`); }
+      try { const url = await shrink(f); fotos.push({ sm: url, lg: url }); } catch { toast(a.cantRead(f.name)); }
     }
     input.value = '';
-    note.textContent = 'Se achican automáticamente para que carguen rápido.';
+    note.textContent = a.f.photoNote;
     drawPhotos();
   });
 
@@ -258,9 +265,9 @@ const base = import.meta.env.BASE_URL;
     e.preventDefault();
     const num = (k: string) => Number(field(k).value || 0);
     const err = (m: string) => { const el = $('[data-form-error]'); el.textContent = m; el.hidden = false; };
-    if (!field('titulo').value.trim()) return err('Falta el título.');
-    if (!(num('precio') > 0)) return err('Poné un precio mayor a cero.');
-    if (!field('barrio').value.trim()) return err('Falta el barrio o la localidad.');
+    if (!field('titulo').value.trim()) return err(a.errTitle);
+    if (!(num('precio') > 0)) return err(a.errPrice);
+    if (!field('barrio').value.trim()) return err(a.errArea);
     const data: Propiedad = {
       id: editing?.id ?? `${slug(field('titulo').value)}-${Math.random().toString(36).slice(2, 6)}`,
       titulo: field('titulo').value.trim(),
@@ -285,7 +292,7 @@ const base = import.meta.env.BASE_URL;
     };
     const before = items;
     items = editing ? items.map((x) => (x === editing ? data : x)) : [data, ...items];
-    if (persist(editing ? 'Cambios guardados.' : 'Propiedad publicada en el sitio.')) dialog.close();
+    if (persist(editing ? a.saved : a.published)) dialog.close();
     else items = before;
   });
 

@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import agency from '../data/inmobiliaria.json';
+import { t } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -13,12 +14,12 @@ const canonical = new URL(path, agency.siteUrl).href;
 const robots = agency.demo || noindex;
 const org = {
   '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: agency.nombre, url: agency.siteUrl,
-  telephone: agency.telefono, email: agency.email, address: { '@type': 'PostalAddress', addressLocality: 'Paraná', addressRegion: 'Entre Ríos', addressCountry: 'AR' },
-  openingHours: ['Mo-Fr 09:00-18:00', 'Sa 09:00-13:00'],
+  telephone: agency.telefono, email: agency.email, address: { '@type': 'PostalAddress', addressLocality: agency.direccionSchema.localidad, addressRegion: agency.direccionSchema.region, addressCountry: agency.direccionSchema.pais },
+  openingHours: agency.horarioSchema,
 };
 ---
 <!doctype html>
-<html lang="es-AR" data-base={base}>
+<html lang={t.htmlLang} data-base={base}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,7 +33,7 @@ const org = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale" content={t.ogLocale} />
     {image && <meta property="og:image" content={new URL(image, agency.siteUrl).href} />}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
@@ -40,9 +41,9 @@ const org = {
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Ir al contenido</a>
+    <a class="skip-link" href="#main">{t.skip}</a>
     {agency.demo && (
-      <p class="demo-bar">Sitio de ejemplo hecho por <a href="https://ceiboworks.com/es/">Ceibo Works</a>. La inmobiliaria y las propiedades son ficticias.</p>
+      <p class="demo-bar">{t.demoBar} <a href={t.ceiboUrl}>Ceibo Works</a>. {t.demoBarEnd}</p>
     )}
     {!bare && <Header />}
     <main id="main"><slot /></main>
