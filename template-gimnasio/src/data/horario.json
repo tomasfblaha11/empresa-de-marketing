@@ -36,12 +36,6 @@
   "profe": "Nico"
  },
  {
-  "dia": 1,
-  "hora": "21:00",
-  "act": "funcional",
-  "profe": "Juan"
- },
- {
   "dia": 2,
   "hora": "07:00",
   "act": "spinning",
@@ -76,12 +70,6 @@
   "hora": "20:00",
   "act": "ritmos",
   "profe": "Meli"
- },
- {
-  "dia": 2,
-  "hora": "21:00",
-  "act": "funcional",
-  "profe": "Juan"
  },
  {
   "dia": 3,
@@ -120,12 +108,6 @@
   "profe": "Nico"
  },
  {
-  "dia": 3,
-  "hora": "21:00",
-  "act": "funcional",
-  "profe": "Juan"
- },
- {
   "dia": 4,
   "hora": "07:00",
   "act": "spinning",
@@ -160,12 +142,6 @@
   "hora": "20:00",
   "act": "ritmos",
   "profe": "Meli"
- },
- {
-  "dia": 4,
-  "hora": "21:00",
-  "act": "funcional",
-  "profe": "Juan"
  },
  {
   "dia": 5,

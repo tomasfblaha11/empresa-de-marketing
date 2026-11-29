@@ -1,65 +1,51 @@
 ---
-// Opening: the gym's name, one line about it, and a live "today" ticket with the next classes.
-import { gym, horario, actividad, DIAS, hora, waLink } from '../lib/gym';
+// Opening: the gym's photos (machines, trainers) crossfading behind its logo, name and a phrase.
+// A small line at the bottom says whether it is open now and which class comes next (Argentina time).
+import { gym, waLink } from '../lib/gym';
 import { foto } from '../lib/photos';
-const img = await foto('hero', 900, 1125);
-const lunes = horario.filter((c) => c.dia === 1);
+import Logo from './Logo.astro';
+const slides = await Promise.all((gym.portada as string[]).map((k) => foto(k, 1920, 1200)));
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
-      <h1 id="hero-title">{gym.nombre}</h1>
-      <p class="lead">{gym.slogan}</p>
-      <div class="hero-actions">
-        <a class="btn" href={waLink('Hola, quiero probar una clase gratis.')} rel="noopener" target="_blank">Probá una clase gratis</a>
-        <a class="btn btn-line" href="#clases">Ver los horarios</a>
-      </div>
-      <p class="hero-free">{gym.primeraClase}</p>
-    </div>
-    <div class="hero-photo">
-      <img src={img.src} width={img.width} height={img.height} alt={`Sala de entrenamiento de ${gym.nombre}`} fetchpriority="high" />
-      <div class="today-wrap">
-        <aside class="today" aria-labelledby="today-title" data-today>
-          <div class="today-head">
-            <p class="today-day" id="today-title" data-today-day>{DIAS[1]}</p>
-            <p class="today-open" data-today-open></p>
-          </div>
-          <ol data-today-list>
-            {lunes.slice(0, 5).map((c) => {
-              const a = actividad(c.act);
-              return <li data-color={a.color}><time>{hora(c.hora)}</time><span class="plate"></span><span>{a.nombre}</span></li>;
-            })}
-          </ol>
-          <a href="#clases">Toda la semana</a>
-        </aside>
-      </div>
+  <div class="hero-slides" data-slides>
+    {slides.map((s, i) => <img src={s.src} width={s.width} height={s.height} alt="" class:list={{ 'is-on': i === 0 }} fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />)}
+  </div>
+  <div class="wrap hero-inner">
+    <Logo light class="hero-logo" />
+    <h1 id="hero-title">{gym.nombre}</h1>
+    <p class="hero-phrase">{gym.frase}</p>
+    <div class="hero-actions">
+      <a class="btn" href={waLink('Hola, quiero probar una clase gratis.')} rel="noopener" target="_blank">Probá una clase gratis</a>
+      <a class="btn btn-ghost" href="#clases">Ver los horarios</a>
     </div>
   </div>
+  <div class="hero-today"><p data-today>{gym.primeraClase}</p></div>
 </section>
 
 <script>
   import { horario, actividad, apertura, DIAS, hora, ahoraEnArgentina, aMin } from '../lib/gym';
-  import type { Clase } from '../lib/gym';
 
-  // Show today's day in Argentina, whether the gym is open now and the classes still to come.
+  // Crossfade the photos, slowly; not when the visitor prefers less motion.
+  const imgs = [...document.querySelectorAll<HTMLImageElement>('[data-slides] img')];
+  if (imgs.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => { imgs[i].classList.remove('is-on'); i = (i + 1) % imgs.length; imgs[i].classList.add('is-on'); }, 6000);
+  }
+
+  // "Open now until 21 h · Next: Spinning at 19 h"
   const { dia, min } = ahoraEnArgentina();
-  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const hoy = apertura[String(dia)];
   const abierto = hoy && min >= aMin(hoy[0]) && min < aMin(hoy[1]);
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-
-  // Next day with opening hours, to say when it opens again.
-  let next = dia, guard = 0;
-  do { next = (next + 1) % 7; guard++; } while (!apertura[String(next)] && guard < 7);
-  const abre = !hoy || min >= aMin(hoy[1]) ? `${next === (dia + 1) % 7 ? 'mañana' : `el ${DIAS[next].toLowerCase()}`} a las ${hora(apertura[String(next)]![0])}` : `hoy a las ${hora(hoy[0])}`;
-
-  $('[data-today-day]').textContent = `Hoy, ${DIAS[dia].toLowerCase()}`;
-  $('[data-today-open]').innerHTML = abierto
-    ? `<span class="on">Abierto</span> hasta las ${hora(hoy![1])}`
-    : `Cerrado, abre ${abre}`;
-
-  const quedan: Clase[] = horario.filter((c) => c.dia === dia && aMin(c.hora) + 30 > min).slice(0, 5);
-  $('[data-today-list]').innerHTML = quedan.length
-    ? quedan.map((c) => { const a = actividad(c.act); return `<li data-color="${a.color}"><time>${hora(c.hora)}</time><span class="plate"></span><span>${esc(a.nombre)}</span></li>`; }).join('')
-    : '<li class="empty">No quedan clases por hoy. La sala de musculación sigue abierta en el horario del gimnasio.</li>';
+  const proxima = horario.find((c) => c.dia === dia && aMin(c.hora) > min);
+  let next = dia;
+  do { next = (next + 1) % 7; } while (!apertura[String(next)] && next !== dia);
+  const cuando = next === (dia + 1) % 7 ? 'mañana' : `el ${DIAS[next].toLowerCase()}`;
+  const el = document.querySelector<HTMLElement>('[data-today]')!;
+  if (abierto) {
+    el.innerHTML = `<span class="on">Abierto ahora</span> hasta las ${hora(hoy![1])}` + (proxima ? `. Próxima clase: ${actividad(proxima.act).nombre}, ${hora(proxima.hora)}` : '');
+  } else if (hoy && min < aMin(hoy[0])) {
+    el.textContent = `Hoy abrimos a las ${hora(hoy[0])}`;
+  } else {
+    el.textContent = `Ahora está cerrado. Abrimos ${cuando} a las ${hora(apertura[String(next)]![0])}`;
+  }
 </script>

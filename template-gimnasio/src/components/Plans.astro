@@ -6,18 +6,19 @@ import { precio, waLink } from '../lib/gym';
   <div class="wrap">
     <div class="section-head">
       <h2 id="planes-title">Planes y precios</h2>
-      <p class="lead">Cuota mensual. Sin matrícula y sin contrato: pagás el mes que entrenás.</p>
+      <p class="lead">Cuota mensual, sin matrícula y sin contrato. Pagás el mes que entrenás.</p>
     </div>
     <div class="plans">
       {planes.map((p) => (
         <article class:list={['plan', { 'is-main': p.destacado }]}>
-          <h3 class="plan-name">{p.nombre}</h3>
+          {p.destacado && <p class="plan-flag">El más elegido</p>}
+          <h3>{p.nombre}</h3>
           <p class="plan-price">{precio(p.precio)} <small>por mes</small></p>
           <p class="muted">{p.detalle}</p>
           <ul>{p.incluye.map((x) => <li>{x}</li>)}</ul>
         </article>
       ))}
     </div>
-    <p class="plans-note">Pagás en efectivo, transferencia o Mercado Pago. <a href={waLink('Hola, quiero consultar por los planes.')} rel="noopener" target="_blank">Consultanos por WhatsApp</a> si tenés dudas sobre qué plan te conviene.</p>
+    <p class="plans-note">Pagás en efectivo, transferencia o Mercado Pago. <a href={waLink('Hola, quiero consultar por los planes.')} rel="noopener" target="_blank">Escribinos por WhatsApp</a> si no sabés qué plan te conviene.</p>
   </div>
 </section>

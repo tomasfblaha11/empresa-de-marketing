@@ -1,20 +1,74 @@
 [
-  { "id": "funcional", "nombre": "Funcional", "color": "rojo", "duracion": 50, "intensidad": 3, "lugar": "Box funcional", "cupo": 14,
+  {
+    "id": "funcional",
+    "nombre": "Funcional",
+    "duracion": 50,
+    "intensidad": 3,
+    "lugar": "Box funcional",
+    "cupo": 14,
     "descripcion": "Circuitos con kettlebells, sogas, cajones y peso del cuerpo. Trabajás fuerza y resistencia en la misma clase.",
-    "traer": "Toalla y agua. Zapatillas con buen agarre." },
-  { "id": "spinning", "nombre": "Spinning", "color": "azul", "duracion": 45, "intensidad": 3, "lugar": "Sala de spinning", "cupo": 16,
+    "traer": "Toalla y agua. Zapatillas con buen agarre.",
+    "tono": "#e8a87c",
+    "foto": "funcional"
+  },
+  {
+    "id": "spinning",
+    "nombre": "Spinning",
+    "duracion": 45,
+    "intensidad": 3,
+    "lugar": "Sala de spinning",
+    "cupo": 16,
     "descripcion": "Bicicleta fija con música y cambios de ritmo. Cada uno regula la resistencia, así que sirve para todos los niveles.",
-    "traer": "Toalla y agua. Las bicis tienen pedal para zapatilla común." },
-  { "id": "pilates", "nombre": "Pilates mat", "color": "amarillo", "duracion": 50, "intensidad": 1, "lugar": "Salón", "cupo": 12,
+    "traer": "Toalla y agua. Las bicis tienen pedal para zapatilla común.",
+    "tono": "#8fb3d9",
+    "foto": "spinning"
+  },
+  {
+    "id": "pilates",
+    "nombre": "Pilates mat",
+    "duracion": 50,
+    "intensidad": 1,
+    "lugar": "Salón",
+    "cupo": 12,
     "descripcion": "Trabajo de zona media, postura y movilidad sobre colchoneta. Ideal si recién empezás o venís de una lesión.",
-    "traer": "Ropa cómoda y medias antideslizantes. Las colchonetas las ponemos nosotros." },
-  { "id": "yoga", "nombre": "Yoga", "color": "verde", "duracion": 60, "intensidad": 1, "lugar": "Salón", "cupo": 12,
+    "traer": "Ropa cómoda y medias antideslizantes. Las colchonetas las ponemos nosotros.",
+    "tono": "#e9cf7a",
+    "foto": "salon"
+  },
+  {
+    "id": "yoga",
+    "nombre": "Yoga",
+    "duracion": 60,
+    "intensidad": 1,
+    "lugar": "Salón",
+    "cupo": 12,
     "descripcion": "Posturas, respiración y estiramiento, a un ritmo tranquilo. Cierra con unos minutos de relajación.",
-    "traer": "Ropa cómoda. Si tenés mat propio, traelo." },
-  { "id": "boxeo", "nombre": "Boxeo recreativo", "color": "grafito", "duracion": 60, "intensidad": 3, "lugar": "Zona de bolsas", "cupo": 10,
+    "traer": "Ropa cómoda. Si tenés mat propio, traelo.",
+    "tono": "#9cc7a4",
+    "foto": "salon"
+  },
+  {
+    "id": "boxeo",
+    "nombre": "Boxeo recreativo",
+    "duracion": 60,
+    "intensidad": 3,
+    "lugar": "Zona de bolsas",
+    "cupo": 10,
     "descripcion": "Técnica de golpes, trabajo en bolsa y preparación física. Sin contacto entre alumnos.",
-    "traer": "Vendas. Los guantes te los prestamos las primeras clases." },
-  { "id": "ritmos", "nombre": "Ritmos", "color": "blanco", "duracion": 50, "intensidad": 2, "lugar": "Salón", "cupo": 20,
+    "traer": "Vendas. Los guantes te los prestamos las primeras clases.",
+    "tono": "#b9aed6",
+    "foto": "boxeo"
+  },
+  {
+    "id": "ritmos",
+    "nombre": "Ritmos",
+    "duracion": 50,
+    "intensidad": 2,
+    "lugar": "Salón",
+    "cupo": 20,
     "descripcion": "Coreografías simples con música latina y pop. Se suda mucho y no hace falta saber bailar.",
-    "traer": "Agua y zapatillas livianas." }
+    "traer": "Agua y zapatillas livianas.",
+    "tono": "#ec9fb0",
+    "foto": "salon"
+  }
 ]

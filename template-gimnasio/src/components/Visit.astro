@@ -14,8 +14,8 @@ const orden = [1, 2, 3, 4, 5, 6, 0];
       </div>
       {gym.instagram && <p style="margin-top:18px">Instagram: <a href={`https://www.instagram.com/${gym.instagram}/`} rel="noopener" target="_blank">@{gym.instagram}</a></p>}
     </div>
-    <div>
-      <h3 style="margin-bottom:12px">Horario del gimnasio</h3>
+    <div class="hours-card">
+      <h3>Horario del gimnasio</h3>
       <dl class="hours" data-hours>
         {orden.map((d) => {
           const h = apertura[String(d)];

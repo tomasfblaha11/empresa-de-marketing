@@ -1,11 +1,20 @@
 ---
-// The gym's mark: a bumper plate seen from the front. Fictional brand for this sample.
-interface Props { light?: boolean }
-const { light = false } = Astro.props;
+// The gym's mark. Fictional brand for this sample: a kettlebell whose handle draws a "T".
+// A real gym puts its own logo in public/logo.svg and sets "logo" in gimnasio.json.
+import { gym } from '../lib/gym';
+interface Props { light?: boolean; class?: string }
+const { light = false, class: cls } = Astro.props;
+const logo = (gym as { logo?: string }).logo;
+const base = import.meta.env.BASE_URL;
+const fill = light ? '#ffffff' : 'currentColor';
 ---
-<svg viewBox="0 0 40 40" aria-hidden="true">
-  <circle cx="20" cy="20" r="18" fill={light ? '#ffffff' : '#c4362d'} />
-  <circle cx="20" cy="20" r="12.5" fill="none" stroke={light ? '#1d2024' : '#ffffff'} stroke-opacity=".35" stroke-width="1.5" />
-  <circle cx="20" cy="20" r="5" fill={light ? '#1d2024' : '#1d2024'} />
-  <circle cx="20" cy="20" r="2.2" fill={light ? '#ffffff' : '#e3e4e0'} />
-</svg>
+{logo
+  ? <img class={cls} src={`${base}${logo}`} alt="" width="120" height="120" />
+  : (
+    <svg class={cls} viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M16 18a8 8 0 0 1 16 0" fill="none" stroke={fill} stroke-width="4" stroke-linecap="round" />
+      <path d="M24 10v8" stroke={fill} stroke-width="4" stroke-linecap="round" />
+      <circle cx="24" cy="31" r="13" fill={fill} />
+      <circle cx="24" cy="31" r="4" fill="var(--accent)" />
+    </svg>
+  )}

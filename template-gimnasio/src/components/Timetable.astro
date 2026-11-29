@@ -1,145 +1,124 @@
 ---
-// The week's classes. Desktop: a grid with days as columns and start times as rows. Phones: one day
-// at a time with tabs. Every class is a button that opens the activity's details; chips filter by activity.
-import { horario, actividades, actividad, diasConClases, horas, DIAS, DIAS_CORTOS, hora, INTENSIDAD } from '../lib/gym';
-const slotLabel = (c: { dia: number; hora: string; act: string; profe: string }) => `${actividad(c.act).nombre}, ${DIAS[c.dia].toLowerCase()} a las ${hora(c.hora)}, con ${c.profe}`;
+// The week as a calendar: days as columns, hours as rows (from the gym's opening to closing time),
+// and each class as a block as long as the class itself. Tapping a class opens a side panel with what
+// it is about, who teaches it and a WhatsApp button to book. Legend buttons highlight one activity.
+import { horario, actividades, actividad, diasConClases, grilla, DIAS, hora, fin, aMin } from '../lib/gym';
+import { foto } from '../lib/photos';
+const horas = Array.from({ length: grilla.hasta - grilla.desde + 1 }, (_, i) => grilla.desde + i);
+const fotos = Object.fromEntries(await Promise.all(actividades.map(async (a) => [a.id, (await foto(a.foto, 920, 480)).src])));
+const label = (c: { dia: number; hora: string; act: string; profe: string }) => {
+  const a = actividad(c.act);
+  return `${a.nombre}, ${DIAS[c.dia].toLowerCase()} de ${hora(c.hora).replace(' h', '')} a ${hora(fin(c.hora, a.duracion))}, con ${c.profe}`;
+};
 ---
-<section id="clases" class="section timetable" aria-labelledby="clases-title">
+<section id="clases" class="section" aria-labelledby="clases-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="clases-title">Clases de la semana</h2>
-      <p class="lead">Tocá una clase para ver de qué se trata, quién la da y qué traer. Si querés ver una sola actividad, elegila acá abajo.</p>
+      <h2 id="clases-title">Horarios de clases</h2>
+      <p class="lead">Tocá una clase para ver de qué se trata, quién la da y qué tenés que traer. La sala de musculación está abierta todo el día.</p>
     </div>
 
-    <div class="chips" role="group" aria-label="Filtrar por actividad">
-      <button type="button" class="chip chip-all" aria-pressed="true" data-filter="">Todas</button>
+    <div class="cal-legend" role="group" aria-label="Resaltar una actividad">
       {actividades.map((a) => (
-        <button type="button" class="chip" data-color={a.color} aria-pressed="false" data-filter={a.id}><span class="plate"></span>{a.nombre}</button>
+        <button type="button" aria-pressed="false" data-filter={a.id} style={`--tone:${a.tono}`}><i></i>{a.nombre}</button>
       ))}
     </div>
 
-    <div class="week" style={`--days:${diasConClases.length}`} data-week>
-      <span></span>
-      {diasConClases.map((d) => <p class="week-day" data-day={d}>{DIAS[d]}</p>)}
-      {horas.map((h) => (
-        <>
-          <p class="week-time">{hora(h)}</p>
-          {diasConClases.map((d) => {
-            const c = horario.find((x) => x.dia === d && x.hora === h);
-            if (!c) return <span class="week-cell"></span>;
-            const a = actividad(c.act);
-            return (
-              <div class="week-cell">
-                <button type="button" class="slot" data-color={a.color} data-act={a.id} data-dia={d} data-hora={c.hora} data-profe={c.profe} aria-label={slotLabel(c)}>
-                  <strong>{a.nombre}</strong><span>{c.profe}</span>
-                </button>
-              </div>
-            );
-          })}
-        </>
-      ))}
+    <div class="cal">
+      <div class="cal-scroll" data-cal-scroll>
+        <div class="cal-grid" style={`--days:${diasConClases.length};--hours:${grilla.hasta - grilla.desde}`}>
+          <div class="cal-corner"></div>
+          {diasConClases.map((d) => <div class="cal-head" data-day={d}><span>{DIAS[d]}</span></div>)}
+          <div class="cal-times" aria-hidden="true">
+            {horas.map((h, i) => <span style={`top:calc(${i} * var(--hour))`}>{h}:00</span>)}
+          </div>
+          {diasConClases.map((d) => (
+            <div class="cal-day" data-day={d} role="list" aria-label={DIAS[d]}>
+              {horario.filter((c) => c.dia === d).map((c) => {
+                const a = actividad(c.act);
+                const start = (aMin(c.hora) - grilla.desde * 60) / 60;
+                return (
+                  <button type="button" role="listitem" class="cls" style={`--tone:${a.tono};--start:${start};--len:${a.duracion / 60}`}
+                    data-act={a.id} data-dia={d} data-hora={c.hora} data-profe={c.profe} aria-label={label(c)}>
+                    <strong>{a.nombre}</strong>
+                    <span>{hora(c.hora).replace(' h', '')}–{hora(fin(c.hora, a.duracion))}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
-
-    <div class="days-tabs" role="tablist" aria-label="Día">
-      {diasConClases.map((d, i) => (
-        <button type="button" role="tab" class="day-tab" id={`tab-${d}`} aria-controls={`dia-${d}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={d}>{DIAS_CORTOS[d]}</button>
-      ))}
-    </div>
-    <div class="day-lists">
-      {diasConClases.map((d, i) => (
-        <ol class="day-list" id={`dia-${d}`} role="tabpanel" aria-labelledby={`tab-${d}`} hidden={i !== 0}>
-          {horario.filter((c) => c.dia === d).map((c) => {
-            const a = actividad(c.act);
-            return (
-              <li>
-                <button type="button" class="slot" data-color={a.color} data-act={a.id} data-dia={d} data-hora={c.hora} data-profe={c.profe} aria-label={slotLabel(c)}>
-                  <time>{hora(c.hora)}</time><strong>{a.nombre}</strong><span>{c.profe} · {a.lugar}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-      ))}
-    </div>
-
-    <div class="acts">
-      {actividades.map((a) => (
-        <article class="act" data-color={a.color} id={`actividad-${a.id}`}>
-          <h3><span class="plate"></span>{a.nombre}</h3>
-          <p>{a.descripcion}</p>
-          <p class="facts">{a.duracion} minutos. Intensidad {INTENSIDAD[a.intensidad].toLowerCase()}. En {a.lugar.toLowerCase()}.</p>
-        </article>
-      ))}
-    </div>
+    <p class="cal-note">Los cupos son limitados. Si es tu primera vez, avisanos por WhatsApp y te guardamos el lugar.</p>
   </div>
 
-  <dialog class="act-dialog" data-dialog aria-labelledby="dlg-title">
-    <div class="bar"></div>
+  <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
     <button type="button" class="close" data-close aria-label="Cerrar">✕</button>
+    <img data-s-img alt="" width="920" height="480" />
     <div class="body">
-      <h2 id="dlg-title" data-d-title></h2>
-      <p class="when" data-d-when></p>
-      <p data-d-desc></p>
+      <p class="tone"><i></i><span data-s-place></span></p>
+      <h2 id="sheet-title" data-s-title></h2>
+      <p class="when" data-s-when></p>
+      <p data-s-desc></p>
       <dl>
-        <dt>Dura</dt><dd data-d-dur></dd>
-        <dt>Intensidad</dt><dd data-d-int></dd>
-        <dt>Dónde</dt><dd data-d-where></dd>
-        <dt>Cupo</dt><dd data-d-cupo></dd>
-        <dt>Qué traer</dt><dd data-d-bring></dd>
+        <dt>Duración</dt><dd data-s-dur></dd>
+        <dt>Intensidad</dt><dd data-s-int></dd>
+        <dt>Cupo</dt><dd data-s-cupo></dd>
+        <dt>Qué traer</dt><dd data-s-bring></dd>
       </dl>
-      <a class="btn" data-d-wa rel="noopener" target="_blank">Reservar por WhatsApp</a>
+      <a class="btn" data-s-wa rel="noopener" target="_blank">Reservar por WhatsApp</a>
     </div>
   </dialog>
+  <script type="application/json" id="act-photos" set:html={JSON.stringify(fotos)} />
 </section>
 
 <script>
-  import { actividad, DIAS, hora, INTENSIDAD, waLink, ahoraEnArgentina } from '../lib/gym';
+  import { actividad, DIAS, hora, fin, INTENSIDAD, waLink, ahoraEnArgentina, grilla } from '../lib/gym';
 
   const root = document.getElementById('clases')!;
-  const slots = [...root.querySelectorAll<HTMLButtonElement>('.slot')];
+  const blocks = [...root.querySelectorAll<HTMLButtonElement>('.cls')];
+  const fotos = JSON.parse(document.getElementById('act-photos')!.textContent || '{}') as Record<string, string>;
 
-  // Filter chips: one activity at a time, or all.
-  const chips = [...root.querySelectorAll<HTMLButtonElement>('.chip')];
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter!;
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    slots.forEach((s) => s.classList.toggle('is-dim', Boolean(f) && s.dataset.act !== f));
+  // Legend: highlight one activity (tap again to show all).
+  const legend = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  legend.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    legend.forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
+    blocks.forEach((c) => c.classList.toggle('is-dim', on && c.dataset.act !== b.dataset.filter));
   }));
 
-  // Phone tabs, with arrow keys between days.
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.day-tab')];
-  function pick(tab: HTMLButtonElement) {
-    tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(`dia-${t.dataset.tab}`)!.hidden = !on; });
+  // Today: tint its column, draw a "now" line, and on narrow screens scroll so today is in view.
+  const { dia, min } = ahoraEnArgentina();
+  root.querySelectorAll(`[data-day="${dia}"]`).forEach((el) => el.classList.add('is-today'));
+  const col = root.querySelector<HTMLElement>(`.cal-day[data-day="${dia}"]`);
+  const pos = (min - grilla.desde * 60) / 60;
+  if (col && pos > 0 && pos < grilla.hasta - grilla.desde) {
+    const line = Object.assign(document.createElement('div'), { className: 'cal-now' });
+    line.style.top = `calc(${pos} * var(--hour))`;
+    col.append(line);
   }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(t));
-    t.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
-    });
-  });
-  // Start on today (in Argentina) when it has classes, and mark it in the grid.
-  const { dia } = ahoraEnArgentina();
-  const todayTab = tabs.find((t) => Number(t.dataset.tab) === dia);
-  if (todayTab) pick(todayTab);
-  root.querySelector(`.week-day[data-day="${dia}"]`)?.classList.add('is-today');
+  const scroller = root.querySelector<HTMLElement>('[data-cal-scroll]')!;
+  if (col && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = col.offsetLeft - 58;
 
-  // Details dialog.
-  const dlg = root.querySelector<HTMLDialogElement>('[data-dialog]')!;
-  const set = (k: string, v: string) => { dlg.querySelector<HTMLElement>(`[data-d-${k}]`)!.textContent = v; };
+  // Side panel with the class details.
+  const sheet = root.querySelector<HTMLDialogElement>('[data-sheet]')!;
+  const set = (k: string, v: string) => { sheet.querySelector<HTMLElement>(`[data-s-${k}]`)!.textContent = v; };
   root.addEventListener('click', (e) => {
-    const s = (e.target as HTMLElement).closest<HTMLButtonElement>('.slot');
-    if (!s) return;
-    const a = actividad(s.dataset.act!);
-    const cuando = `${DIAS[Number(s.dataset.dia)]} a las ${hora(s.dataset.hora!)}, con ${s.dataset.profe}`;
-    dlg.dataset.color = a.color;
-    set('title', a.nombre); set('when', cuando); set('desc', a.descripcion);
-    set('dur', `${a.duracion} minutos`); set('int', INTENSIDAD[a.intensidad]); set('where', a.lugar);
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.cls');
+    if (!b) return;
+    const a = actividad(b.dataset.act!);
+    const d = DIAS[Number(b.dataset.dia)];
+    const h = b.dataset.hora!;
+    sheet.style.setProperty('--tone', a.tono);
+    sheet.querySelector<HTMLImageElement>('[data-s-img]')!.src = fotos[a.id];
+    set('place', a.lugar); set('title', a.nombre);
+    set('when', `${d} de ${hora(h).replace(' h', '')} a ${hora(fin(h, a.duracion))}, con ${b.dataset.profe}`);
+    set('desc', a.descripcion); set('dur', `${a.duracion} minutos`); set('int', INTENSIDAD[a.intensidad]);
     set('cupo', `${a.cupo} personas`); set('bring', a.traer);
-    dlg.querySelector<HTMLAnchorElement>('[data-d-wa]')!.href = waLink(`Hola, quiero ir a ${a.nombre} el ${DIAS[Number(s.dataset.dia)].toLowerCase()} a las ${hora(s.dataset.hora!)}. ¿Hay lugar?`);
-    dlg.showModal();
+    sheet.querySelector<HTMLAnchorElement>('[data-s-wa]')!.href = waLink(`Hola, quiero ir a ${a.nombre} el ${d.toLowerCase()} a las ${hora(h)}. ¿Hay lugar?`);
+    sheet.showModal();
   });
-  dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  sheet.querySelector('[data-close]')!.addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
 </script>

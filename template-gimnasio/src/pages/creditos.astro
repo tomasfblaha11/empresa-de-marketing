@@ -5,7 +5,7 @@ import creditosRaw from '../data/creditos.json';
 type Credito = { titulo: string; autor: string; licencia: string; licenciaUrl: string; fuente: string };
 const creditos = creditosRaw as Credito[];
 ---
-<Base title={`Créditos de fotos | ${gym.nombre}`} description="Autores y licencias de las fotos del sitio." path="/creditos/">
+<Base page title={`Créditos de fotos | ${gym.nombre}`} description="Autores y licencias de las fotos del sitio." path="/creditos/">
   <article class="wrap prose">
     <h1>Créditos de fotos</h1>
     <p>Las fotos de ejemplo vienen de Wikimedia Commons, con licencias libres. Fueron recortadas y redimensionadas.</p>

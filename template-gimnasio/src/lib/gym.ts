@@ -3,9 +3,8 @@ import gimnasio from '../data/gimnasio.json';
 import actividadesRaw from '../data/actividades.json';
 import horarioRaw from '../data/horario.json';
 
-export type Color = 'rojo' | 'azul' | 'amarillo' | 'verde' | 'blanco' | 'grafito';
 export type Actividad = {
-  id: string; nombre: string; color: Color; duracion: number; intensidad: 1 | 2 | 3;
+  id: string; nombre: string; tono: string; foto: string; duracion: number; intensidad: 1 | 2 | 3;
   lugar: string; cupo: number; descripcion: string; traer: string;
 };
 export type Clase = { dia: number; hora: string; act: string; profe: string };
@@ -22,10 +21,13 @@ export const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Vier
 export const DIAS_CORTOS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 /** Days that have classes, Monday first. */
 export const diasConClases = [1, 2, 3, 4, 5, 6, 0].filter((d) => horario.some((c) => c.dia === d));
-/** Every start time used in the week, sorted. */
-export const horas = [...new Set(horario.map((c) => c.hora))].sort();
+/** Hours shown in the calendar, e.g. 7 to 21. */
+export const grilla = gimnasio.grilla as { desde: number; hasta: number };
 
 export const INTENSIDAD = ['', 'Suave', 'Media', 'Alta'];
+
+/** "7:00" + 50 min → "7:50" */
+export const fin = (h: string, dur: number) => { const m = aMin(h) + dur; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
 
 /** "07:00" → "7 h", "08:30" → "8:30 h" */
 export const hora = (h: string) => { const [hh, mm] = h.split(':'); return `${Number(hh)}${mm === '00' ? '' : `:${mm}`} h`; };

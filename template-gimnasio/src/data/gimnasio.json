@@ -14,14 +14,46 @@
   "email": "hola@tacuru.example.com",
   "instagram": "tacuru.entrenamiento",
   "apertura": {
-    "1": ["07:00", "22:30"],
-    "2": ["07:00", "22:30"],
-    "3": ["07:00", "22:30"],
-    "4": ["07:00", "22:30"],
-    "5": ["07:00", "22:00"],
-    "6": ["09:00", "13:00"],
-    "0": null
+    "0": null,
+    "1": [
+      "07:00",
+      "21:00"
+    ],
+    "2": [
+      "07:00",
+      "21:00"
+    ],
+    "3": [
+      "07:00",
+      "21:00"
+    ],
+    "4": [
+      "07:00",
+      "21:00"
+    ],
+    "5": [
+      "07:00",
+      "21:00"
+    ],
+    "6": [
+      "09:00",
+      "13:00"
+    ]
   },
   "primeraClase": "La primera clase es gratis. Escribinos y te guardamos un lugar.",
-  "nosotros": "Abrimos en 2009 en un galpón del barrio y fuimos creciendo con la gente que entrena acá. Somos un gimnasio chico a propósito: los profes te arman la rutina, te corrigen la técnica y se acuerdan de cómo te fue la semana pasada."
+  "nosotros": "Abrimos en 2009 en un galpón del barrio y fuimos creciendo con la gente que entrena acá. Somos un gimnasio chico a propósito: los profes te arman la rutina, te corrigen la técnica y se acuerdan de cómo te fue la semana pasada.",
+  "frase": "Entrenás a tu ritmo. Nosotros te acompañamos en cada repetición.",
+  "grilla": {
+    "desde": 7,
+    "hasta": 21
+  },
+  "colores": {
+    "primario": "#1e3a44",
+    "acento": "#d9622b"
+  },
+  "portada": [
+    "hero",
+    "musculacion",
+    "funcional"
+  ]
 }

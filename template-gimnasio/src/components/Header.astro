@@ -3,15 +3,23 @@ import { gym, waLink } from '../lib/gym';
 import Logo from './Logo.astro';
 const base = import.meta.env.BASE_URL;
 ---
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="wrap">
     <a class="brand" href={base}><Logo /><span>{gym.nombre}</span></a>
     <nav class="nav" aria-label="Principal">
       <a href={`${base}#clases`}>Clases</a>
-      <a href={`${base}#espacios`}>Espacios</a>
+      <a href={`${base}#espacios`}>El gimnasio</a>
       <a href={`${base}#planes`}>Planes</a>
       <a href={`${base}#visitanos`}>Cómo llegar</a>
       <a class="btn" href={waLink('Hola, quiero hacer una consulta.')} rel="noopener" target="_blank">WhatsApp</a>
     </nav>
   </div>
 </header>
+<script>
+  // Solid header once the hero photo is behind us.
+  const h = document.querySelector<HTMLElement>('[data-header]')!;
+  const hero = document.querySelector('.hero');
+  const on = () => h.classList.toggle('is-solid', !hero || scrollY > (hero as HTMLElement).offsetHeight - 90);
+  addEventListener('scroll', on, { passive: true });
+  on();
+</script>
