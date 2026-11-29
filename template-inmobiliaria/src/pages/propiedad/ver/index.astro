@@ -1,0 +1,33 @@
+---
+// A property shown from the browser's data: used by the demo admin for properties created or
+// edited in this browser. Not indexed; the static pages are the ones search engines see.
+import Base from '../../../layouts/Base.astro';
+import Gallery from '../../../components/Gallery.astro';
+import agency from '../../../data/inmobiliaria.json';
+import { propiedades } from '../../../lib/photos';
+const all = await propiedades();
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`Propiedad | ${agency.nombre}`} description="Detalle de la propiedad." path="/propiedad/ver/" noindex>
+  <div class="wrap">
+    <a class="back" href={`${base}#propiedades`}>← Volver a las propiedades</a>
+    <div data-detail><p class="prose">Cargando…</p></div>
+  </div>
+  <script type="application/json" id="data-propiedades" set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
+  <script define:vars={{ whatsapp: agency.whatsapp }} is:inline>window.__WA__ = whatsapp;</script>
+  <script>
+    import { list } from '../../../lib/store';
+    import { detailHTML } from '../../../lib/render';
+    const id = new URLSearchParams(location.search).get('id');
+    const p = list().find((x) => x.id === id);
+    const box = document.querySelector<HTMLElement>('[data-detail]')!;
+    if (p) {
+      box.innerHTML = detailHTML(p, (window as unknown as { __WA__: string }).__WA__);
+      document.title = `${p.titulo} | ${document.title.split('| ')[1] ?? ''}`;
+      dispatchEvent(new Event('gallery:bind'));
+    } else {
+      box.innerHTML = '<div class="prose"><h1>No encontramos esa propiedad</h1><p>Puede que ya no esté publicada.</p></div>';
+    }
+  </script>
+  <Gallery />
+</Base>

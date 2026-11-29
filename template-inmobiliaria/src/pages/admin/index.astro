@@ -1,0 +1,303 @@
+---
+// Demo admin: add, edit, feature and delete properties. Everything is saved in this browser only
+// (localStorage), so it works without a server; the site reads the same copy and shows the changes.
+// The PIN is not security: it only keeps visitors from wandering in by accident during a demo.
+import Base from '../../layouts/Base.astro';
+import agency from '../../data/inmobiliaria.json';
+import Logo from '../../components/Logo.astro';
+import { propiedades } from '../../lib/photos';
+import { TIPOS, OPERACIONES } from '../../lib/types';
+
+const all = await propiedades();
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`Administración | ${agency.nombre}`} description="Panel de administración de propiedades." path="/admin/" noindex bare>
+  <div class="admin">
+    <header class="a-top">
+      <a class="brand" href={base}><Logo /><span>{agency.nombre}</span></a>
+      <span class="a-badge">Administración</span>
+      <a class="link-btn" href={base}>Ver el sitio →</a>
+    </header>
+
+    <section class="a-gate" data-gate>
+      <form class="a-card" data-gate-form>
+        <h1>Entrar al panel</h1>
+        <label class="field">PIN<input name="pin" type="password" inputmode="numeric" autocomplete="off" required /></label>
+        <p class="muted">Demostración: el PIN es <strong>1234</strong>. En la versión real, cada inmobiliaria entra con su usuario y contraseña.</p>
+        <p class="a-error" data-gate-error hidden>PIN incorrecto.</p>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section class="a-main" data-panel hidden>
+      <p class="a-note"><strong>Modo demostración:</strong> los cambios se guardan solo en este navegador. Abrí el sitio en esta misma ventana para verlos.</p>
+      <div class="a-bar">
+        <h1>Propiedades <span class="muted" data-total></span></h1>
+        <div class="a-actions">
+          <button class="btn" type="button" data-new>+ Nueva propiedad</button>
+          <button class="btn btn-ghost" type="button" data-export>Descargar datos</button>
+          <button class="btn btn-ghost" type="button" data-reset>Restaurar ejemplo</button>
+        </div>
+      </div>
+      <ul class="a-list" data-list></ul>
+    </section>
+
+    <dialog class="a-dialog" data-dialog aria-labelledby="form-title">
+      <form method="dialog" class="a-form" data-form novalidate>
+        <div class="a-form-head">
+          <h2 id="form-title" data-form-title>Nueva propiedad</h2>
+          <button type="button" class="link-btn" data-close aria-label="Cerrar">Cerrar ✕</button>
+        </div>
+        <label class="field span2">Título<input name="titulo" required maxlength="90" placeholder="Ej.: Casa con jardín cerca del parque" /></label>
+        <label class="field">Operación
+          <select name="operacion">{Object.entries(OPERACIONES).map(([v, l]) => <option value={v}>{l}</option>)}</select>
+        </label>
+        <label class="field">Tipo
+          <select name="tipo">{Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}</select>
+        </label>
+        <label class="field">Precio<input name="precio" type="number" min="0" step="100" required /></label>
+        <label class="field">Moneda
+          <select name="moneda"><option value="USD">US$ (dólares)</option><option value="ARS">$ (pesos)</option></select>
+        </label>
+        <label class="field">Expensas ($ por mes)<input name="expensas" type="number" min="0" step="100" placeholder="Opcional" /></label>
+        <label class="field">Dormitorios<input name="dormitorios" type="number" min="0" max="20" value="0" /></label>
+        <label class="field">Baños<input name="banos" type="number" min="0" max="20" value="0" /></label>
+        <label class="field">m² cubiertos<input name="m2Cubiertos" type="number" min="0" value="0" /></label>
+        <label class="field">m² de terreno<input name="m2Terreno" type="number" min="0" placeholder="Opcional" /></label>
+        <label class="field">Barrio<input name="barrio" required list="barrios" /></label>
+        <label class="field">Ciudad<input name="ciudad" required value="Paraná" /></label>
+        <datalist id="barrios">{[...new Set(all.map((p) => p.barrio))].map((b) => <option value={b} />)}</datalist>
+        <label class="field span2">Descripción<textarea name="descripcion" rows="4" maxlength="900"></textarea></label>
+        <label class="field span2">Características (separadas por coma)<input name="caracteristicas" placeholder="Cochera, Pileta, Apta crédito" /></label>
+        <label class="a-check span2"><input type="checkbox" name="destacada" /> Mostrar en la rueda de destacadas</label>
+        <fieldset class="span2 a-photos">
+          <legend>Fotos <span class="muted">(la primera es la portada)</span></legend>
+          <div class="a-thumbs" data-thumbs></div>
+          <label class="btn btn-ghost a-upload">Agregar fotos<input type="file" accept="image/*" multiple data-files /></label>
+          <p class="muted" data-photo-note>Se achican automáticamente para que carguen rápido.</p>
+        </fieldset>
+        <p class="a-error span2" data-form-error hidden></p>
+        <div class="span2 a-form-foot">
+          <button class="btn" type="submit" value="save">Guardar</button>
+          <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+    <p class="a-toast" data-toast role="status" hidden></p>
+  </div>
+  <script type="application/json" id="data-propiedades" set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
+</Base>
+
+<style is:global>
+  .admin { min-height: 100vh; background: var(--sand); }
+  .a-top { display: flex; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 40px); background: var(--paper); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .a-top .link-btn { margin-left: auto; }
+  .a-badge { background: var(--river); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: .8rem; font-weight: 650; }
+  .a-gate { display: grid; place-items: center; padding: 80px 16px; }
+  .a-card { background: var(--paper); border-radius: 22px; padding: 30px; width: min(420px, 100%); display: grid; gap: 14px; box-shadow: var(--shadow); }
+  .a-card h1 { font-size: 2rem; }
+  .a-error { color: #a1261b; font-weight: 600; }
+  .a-main { width: var(--wrap); margin: 24px auto 80px; }
+  .a-note { background: var(--clay-soft); border-radius: 14px; padding: 12px 16px; }
+  .a-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+  .a-bar h1 { font-size: 2.2rem; }
+  .a-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .a-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .a-row { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; background: var(--paper); border-radius: 16px; padding: 10px; }
+  .a-row img, .a-row .no-photo { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; }
+  .a-row h2 { font: 650 1rem/1.3 var(--sans); }
+  .a-row p { font-size: .9rem; color: var(--muted); }
+  .a-row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .a-row-actions .btn { min-height: 40px; padding: 0 14px; font-size: .9rem; }
+  .a-star { display: inline-flex; gap: 6px; align-items: center; font-size: .88rem; font-weight: 600; padding: 0 8px; }
+  @media (max-width: 700px) { .a-row { grid-template-columns: 72px 1fr; } .a-row img, .a-row .no-photo { width: 72px; height: 56px; } .a-row-actions { grid-column: 1 / -1; justify-content: flex-start; } }
+  .a-dialog { border: 0; border-radius: 22px; padding: 0; width: min(760px, 100% - 24px); max-height: calc(100vh - 24px); background: var(--paper); box-shadow: var(--shadow); }
+  .a-dialog::backdrop { background: rgb(27 36 34 / .55); }
+  .a-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 24px; }
+  .a-form .span2 { grid-column: 1 / -1; }
+  .a-form textarea { border-radius: 12px; border: 1.5px solid var(--line); background: #fff; padding: 10px 12px; font: inherit; resize: vertical; }
+  .a-form .field input, .a-form .field select { width: 100%; background: #fff; }
+  .a-form-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .a-form-head h2 { font-size: 1.7rem; }
+  .a-check { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+  .a-check input { width: 20px; height: 20px; accent-color: var(--river); }
+  .a-photos { border: 1.5px dashed var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+  .a-photos legend { font-weight: 650; padding: 0 6px; }
+  .a-thumbs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .a-thumb { position: relative; width: 110px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
+  .a-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .a-thumb button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgb(27 36 34 / .8); color: #fff; cursor: pointer; }
+  .a-thumb .first { position: absolute; left: 4px; bottom: 4px; background: var(--paper); border-radius: 999px; font-size: .7rem; font-weight: 700; padding: 2px 8px; }
+  .a-upload { position: relative; justify-self: start; }
+  .a-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .a-form-foot { display: flex; gap: 10px; }
+  .a-toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); z-index: 60; }
+  @media (max-width: 640px) { .a-form { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { list, save, reset } from '../../lib/store';
+  import { precio, esc } from '../../lib/render';
+  import { TIPOS, OPERACIONES, type Propiedad, type Foto } from '../../lib/types';
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const base = document.documentElement.dataset.base || '/';
+  const DEMO_PIN = '1234';
+
+  // ---- gate ----
+  const unlocked = () => { try { return sessionStorage.getItem('inmo-admin') === '1'; } catch { return false; } };
+  function open() { $('[data-gate]').hidden = true; $('[data-panel]').hidden = false; draw(); }
+  $('[data-gate-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pin = String(new FormData(e.currentTarget as HTMLFormElement).get('pin'));
+    if (pin === DEMO_PIN) { try { sessionStorage.setItem('inmo-admin', '1'); } catch { /* still open for this page */ } open(); }
+    else $('[data-gate-error]').hidden = false;
+  });
+
+  // ---- list ----
+  let items: Propiedad[] = list();
+  function persist(msg: string) {
+    if (!save(items)) { toast('El navegador no tiene más lugar: probá con menos fotos o fotos más chicas.'); return false; }
+    toast(msg); draw(); return true;
+  }
+  function draw() {
+    $('[data-total]').textContent = `(${items.length})`;
+    $('[data-list]').innerHTML = items.map((p) => `<li class="a-row" data-id="${esc(p.id)}">
+      ${p.img[0] ? `<img src="${esc(p.img[0].sm)}" alt="" width="96" height="72">` : '<div class="no-photo"></div>'}
+      <div><h2>${esc(p.titulo)}</h2><p>${OPERACIONES[p.operacion]} · ${TIPOS[p.tipo]} · ${esc(p.barrio)} · <strong>${esc(precio(p))}</strong></p></div>
+      <div class="a-row-actions">
+        <label class="a-star"><input type="checkbox" data-star ${p.destacada ? 'checked' : ''}> Destacada</label>
+        <button class="btn btn-ghost" type="button" data-edit>Editar</button>
+        <button class="btn btn-ghost" type="button" data-del>Borrar</button>
+      </div></li>`).join('');
+  }
+  $('[data-list]').addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const id = t.closest<HTMLElement>('[data-id]')?.dataset.id;
+    const p = items.find((x) => x.id === id);
+    if (!p) return;
+    if (t.matches('[data-edit]')) edit(p);
+    if (t.matches('[data-del]') && confirm(`¿Borrar "${p.titulo}"?`)) { items = items.filter((x) => x !== p); persist('Propiedad borrada.'); }
+  });
+  $('[data-list]').addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (!t.matches('[data-star]')) return;
+    const p = items.find((x) => x.id === t.closest<HTMLElement>('[data-id]')?.dataset.id);
+    if (p) { p.destacada = t.checked; persist(t.checked ? 'Ahora aparece en la rueda de destacadas.' : 'Ya no está en destacadas.'); }
+  });
+  $('[data-new]').addEventListener('click', () => edit(null));
+  $('[data-reset]').addEventListener('click', () => {
+    if (!confirm('¿Volver a las propiedades de ejemplo? Se pierden los cambios de este navegador.')) return;
+    reset(); items = list(); draw(); toast('Listo: volvió el ejemplo original.');
+  });
+  $('[data-export]').addEventListener('click', () => {
+    // The same format as src/data/propiedades.json, minus the photos made here (they are too big for the file).
+    const data = items.map(({ img, local, ...p }) => p);
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'propiedades.json' });
+    a.click(); URL.revokeObjectURL(url);
+  });
+
+  // ---- form ----
+  const dialog = $<HTMLDialogElement>('[data-dialog]');
+  const form = $<HTMLFormElement>('[data-form]');
+  let editing: Propiedad | null = null;
+  let fotos: Foto[] = [];
+
+  function field(name: string) { return form.elements.namedItem(name) as HTMLInputElement; }
+  function edit(p: Propiedad | null) {
+    editing = p;
+    form.reset();
+    $('[data-form-error]').hidden = true;
+    $('[data-form-title]').textContent = p ? 'Editar propiedad' : 'Nueva propiedad';
+    const v = p ?? ({ operacion: 'venta', tipo: 'casa', moneda: 'USD', ciudad: 'Paraná', dormitorios: 0, banos: 0, m2Cubiertos: 0, caracteristicas: [], destacada: false } as Partial<Propiedad>);
+    for (const k of ['titulo', 'operacion', 'tipo', 'precio', 'moneda', 'expensas', 'dormitorios', 'banos', 'm2Cubiertos', 'm2Terreno', 'barrio', 'ciudad', 'descripcion'] as const) {
+      field(k).value = v[k] === undefined ? '' : String(v[k]);
+    }
+    field('caracteristicas').value = (v.caracteristicas ?? []).join(', ');
+    field('destacada').checked = Boolean(v.destacada);
+    fotos = [...(p?.img ?? [])];
+    drawPhotos();
+    dialog.showModal();
+    field('titulo').focus();
+  }
+  dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+  field('operacion').addEventListener('change', () => { field('moneda').value = field('operacion').value === 'venta' ? 'USD' : 'ARS'; });
+
+  function drawPhotos() {
+    $('[data-thumbs]').innerHTML = fotos.map((f, i) => `<div class="a-thumb"><img src="${esc(f.sm)}" alt="Foto ${i + 1}">${i ? '' : '<span class="first">Portada</span>'}<button type="button" data-rm="${i}" aria-label="Quitar foto ${i + 1}">✕</button></div>`).join('');
+  }
+  $('[data-thumbs]').addEventListener('click', (e) => {
+    const i = (e.target as HTMLElement).dataset.rm;
+    if (i !== undefined) { fotos.splice(Number(i), 1); drawPhotos(); }
+  });
+
+  // Photos are shrunk in the browser (max 1200 px, JPEG) so a few of them fit in its storage.
+  async function shrink(file: File): Promise<string> {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * scale), height: Math.round(bmp.height * scale) });
+    c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.72);
+  }
+  $<HTMLInputElement>('[data-files]').addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const note = $('[data-photo-note]');
+    note.textContent = 'Preparando fotos…';
+    for (const f of [...(input.files ?? [])].slice(0, 8)) {
+      try { const url = await shrink(f); fotos.push({ sm: url, lg: url }); } catch { toast(`No se pudo leer ${f.name}.`); }
+    }
+    input.value = '';
+    note.textContent = 'Se achican automáticamente para que carguen rápido.';
+    drawPhotos();
+  });
+
+  const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const num = (k: string) => Number(field(k).value || 0);
+    const err = (m: string) => { const el = $('[data-form-error]'); el.textContent = m; el.hidden = false; };
+    if (!field('titulo').value.trim()) return err('Falta el título.');
+    if (!(num('precio') > 0)) return err('Poné un precio mayor a cero.');
+    if (!field('barrio').value.trim()) return err('Falta el barrio o la localidad.');
+    const data: Propiedad = {
+      id: editing?.id ?? `${slug(field('titulo').value)}-${Math.random().toString(36).slice(2, 6)}`,
+      titulo: field('titulo').value.trim(),
+      operacion: field('operacion').value as Propiedad['operacion'],
+      tipo: field('tipo').value as Propiedad['tipo'],
+      precio: num('precio'),
+      moneda: field('moneda').value as Propiedad['moneda'],
+      ...(num('expensas') ? { expensas: num('expensas') } : {}),
+      dormitorios: num('dormitorios'),
+      banos: num('banos'),
+      m2Cubiertos: num('m2Cubiertos'),
+      ...(num('m2Terreno') ? { m2Terreno: num('m2Terreno') } : {}),
+      barrio: field('barrio').value.trim(),
+      ciudad: field('ciudad').value.trim(),
+      descripcion: field('descripcion').value.trim(),
+      caracteristicas: field('caracteristicas').value.split(',').map((s) => s.trim()).filter(Boolean),
+      destacada: field('destacada').checked,
+      fotos: editing?.fotos ?? [],
+      img: fotos,
+      publicada: editing?.publicada ?? new Date().toISOString().slice(0, 10),
+      local: editing ? editing.local : true,
+    };
+    const before = items;
+    items = editing ? items.map((x) => (x === editing ? data : x)) : [data, ...items];
+    if (persist(editing ? 'Cambios guardados.' : 'Propiedad publicada en el sitio.')) dialog.close();
+    else items = before;
+  });
+
+  // Open straight away when already unlocked in this tab (after `items` exists).
+  if (unlocked()) open();
+
+  let timer: number | undefined;
+  function toast(msg: string) {
+    const t = $('[data-toast]');
+    t.innerHTML = `${esc(msg)} <a href="${base}#propiedades" style="color:var(--gold)">Ver el sitio</a>`;
+    t.hidden = false;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (t.hidden = true), 3800);
+  }
+</script>

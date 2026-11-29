@@ -1,0 +1,22 @@
+---
+import agency from '../data/inmobiliaria.json';
+import Logo from './Logo.astro';
+const base = import.meta.env.BASE_URL;
+---
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand" href={base}><Logo /><span>{agency.nombre}</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href={`${base}#destacadas`}>Destacadas</a>
+      <a href={`${base}#propiedades`}>Propiedades</a>
+      <a href={`${base}#nosotros`}>Nosotros</a>
+      <a class="btn" href={`https://wa.me/${agency.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const h = document.querySelector('[data-header]');
+  const on = () => h?.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', on, { passive: true });
+  on();
+</script>

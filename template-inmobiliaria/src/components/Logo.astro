@@ -1,0 +1,13 @@
+---
+// The agency's mark: a roof over the river's waves. Fictional brand for this sample.
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+const roof = light ? '#ffffff' : '#134a4f';
+const wave = light ? '#e3b96b' : '#ad4b28';
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 22 24 8l17 14" stroke={roof} stroke-width="4" />
+  <path d="M12 19v6" stroke={roof} stroke-width="4" />
+  <path d="M7 31c4-3 7-3 11 0s7 3 11 0 7-3 12 0" stroke={wave} stroke-width="3.4" />
+  <path d="M7 39c4-3 7-3 11 0s7 3 11 0 7-3 12 0" stroke={wave} stroke-width="3.4" opacity=".6" />
+</svg>

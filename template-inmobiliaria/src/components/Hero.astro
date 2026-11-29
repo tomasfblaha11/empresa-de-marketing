@@ -1,0 +1,109 @@
+---
+// Opening: the agency's logo and name over an illustration of the river at dusk (drawn here, no
+// photo licence needed), a quick search that jumps to the filtered listing, and the agency's goals.
+import agency from '../data/inmobiliaria.json';
+import Logo from './Logo.astro';
+import { TIPOS } from '../lib/types';
+
+interface Props { barrios: string[] }
+const { barrios } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0f3c41" />
+          <stop offset=".55" stop-color="#1d6a6f" />
+          <stop offset=".8" stop-color="#d98a5a" />
+          <stop offset="1" stop-color="#e9b77a" />
+        </linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c77a4f" />
+          <stop offset=".25" stop-color="#2c6f70" />
+          <stop offset="1" stop-color="#0d3438" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="720" fill="url(#sky)" />
+      <g data-parallax=".08"><circle cx="1110" cy="430" r="70" fill="#f6d39a" opacity=".9" /></g>
+      <!-- Far shore (the islands) -->
+      <g data-parallax=".04"><path d="M0 500c140-10 260-18 420-8s300 4 460-6 360 6 560 2v40H0Z" fill="#244f4c" opacity=".7" /></g>
+      <!-- The barranca with the city on top -->
+      <g data-parallax=".12" fill="#0c2f33">
+        <path d="M0 470V380h40v-30h26v30h20v-60h34v60h18v-24h30v24h26v-90h46v90h20v-40h30v40h24v-70h40v70h28v-36h24v36h30v-110h52v110h24v-50h36v50h20v-26h28v26h40v-80h44v80h26V420c40 6 80 30 110 60H0Z" />
+        <path d="M600 480c30-24 70-40 120-44h60v-36h30v36h40v-62h48v62h30v-28h34v28h40v-90h56v90h28v-40h30v40h44v-24h30v24h50v-70h42v70h40v-30h36v30h52v-56h44v56h46v100H600Z" opacity=".85" />
+      </g>
+      <rect y="520" width="1440" height="200" fill="url(#water)" />
+      <!-- Light on the water -->
+      <g stroke="#f6d39a" stroke-linecap="round" opacity=".55">
+        <path d="M1050 548h120M1070 566h80M1040 586h140M1080 606h60M1060 630h100" stroke-width="4" />
+      </g>
+      <g stroke="#9fc6c1" stroke-linecap="round" opacity=".35" stroke-width="3">
+        <path d="M120 560h80M260 590h120M430 556h60M520 620h140M760 572h90M860 650h120M300 660h100M1250 600h90M1300 660h70" />
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-logo"><Logo light /><p class="eyebrow" style="color:#cfe3df">{agency.ciudad}</p></div>
+    <h1 id="hero-title">{agency.nombre}</h1>
+    <p class="hero-slogan">{agency.slogan}</p>
+
+    <form class="search" action="#propiedades" data-quick-search>
+      <fieldset class="seg">
+        <legend>Operación</legend>
+        <label><input type="radio" name="op" value="venta" checked /><span>Comprar</span></label>
+        <label><input type="radio" name="op" value="alquiler" /><span>Alquilar</span></label>
+      </fieldset>
+      <label>Tipo
+        <select name="tipo">
+          <option value="">Todos</option>
+          {Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}
+        </select>
+      </label>
+      <label>Barrio o localidad
+        <select name="barrio">
+          <option value="">Todos</option>
+          {barrios.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </label>
+      <button class="btn" type="submit">Buscar</button>
+    </form>
+  </div>
+</section>
+
+<div class="wrap goals">
+  {agency.objetivos.map((g, i) => (
+    <article class="goal reveal">
+      <p class="goal-n">0{i + 1}</p>
+      <h2>{g.titulo}</h2>
+      <p>{g.texto}</p>
+    </article>
+  ))}
+</div>
+
+<script>
+  // Gentle parallax on the illustration, and the quick search hands its values to the listing.
+  const layers = [...document.querySelectorAll<SVGGElement>('[data-parallax]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && layers.length) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, 900);
+        for (const l of layers) l.style.transform = `translateY(${y * Number(l.dataset.parallax)}px)`;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  document.querySelector<HTMLFormElement>('[data-quick-search]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget as HTMLFormElement);
+    const params = new URLSearchParams();
+    for (const k of ['op', 'tipo', 'barrio']) { const v = String(f.get(k) ?? ''); if (v) params.set(k, v); }
+    dispatchEvent(new CustomEvent('listing:apply', { detail: params }));
+    document.getElementById('propiedades')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  });
+</script>

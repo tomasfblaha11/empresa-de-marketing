@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import agency from '../data/inmobiliaria.json';
+---
+<Base title={`Privacidad | ${agency.nombre}`} description="Cómo tratamos tus datos." path="/privacidad/">
+  <article class="wrap prose">
+    <h1>Privacidad</h1>
+    <p>Este sitio no usa cookies de seguimiento ni herramientas de publicidad. No guardamos datos de las visitas.</p>
+    <h2>Cuando nos escribís</h2>
+    <p>Si nos contactás por WhatsApp, teléfono o email, usamos tus datos solo para responderte sobre la propiedad o la consulta que hiciste. No los vendemos ni los compartimos con terceros.</p>
+    <h2>Tus derechos</h2>
+    <p>Podés pedirnos ver, corregir o borrar tus datos escribiendo a <a href={`mailto:${agency.email}`}>{agency.email}</a>, según la Ley 25.326 de Protección de Datos Personales.</p>
+  </article>
+</Base>

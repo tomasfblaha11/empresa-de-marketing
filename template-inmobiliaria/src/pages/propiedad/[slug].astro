@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import agency from '../../data/inmobiliaria.json';
+import { propiedades } from '../../lib/photos';
+import { detailHTML, cardHTML, precio } from '../../lib/render';
+import { TIPOS, OPERACIONES } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const all = await propiedades();
+  return all.map((p) => ({ params: { slug: p.id }, props: { p, all } }));
+}
+const { p, all } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const otras = all.filter((o) => o.id !== p.id && (o.operacion === p.operacion || o.barrio === p.barrio)).slice(0, 3);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'RealEstateListing', name: p.titulo, description: p.descripcion,
+  datePosted: p.publicada, url: new URL(`${base}propiedad/${p.id}/`, agency.siteUrl).href,
+  image: p.img.map((f) => new URL(f.lg, agency.siteUrl).href),
+  offers: { '@type': 'Offer', price: p.precio, priceCurrency: p.moneda, businessFunction: p.operacion === 'venta' ? 'http://purl.org/goodrelations/v1#Sell' : 'http://purl.org/goodrelations/v1#LeaseOut' },
+};
+---
+<Base title={`${p.titulo} | ${agency.nombre}`} description={`${OPERACIONES[p.operacion]}: ${TIPOS[p.tipo].toLowerCase()} en ${p.barrio}, ${p.ciudad}. ${precio(p)}.`} path={`/propiedad/${p.id}/`} image={p.img[0]?.lg}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <script is:inline slot="head" define:vars={{ id: p.id, base }}>
+    // Demo: if the admin edited the listings in this browser, show its version of the property.
+    try { if (localStorage.getItem('inmo-demo:v1')) location.replace(`${base}propiedad/ver/?id=${encodeURIComponent(id)}`); } catch {}
+  </script>
+  <div class="wrap">
+    <a class="back" href={`${base}#propiedades`}>← Volver a las propiedades</a>
+    <Fragment set:html={detailHTML(p, agency.whatsapp)} />
+  </div>
+  {otras.length > 0 && (
+    <section class="section" style="padding-top:0" aria-labelledby="otras-title">
+      <div class="wrap">
+        <h2 id="otras-title" style="font-size:2rem">También te puede interesar</h2>
+        <div class="grid" set:html={otras.map((o) => cardHTML(o, base)).join('')} />
+      </div>
+    </section>
+  )}
+  <Gallery />
+</Base>
