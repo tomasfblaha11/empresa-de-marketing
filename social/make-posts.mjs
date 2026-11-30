@@ -1,5 +1,5 @@
 // Renders the Ceibo Works social media kit with the website's font, colours and assets:
-// profile picture, Facebook cover and the first 12 posts (1080x1350, Instagram portrait).
+// profile picture, Facebook cover, the feed posts (1080x1350, Instagram portrait) and stories (1080x1920).
 // Run from the repo root: node social/make-posts.mjs   → social/out/*.png
 // Captions live in social/captions.md. Keep both in sync when a post changes.
 
@@ -18,6 +18,8 @@ const shots = {
   paving: await img(`${A}/src/assets/examples/paving-mobile.jpg`),
   housecare: await img(`${A}/src/assets/examples/housecare-mobile.jpg`),
   rental: await img(`${A}/src/assets/examples/rental-mobile.jpg`),
+  realestate: await img('social/shots/realestate-mobile.jpg'),
+  realestateListing: await img('social/shots/realestate-listing.jpg'),
 };
 
 const css = `
@@ -149,7 +151,53 @@ const posts = [
       <div style="height:70px"></div>
       <div class="foot" style="color:#dfe9e2"><span>ceiboworks.com/au</span><span>@ceibo_works</span></div>
     </div>`)],
+  ['14-sample-realestate', page(1080, 1350, `
+    <div class="pad" style="background:var(--paper2)">
+      ${brand}
+      <div style="display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;margin-top:60px;flex:1">
+        <div><span class="tag">New sample design</span><h2 style="margin-top:34px">A website for a real estate agency</h2>
+          <p class="lead" style="margin-top:30px">Featured homes on a turning wheel, every listing with its own page, and a panel to add new ones yourself.</p></div>
+        <div class="phone"><img src="${shots.realestate}"></div>
+      </div>
+      ${foot('Sample design · fictional agency')}
+    </div>`)],
+  ['15-tip-first-viewing', tip(4, 'Your website is the first viewing.', 'Buyers and sellers look you up before they call. If your site looks unfinished, they assume the rest of your work is too.')],
+  ['16-tip-3-seconds', page(1080, 1350, `
+    <div class="pad" style="background:var(--ink);color:#fff">
+      ${brand.replace('class="brand"', 'class="brand" style="color:#fff"')}
+      <div style="margin-top:auto">
+        <h1 style="font-size:260px;line-height:.9;color:#ff5a6e">3 sec.</h1>
+        <p class="lead" style="margin-top:40px;color:#e3e6e3;max-width:22ch">More than half of mobile visitors leave a page that takes longer than that to load.</p>
+        <p style="font-size:24px;color:#9aa19b;margin-top:24px">Source: Google research on mobile sites.</p>
+      </div>
+      <div style="height:70px"></div>
+      <div class="foot" style="color:#c9ced2"><span>How fast is yours?</span><span>@ceibo_works</span></div>
+    </div>`)],
+  ['17-tip-google-hours', tip(5, 'Are your opening hours right on Google?', 'It’s the first thing people check. Wrong hours on Google Maps send customers straight to someone else.', 'var(--paper2)')],
+  ['18-checklist', page(1080, 1350, `
+    <div class="pad">
+      ${brand}
+      <h2 style="margin-top:70px">The 5-minute website check</h2>
+      <p class="lead" style="margin-top:20px">Open your site on your phone and tick these off.</p>
+      <div style="display:grid;gap:30px;margin-top:50px">
+        ${['It opens in a couple of seconds', 'You can call in one tap', 'Prices, or at least “from $…”', 'No “Not secure” in the address bar', 'The footer shows this year'].map((t) => `
+          <div style="display:flex;gap:26px;align-items:center;font-size:44px;font-weight:600">
+            <span style="width:64px;height:64px;border-radius:16px;border:4px solid var(--ceibo);display:grid;place-items:center;color:var(--ceibo);font-size:40px;flex:none">✓</span>${t}</div>`).join('')}
+      </div>
+      ${foot('Missed one? We can fix it.')}
+    </div>`)],
+  ['19-sample-listing', page(1080, 1350, `
+    <div class="pad" style="background:var(--river);color:#fff">
+      ${brand.replace('class="brand"', 'class="brand" style="color:#fff"')}
+      <div style="display:grid;grid-template-columns:430px 1fr;gap:56px;align-items:center;margin-top:60px;flex:1">
+        <div class="phone" style="border-color:#132a1f"><img src="${shots.realestateListing}"></div>
+        <div><h2>Every listing gets its own page.</h2>
+          <p class="lead" style="margin-top:30px;color:#dfe9e2">Photos, price, floor area and one button to book a viewing. Easy to share, and easy for Google to find.</p></div>
+      </div>
+      <div class="foot" style="color:#dfe9e2"><span>Sample design · fictional agency</span><span>@ceibo_works</span></div>
+    </div>`)],
 ];
+
 
 // Small round avatars (Gmail, WhatsApp): the flower must still read at 40px inside a circle.
 const avatar = (bg, petal, petalDark, stem) => page(1024, 1024, `<div style="height:100%;display:grid;place-items:center;background:${bg}">
@@ -174,9 +222,57 @@ const extras = [
     </div><span class="credit">Photo: Bidgee, CC BY-SA 3.0</span>`)],
 ];
 
+
+// Instagram stories (1080x1920). Instagram covers about 250 px at the top and 340 px at the bottom
+// with its own buttons, so text stays inside the middle. Poll and link stickers are added in the app.
+const story = (body, bg = 'var(--paper)', color = 'var(--ink)') => page(1080, 1920, `
+  <div style="height:100%;background:${bg};color:${color};padding:260px 90px 360px;display:flex;flex-direction:column">${body}</div>`);
+// Empty room for the sticker (poll, link, question) that is added in the Instagram app; see captions.md.
+const sticker = () => '<div style="height:240px;margin-top:40px"></div>';
+const stories = [
+  ['s1-new-sample', story(`
+    ${brand}
+    <h2 style="margin-top:56px">New sample: a website for a real estate agency</h2>
+    <div class="phone" style="width:560px;margin:56px auto 0"><img src="${shots.realestate}"></div>
+    ${sticker()}`, 'var(--paper2)')],
+  ['s2-poll-phone', story(`
+    ${brand.replace('class="brand"', 'class="brand" style="color:#fff"').replace('<svg', '<svg style="filter:brightness(0) invert(1)"')}
+    <p style="font-size:40px;margin-top:auto;color:#fde8eb">Quick question for business owners</p>
+    <h1 style="margin-top:30px">Have you opened your own website on your phone this month?</h1>
+    ${sticker()}`, 'var(--ceibo)', '#fff')],
+  ['s3-3-seconds', story(`
+    ${brand.replace('class="brand"', 'class="brand" style="color:#fff"')}
+    <h1 style="font-size:300px;line-height:.9;color:#ff5a6e;margin-top:auto">3 sec.</h1>
+    <p class="lead" style="margin-top:44px;color:#e3e6e3">More than half of mobile visitors leave a page that takes longer than that to load.</p>
+    <p style="font-size:26px;color:#9aa19b;margin-top:24px">Source: Google research on mobile sites.</p>
+    ${sticker()}`, 'var(--ink)', '#fff')],
+  ['s4-how', story(`
+    ${brand}
+    <h2 style="margin-top:auto">How it works</h2>
+    <div style="display:grid;gap:60px;margin-top:70px">
+      ${[['Tell me about your business', 'Photos, services and the area you cover.'], ['I build a free draft', 'A real website you can open on your phone.'], ['Keep it if you like it', 'A small monthly fee. I look after it.']].map(([t, d], i) => `
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:34px;align-items:start">
+          <div style="width:110px;height:110px;border-radius:50%;background:var(--ceibo);color:#fff;display:grid;place-items:center;font-size:52px;font-weight:650">${i + 1}</div>
+          <div><p style="font-size:50px;font-weight:640;line-height:1.15">${t}</p><p class="lead" style="margin-top:12px">${d}</p></div>
+        </div>`).join('')}
+    </div>
+    <div style="margin-top:auto"></div>`)],
+  ['s5-google-hours', story(`
+    ${brand}
+    <span class="tag" style="align-self:flex-start;margin-top:auto">Do this today</span>
+    <h1 style="margin-top:40px">Search your business on Google Maps.</h1>
+    <p class="lead" style="margin-top:40px">Are the hours, phone and website right? Wrong hours send customers to someone else.</p>
+    ${sticker()}`, 'var(--paper2)')],
+  ['s6-free-draft', story(`
+    ${brand.replace('class="brand"', 'class="brand" style="color:#fff"')}
+    <h1 style="margin-top:auto">Want to see your new website before paying anything?</h1>
+    <p class="lead" style="margin-top:44px;color:#dfe9e2">Send us a message with the word <b style="color:#fff">WEBSITE</b> and we’ll build you a free draft.</p>
+    ${sticker()}`, 'var(--river)', '#fff')],
+];
+
 await mkdir('social/out', { recursive: true });
 const browser = await chromium.launch();
-for (const [name, w, h, html] of [...posts.map(([n, html]) => [n, 1080, 1350, html]), ...extras]) {
+for (const [name, w, h, html] of [...posts.map(([n, html]) => [n, 1080, 1350, html]), ...stories.map(([n, html]) => [n, 1080, 1920, html]), ...extras]) {
   const p = await browser.newPage({ viewport: { width: w, height: h } });
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);
