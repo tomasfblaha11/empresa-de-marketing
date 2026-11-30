@@ -25,6 +25,29 @@ mes, informe mensual de consultas y la configuración de su perfil de Google Bus
 **No incluye:** el dominio (lo paga el cliente, unos US$ 15 al año, y queda a su nombre) y páginas
 nuevas fuera del plan (US$ 150 cada una, pago único; NZ$ 150 en NZ).
 
+## Plan Pro (webs con panel propio) — aprobado el 2026-11-30
+
+Para negocios que cambian su contenido todas las semanas: inmobiliarias, concesionarias de autos
+usados y cualquiera con catálogo. El cliente carga y edita sus fichas desde su propio panel.
+
+| Región | Cuota mensual | Alta (configuración, carga inicial y capacitación) |
+|---|---|---|
+| Nueva Zelanda | NZ$ 249 | NZ$ 990 |
+| Australia | A$ 249 | A$ 990 |
+
+- **Alta gratis** si paga el año por adelantado.
+- **Permanencia: mínimo 6 meses**, después mes a mes.
+- **Incluye:** panel con login para hasta 3 personas, fichas ilimitadas (fotos achicadas
+  automáticamente), consultas guardadas en el panel y enviadas por email, una página por ficha
+  preparada para Google, carga inicial de hasta 30 fichas, copias de respaldo diarias y hasta 4
+  cambios por mes hechos por nosotros.
+- **Extras:** usuario adicional NZ$ 15/mes. Más adelante: conexión con portales (Trade Me,
+  realestate.co.nz / realestate.com.au), unos NZ$ 99/mes, cuando esté desarrollada.
+- **Costo estimado por cliente:** US$ 10–30/mes (base de datos, fotos y mails), más el Vercel Pro.
+- **Antes del primer cliente Pro:** pasar el panel de la plantilla inmobiliaria de demo
+  (localStorage) a uno real (login, base de datos y fotos en la nube).
+- En la web se muestra como "From NZ$249 per month" en /nz/ y /au/, con link a la demo de inmobiliaria.
+
 ## Si el cliente se va
 
 - El dominio siempre es suyo.

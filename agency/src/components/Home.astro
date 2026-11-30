@@ -158,6 +158,19 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
           )}
           {country && <p class="others-link"><a href="#countries" data-country-picker>{c.country.otherCountries}</a></p>}
         </div>
+        {country?.pro && lang === 'en' && (
+          <div class="pro" aria-labelledby="pro-title">
+            <h3 id="pro-title">{t.en.pro.title}</h3>
+            <p class="sub">{t.en.pro.lead}</p>
+            <div class="price-box">
+              <p class="amount"><small>{t.en.pro.from}</small> {country.pro.price} <small>{c.pricing.per}</small></p>
+              <p class="extra">{t.en.pro.setup} <strong>{country.pro.setup}</strong>, {t.en.pro.setupFree}.</p>
+              <ul class="pro-list">{t.en.pro.includes.map((x) => <li>{x}</li>)}</ul>
+              <p class="extra">{t.en.pro.foot}</p>
+              <p class="pro-sample"><a href={t.en.pro.sampleUrl} rel="noopener" target="_blank">{t.en.pro.sample} <span aria-hidden="true">→</span></a></p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
 
@@ -299,6 +312,11 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
   .amount small { font-size: var(--step-0); font-weight: 500; color: var(--muted); }
   .extra { margin-top: 0.9rem; color: var(--muted); }
   .extra strong { color: var(--ink); }
+  .pro { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .pro h3 { font-size: 1.6rem; }
+  .pro .sub { margin-top: .6rem; }
+  .pro-list { margin: 1.2rem 0 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+  .pro-sample { margin-top: 1.2rem; font-weight: 600; }
   .foot { margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); }
 
   .about { display: grid; gap: 2rem; align-items: start; }

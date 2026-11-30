@@ -9,7 +9,10 @@ rápidas, adaptadas a cada nicho y fáciles de mantener.
 ## Alcance
 
 - Sí: webs empresariales estáticas (landing, sitio corporativo, catálogo simple, contacto).
-- No, por ahora: cobros/pagos, CRM, portal de clientes, cuentas de usuario, plataforma SaaS.
+- Plan Pro (aprobado el 2026-11-30): webs con panel de administración propio, con login y base de
+  datos, para que el cliente cargue sus fichas (inmobiliarias, concesionarias). Precios en
+  `docs/precios.md`. Cada cliente con su propia base y sus propias credenciales.
+- No, por ahora: cobros/pagos, CRM, portal de clientes, plataforma SaaS compartida entre clientes.
   Si una tarea lo requiere, parar y preguntar.
 
 ## Stack

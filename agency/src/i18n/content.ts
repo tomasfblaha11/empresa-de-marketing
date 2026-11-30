@@ -91,6 +91,24 @@ export const t = {
         { where: 'New Zealand and the US', how: 'Monthly, by debit or credit card through a secure payment link, or with PayPal.' },
       ],
     },
+    pro: {
+      title: 'Websites with your own admin panel',
+      lead: 'For businesses that change their content every week: real estate agencies, car yards and anyone with a catalogue. You add and edit listings yourself, with photos, from your phone or computer.',
+      from: 'From',
+      setup: 'Set-up, data loading and training:',
+      setupFree: 'free if you pay the year upfront',
+      includes: [
+        'Admin panel with logins for up to 3 people',
+        'Unlimited listings, photos resized automatically',
+        'Enquiries saved in the panel and sent to your email',
+        'A page for every listing, ready for Google',
+        'We load your first 30 listings for you',
+        'Daily backups and up to 4 changes a month by us',
+      ],
+      foot: '6-month minimum, then month to month.',
+      sample: 'See a sample real estate website',
+      sampleUrl: 'https://demo-qaiiig3m.vercel.app/',
+    },
     about: {
       title: 'Who’s behind it',
       text: [

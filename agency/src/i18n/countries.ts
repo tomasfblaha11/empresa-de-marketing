@@ -14,6 +14,7 @@ export interface Country {
   currencyCode: string;
   price: string; // monthly fee
   extra: string; // each extra website
+  pro?: { price: string; setup: string }; // Pro plan (own admin panel), where we offer it
   title: string;
   description: string;
   pay: string; // how clients in this country pay
@@ -45,7 +46,7 @@ export const countries: Country[] = [
   {
     id: 'au', lang: 'en', hreflang: 'en-AU', path: '/au/', flag: '🇦🇺',
     name: { en: 'Australia', es: 'Australia' },
-    currencyCode: 'AUD', price: 'A$79', extra: 'A$69',
+    currencyCode: 'AUD', price: 'A$79', extra: 'A$69', pro: { price: 'A$249', setup: 'A$990' },
     title: 'Ceibo Works | Websites for small businesses in Australia',
     description: 'Websites for landscapers, B&Bs, guest houses and holiday homes in Australia. Built for free, looked after for A$79 a month. No long contract.',
     pay: 'Monthly, by Australian bank transfer or by debit or credit card through a secure payment link. Prices in Australian dollars.',
@@ -55,7 +56,7 @@ export const countries: Country[] = [
   {
     id: 'nz', lang: 'en', hreflang: 'en-NZ', path: '/nz/', flag: '🇳🇿',
     name: { en: 'New Zealand', es: 'Nueva Zelanda' },
-    currencyCode: 'NZD', price: 'NZ$79', extra: 'NZ$69',
+    currencyCode: 'NZD', price: 'NZ$79', extra: 'NZ$69', pro: { price: 'NZ$249', setup: 'NZ$990' },
     title: 'Ceibo Works | Websites for small businesses in New Zealand',
     description: 'Websites for landscapers, property caretakers and holiday homes in New Zealand. Built for free, looked after for NZ$79 a month.',
     pay: 'Monthly, by debit or credit card through a secure payment link, or with PayPal. Prices in New Zealand dollars.',
