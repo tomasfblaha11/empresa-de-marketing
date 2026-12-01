@@ -10,7 +10,7 @@ const creditos = creditosRaw as Credito[];
     <h1>Créditos de fotos</h1>
     <p>Las fotos de ejemplo vienen de Wikimedia Commons, con licencias libres. Fueron recortadas y redimensionadas.</p>
     <ul>
-      {creditos.map((c) => <li><a href={c.fuente} rel="noopener">{c.titulo}</a>{c.autor && <>, de {c.autor}</>}. <a href={c.licenciaUrl} rel="license noopener">{c.licencia}</a></li>)}
+      {creditos.map((c) => <li><a href={c.fuente} rel="noopener">{c.titulo}</a>{c.autor && <>, de {c.autor}</>}. {c.licenciaUrl ? <a href={c.licenciaUrl} rel="license noopener">{c.licencia}</a> : c.licencia}</li>)}
     </ul>
   </article>
 </Base>

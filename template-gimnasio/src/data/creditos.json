@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "key": "hero",
+  "titulo": "Gym Dumbbells For Working Out (193383405)",
+  "autor": "Sterling",
+  "licencia": "CC BY 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gym_Dumbbells_For_Working_Out_(193383405).jpeg"
+ },
+ {
+  "key": "musculacion",
+  "titulo": "Salle de musculation de l'École polytechnique",
+  "autor": "Jérémy Barande",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Salle_de_musculation_de_l%27%C3%89cole_polytechnique.jpg"
+ },
+ {
+  "key": "funcional",
+  "titulo": "Omasali kettlebells",
+  "autor": "Santeri Viinamäki",
+  "licencia": "CC BY 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Omasali_kettlebells.JPG"
+ },
+ {
+  "key": "boxeo",
+  "titulo": "Kettlebell Clean and Jerk 21 Catch and Transition",
+  "autor": "Taco fleur",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Kettlebell_Clean_and_Jerk_21_Catch_and_Transition.jpg"
+ },
+ {
+  "key": "spinning",
+  "titulo": "US Navy 120208-N-JN664-008 Chief Aviation Boatswain's Mate (Fuel) Richard Palmer participates in a spinning class aboard the Nimitz-class aircraft",
+  "autor": "U.S. Navy photo by Mass Communication Specialist Seaman Apprentice Karolina A. Martinez",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:US_Navy_120208-N-JN664-008_Chief_Aviation_Boatswain%27s_Mate_(Fuel)_Richard_Palmer_participates_in_a_spinning_class_aboard_the_Nimitz-class_aircraft.jpg"
+ },
+ {
+  "key": "salon",
+  "titulo": "Integral Yoga Hatha",
+  "autor": "Joellepearson",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Integral_Yoga_Hatha.jpg"
+ },
+ {
+  "key": "pesolibre",
+  "titulo": "Marines' voices echo, prompt new gym hours 150927-M-AI083-067",
+  "autor": "Lance Cpl. Jason Jimenez",
+  "licencia": "Public domain",
+  "licenciaUrl": "",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Marines%27_voices_echo,_prompt_new_gym_hours_150927-M-AI083-067.jpg"
+ }
+]
