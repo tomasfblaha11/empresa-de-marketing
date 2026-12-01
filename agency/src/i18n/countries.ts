@@ -26,7 +26,7 @@ export const countries: Country[] = [
   {
     id: 'uk', lang: 'en', hreflang: 'en-GB', path: '/uk/', flag: '🇬🇧',
     name: { en: 'United Kingdom', es: 'Reino Unido' },
-    currencyCode: 'GBP', price: '£49', extra: '£39',
+    currencyCode: 'GBP', price: '£49', extra: '£39', pro: { price: '£149', setup: '£590' },
     title: 'Ceibo Works | Websites for small businesses in the UK',
     description: 'Websites for gardeners, landscapers, B&Bs and holiday cottages in the UK. Built for free, looked after for £49 a month. No long contract.',
     pay: 'Monthly, by UK bank transfer or by debit or credit card through a secure payment link. Prices in pounds.',
@@ -36,7 +36,7 @@ export const countries: Country[] = [
   {
     id: 'ie', lang: 'en', hreflang: 'en-IE', path: '/ie/', flag: '🇮🇪',
     name: { en: 'Ireland', es: 'Irlanda' },
-    currencyCode: 'EUR', price: '€55', extra: '€45',
+    currencyCode: 'EUR', price: '€55', extra: '€45', pro: { price: '€169', setup: '€690' },
     title: 'Ceibo Works | Websites for small businesses in Ireland',
     description: 'Websites for landscapers, gardeners, B&Bs and holiday homes in Ireland. Built for free, looked after for €55 a month. No long contract.',
     pay: 'Monthly, by SEPA bank transfer or by debit or credit card through a secure payment link. Prices in euro.',
@@ -66,7 +66,7 @@ export const countries: Country[] = [
   {
     id: 'us', lang: 'en', hreflang: 'en-US', path: '/us/', flag: '🇺🇸',
     name: { en: 'United States', es: 'Estados Unidos' },
-    currencyCode: 'USD', price: 'US$79', extra: 'US$69',
+    currencyCode: 'USD', price: 'US$79', extra: 'US$69', pro: { price: 'US$179', setup: 'US$690' },
     title: 'Ceibo Works | Websites for small businesses in the US',
     description: 'Websites for home watch services, landscapers, cabins and B&Bs in the United States. Built for free, looked after for US$79 a month.',
     pay: 'Monthly, by bank transfer (ACH) or by debit or credit card through a secure payment link, or with PayPal. Prices in US dollars.',
@@ -76,7 +76,7 @@ export const countries: Country[] = [
   {
     id: 'uy', lang: 'es', hreflang: 'es-UY', path: '/es/uy/', flag: '🇺🇾',
     name: { en: 'Uruguay', es: 'Uruguay' },
-    currencyCode: 'USD', price: 'US$49', extra: 'US$39',
+    currencyCode: 'USD', price: 'US$49', extra: 'US$39', pro: { price: 'US$119', setup: 'US$390' },
     title: 'Ceibo Works | Páginas web para negocios pequeños en Uruguay',
     description: 'Páginas web para posadas, cabañas, estancias e inmobiliarias de Uruguay. Te la armo gratis y la mantengo por US$49 al mes, sin contrato largo.',
     pay: 'En dólares, todos los meses, con tarjeta de débito o crédito por un link de pago seguro, o con PayPal.',
@@ -86,7 +86,7 @@ export const countries: Country[] = [
   {
     id: 'cl', lang: 'es', hreflang: 'es-CL', path: '/es/cl/', flag: '🇨🇱',
     name: { en: 'Chile', es: 'Chile' },
-    currencyCode: 'USD', price: 'US$49', extra: 'US$39',
+    currencyCode: 'USD', price: 'US$49', extra: 'US$39', pro: { price: 'US$119', setup: 'US$390' },
     title: 'Ceibo Works | Páginas web para negocios pequeños en Chile',
     description: 'Páginas web para cabañas, hostales, lodges y pymes de Chile. Te la armo gratis y la mantengo por US$49 al mes, sin contrato largo.',
     pay: 'En dólares, todos los meses, con tarjeta de crédito o débito por un link de pago seguro, o con PayPal.',
@@ -96,7 +96,7 @@ export const countries: Country[] = [
   {
     id: 'ar', lang: 'es', hreflang: 'es-AR', path: '/es/ar/', flag: '🇦🇷',
     name: { en: 'Argentina', es: 'Argentina' },
-    currencyCode: 'ARS', price: 'ARS 45.000', extra: 'ARS 40.000',
+    currencyCode: 'ARS', price: 'ARS 45.000', extra: 'ARS 40.000', pro: { price: 'ARS 120.000', setup: 'ARS 250.000' },
     title: 'Ceibo Works | Páginas web para negocios pequeños en Argentina',
     description: 'Páginas web para cabañas, paisajistas y pequeños negocios de Argentina. Te la armo gratis y la mantengo cada mes, en pesos, sin contrato largo.',
     pay: 'En pesos, todos los meses, por transferencia bancaria o Mercado Pago.',

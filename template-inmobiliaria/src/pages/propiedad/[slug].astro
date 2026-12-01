@@ -25,7 +25,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script is:inline slot="head" define:vars={{ id: p.id, base }}>
     // Demo: if the admin edited the listings in this browser, show its version of the property.
-    try { if (localStorage.getItem('inmo-demo:v1')) location.replace(`${base}propiedad/ver/?id=${encodeURIComponent(id)}`); } catch {}
+    try { if (localStorage.getItem(`inmo-demo:v1:${base}`)) location.replace(`${base}propiedad/ver/?id=${encodeURIComponent(id)}`); } catch {}
   </script>
   <div class="wrap">
     <a class="back" href={`${base}#propiedades`}>{t.detail.back}</a>

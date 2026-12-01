@@ -7,18 +7,19 @@ export const settings = {
   email: 'ceiboworks@gmail.com',
   whatsapp: '', // international number, digits only, e.g. 5493430000000
   // Sample sites built from ../template into public/examples/<slug>/ (see scripts/build-examples.mjs).
-  examples: { paving: '/examples/paving/', housecare: '/examples/home-care/', rental: '/examples/holiday-cottage/' },
+  // realestate, inmobiliaria and gym come from ../template-inmobiliaria and ../template-gimnasio (scripts/build-template-examples.mjs).
+  examples: { paving: '/examples/paving/', housecare: '/examples/home-care/', rental: '/examples/holiday-cottage/', realestate: '/examples/real-estate/', inmobiliaria: '/examples/inmobiliaria/', gym: '/examples/gimnasio/' },
   preview: false, // true = noindex (site not launched yet)
   // Monthly prices per region. `langs` says in which version of the site each option appears.
   // ARS is provisional: confirm and review regularly for inflation.
   currencies: [
-    { id: 'aud', currency: 'AUD', label: { en: 'AUD', es: 'AUD' }, price: 'A$79', extra: 'A$69', langs: ['en'] },
-    { id: 'nzd', currency: 'NZD', label: { en: 'NZD', es: 'NZD' }, price: 'NZ$79', extra: 'NZ$69', langs: ['en'] },
-    { id: 'latam', currency: 'USD', label: { en: 'Chile · Uruguay', es: 'Chile y Uruguay' }, price: 'US$49', extra: 'US$39', langs: ['es'] },
-    { id: 'ars', currency: 'ARS', label: { en: 'ARS', es: 'Argentina' }, price: 'ARS 45.000', extra: 'ARS 40.000', langs: ['es'] },
-    { id: 'usd', currency: 'USD', label: { en: 'USD', es: 'Otro país' }, price: 'US$79', extra: 'US$69', langs: ['en', 'es'] },
-    { id: 'gbp', currency: 'GBP', label: { en: 'GBP', es: 'GBP' }, price: '£49', extra: '£39', langs: ['en'] },
-    { id: 'eur', currency: 'EUR', label: { en: 'EUR', es: 'EUR' }, price: '€55', extra: '€45', langs: ['en'] },
+    { id: 'aud', currency: 'AUD', label: { en: 'AUD', es: 'AUD' }, price: 'A$79', extra: 'A$69', pro: 'A$249', langs: ['en'] },
+    { id: 'nzd', currency: 'NZD', label: { en: 'NZD', es: 'NZD' }, price: 'NZ$79', extra: 'NZ$69', pro: 'NZ$249', langs: ['en'] },
+    { id: 'latam', currency: 'USD', label: { en: 'Chile · Uruguay', es: 'Chile y Uruguay' }, price: 'US$49', extra: 'US$39', pro: 'US$119', langs: ['es'] },
+    { id: 'ars', currency: 'ARS', label: { en: 'ARS', es: 'Argentina' }, price: 'ARS 45.000', extra: 'ARS 40.000', pro: 'ARS 120.000', langs: ['es'] },
+    { id: 'usd', currency: 'USD', label: { en: 'USD', es: 'Otro país' }, price: 'US$79', extra: 'US$69', pro: 'US$179', langs: ['en', 'es'] },
+    { id: 'gbp', currency: 'GBP', label: { en: 'GBP', es: 'GBP' }, price: '£49', extra: '£39', pro: '£149', langs: ['en'] },
+    { id: 'eur', currency: 'EUR', label: { en: 'EUR', es: 'EUR' }, price: '€55', extra: '€45', pro: '€169', langs: ['en'] },
   ],
 };
 
@@ -47,7 +48,7 @@ export const t = {
       lead: 'A few sample designs. Yours is built around your own photos, your words and your customers.',
       label: 'Sample design',
       phone: 'on a phone',
-      items: { paving: 'Paving and gardens', housecare: 'Home care', rental: 'Holiday cottage' },
+      items: { paving: 'Paving and gardens', housecare: 'Home care', rental: 'Holiday cottage', realestate: 'Real estate agency, with admin panel', inmobiliaria: 'Real estate agency (Spanish)', gym: 'Gym with class timetable (Spanish)' },
       alt: { desktop: 'Home page of a sample website for', mobile: 'Mobile view of a sample website for' },
       open: 'Explore a sample website:',
       note: '',
@@ -107,7 +108,8 @@ export const t = {
       ],
       foot: '6-month minimum, then month to month.',
       sample: 'See a sample real estate website',
-      sampleUrl: 'https://demo-qaiiig3m.vercel.app/',
+      sampleUrl: '/examples/real-estate/',
+      intl: 'Websites with your own admin panel (real estate, car yards, catalogues): from',
     },
     about: {
       title: 'Who’s behind it',
@@ -178,10 +180,10 @@ export const t = {
       lead: 'Algunos diseños de muestra. La tuya se arma con tus fotos, tus palabras y tus clientes.',
       label: 'Diseño de muestra',
       phone: 'en el teléfono',
-      items: { paving: 'Pavimentos y jardines', housecare: 'Cuidado de casas', rental: 'Cabaña de vacaciones' },
+      items: { paving: 'Pavimentos y jardines', housecare: 'Cuidado de casas', rental: 'Cabaña de vacaciones', realestate: 'Inmobiliaria (en inglés)', inmobiliaria: 'Inmobiliaria con panel de carga', gym: 'Gimnasio con grilla de clases' },
       alt: { desktop: 'Página de inicio de una web de muestra para', mobile: 'Vista en teléfono de una web de muestra para' },
       open: 'Recorre una web de muestra:',
-      note: 'Las webs de muestra están en inglés.',
+      note: 'La inmobiliaria y el gimnasio están en español; las demás muestras, en inglés.',
     },
     draft: {
       title: '¿Quieres una así para tu negocio?',
@@ -221,6 +223,25 @@ export const t = {
         { where: 'Argentina', how: 'En pesos, por transferencia bancaria o Mercado Pago.' },
         { where: 'Otros países', how: 'En dólares, con tarjeta o PayPal.' },
       ],
+    },
+    pro: {
+      title: 'Webs con panel de carga propio',
+      lead: 'Para negocios que cambian su contenido todas las semanas: inmobiliarias, concesionarias, gimnasios con clases y cualquiera con catálogo. Cargas y editas tus fichas tú mismo, con fotos, desde el teléfono o la computadora.',
+      from: 'Desde',
+      setup: 'Puesta en marcha, carga inicial y capacitación:',
+      setupFree: 'gratis si pagas el año por adelantado',
+      includes: [
+        'Panel con usuario y contraseña para hasta 3 personas',
+        'Fichas ilimitadas, con fotos que se achican solas',
+        'Consultas guardadas en el panel y enviadas a tu email',
+        'Una página por cada ficha, preparada para Google',
+        'Cargamos nosotros tus primeras 30 fichas',
+        'Copias de seguridad diarias y hasta 4 cambios por mes hechos por nosotros',
+      ],
+      foot: 'Mínimo 6 meses y después mes a mes.',
+      sample: 'Ver una inmobiliaria de muestra',
+      sampleUrl: '/examples/inmobiliaria/',
+      intl: 'Webs con panel de carga propio (inmobiliarias, concesionarias, catálogos): desde',
     },
     about: {
       title: 'Quién está detrás',

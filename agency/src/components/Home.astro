@@ -141,6 +141,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
                 <div class="price" data-cur={cur.id}>
                   <p class="amount">{cur.price} <small>{c.pricing.per}</small></p>
                   <p class="extra">{c.pricing.extra} <strong>{cur.extra}</strong> {c.pricing.per}</p>
+                  <p class="extra">{c.pro.intl} <strong>{cur.pro}</strong> {c.pricing.per}. <a href={c.pro.sampleUrl}>{c.pro.sample}</a></p>
                 </div>
               ))}
             </div>
@@ -158,16 +159,16 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
           )}
           {country && <p class="others-link"><a href="#countries" data-country-picker>{c.country.otherCountries}</a></p>}
         </div>
-        {country?.pro && lang === 'en' && (
+        {country?.pro && (
           <div class="pro" aria-labelledby="pro-title">
-            <h3 id="pro-title">{t.en.pro.title}</h3>
-            <p class="sub">{t.en.pro.lead}</p>
+            <h3 id="pro-title">{c.pro.title}</h3>
+            <p class="sub">{c.pro.lead}</p>
             <div class="price-box">
-              <p class="amount"><small>{t.en.pro.from}</small> {country.pro.price} <small>{c.pricing.per}</small></p>
-              <p class="extra">{t.en.pro.setup} <strong>{country.pro.setup}</strong>, {t.en.pro.setupFree}.</p>
-              <ul class="pro-list">{t.en.pro.includes.map((x) => <li>{x}</li>)}</ul>
-              <p class="extra">{t.en.pro.foot}</p>
-              <p class="pro-sample"><a href={t.en.pro.sampleUrl} rel="noopener" target="_blank">{t.en.pro.sample} <span aria-hidden="true">→</span></a></p>
+              <p class="amount"><small>{c.pro.from}</small> {country.pro.price} <small>{c.pricing.per}</small></p>
+              <p class="extra">{c.pro.setup} <strong>{country.pro.setup}</strong>, {c.pro.setupFree}.</p>
+              <ul class="pro-list">{c.pro.includes.map((x) => <li>{x}</li>)}</ul>
+              <p class="extra">{c.pro.foot}</p>
+              <p class="pro-sample"><a href={c.pro.sampleUrl}>{c.pro.sample} <span aria-hidden="true">→</span></a></p>
             </div>
           </div>
         )}

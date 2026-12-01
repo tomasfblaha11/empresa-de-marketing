@@ -2,7 +2,8 @@
 // in this demo, the admin keeps its edited copy in localStorage and, when there is one, it wins.
 import type { Propiedad } from './types';
 
-export const KEY = 'inmo-demo:v1';
+// One copy per site path, so two demos on the same domain (e.g. /examples/a/ and /examples/b/) stay apart.
+export const KEY = `inmo-demo:v1:${document.documentElement.dataset.base || '/'}`;
 
 export function baseList(): Propiedad[] {
   const el = document.getElementById('data-propiedades');

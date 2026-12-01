@@ -3,6 +3,7 @@
 // past the centre like a wheel (tilt, lift and scale by distance from the middle).
 // Without JavaScript, or with reduced motion, it is a plain horizontal list you can swipe.
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { t, settings, type Lang } from '../i18n/content';
 import pavingD from '../assets/examples/paving-desktop.jpg';
 import pavingM from '../assets/examples/paving-mobile.jpg';
@@ -10,21 +11,34 @@ import careD from '../assets/examples/housecare-desktop.jpg';
 import careM from '../assets/examples/housecare-mobile.jpg';
 import rentalD from '../assets/examples/rental-desktop.jpg';
 import rentalM from '../assets/examples/rental-mobile.jpg';
+import realestateD from '../assets/examples/realestate-desktop.jpg';
+import realestateM from '../assets/examples/realestate-mobile.jpg';
+import inmobiliariaD from '../assets/examples/inmobiliaria-desktop.jpg';
+import inmobiliariaM from '../assets/examples/inmobiliaria-mobile.jpg';
+import gymD from '../assets/examples/gym-desktop.jpg';
+import gymM from '../assets/examples/gym-mobile.jpg';
 
-type Sample = 'paving' | 'housecare' | 'rental';
+type Sample = 'paving' | 'housecare' | 'rental' | 'realestate' | 'inmobiliaria' | 'gym';
 interface Props { lang: Lang; order?: Sample[] }
 const { lang, order = ['paving', 'housecare', 'rental'] } = Astro.props;
 const c = t[lang].examples;
-const allCards = [
+const allCards: { key: Sample; img: ImageMetadata; phone: boolean }[] = [
   { key: 'paving', img: pavingD, phone: false },
   { key: 'paving', img: pavingM, phone: true },
   { key: 'housecare', img: careD, phone: false },
   { key: 'housecare', img: careM, phone: true },
   { key: 'rental', img: rentalD, phone: false },
   { key: 'rental', img: rentalM, phone: true },
-] as const;
+  ...(lang === 'en'
+    ? [{ key: 'realestate', img: realestateD, phone: false }, { key: 'realestate', img: realestateM, phone: true }]
+    : [{ key: 'inmobiliaria', img: inmobiliariaD, phone: false }, { key: 'inmobiliaria', img: inmobiliariaM, phone: true },
+       { key: 'gym', img: gymD, phone: false }, { key: 'gym', img: gymM, phone: true }]) as { key: Sample; img: ImageMetadata; phone: boolean }[],
+];
+// The niche samples (real estate, gym) are shown in the language they are written in.
+const extra: Sample[] = lang === 'en' ? ['realestate'] : ['inmobiliaria', 'gym'];
 // Most relevant kind of business first (by country); ?for=... can reorder it again in the browser.
-const cards = [...allCards].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+const rank = (k: Sample) => (order.includes(k) ? order.indexOf(k) : order.length);
+const cards = [...allCards].sort((a, b) => rank(a.key) - rank(b.key));
 ---
 <section class="wheel" id="work" aria-labelledby="work-title" data-wheel>
   <div class="stage">
@@ -64,7 +78,7 @@ const cards = [...allCards].sort((a, b) => order.indexOf(a.key) - order.indexOf(
   <div class="wrap more">
     <p>{c.open}</p>
     <ul role="list" class="links">
-      {(['paving', 'housecare', 'rental'] as const).map((k) => (
+      {([...order.filter((k) => ['paving', 'housecare', 'rental'].includes(k)), ...extra] as Sample[]).map((k) => (
         <li><a class="btn btn--quiet btn--sm" href={settings.examples[k]}>{c.items[k]}</a></li>
       ))}
     </ul>

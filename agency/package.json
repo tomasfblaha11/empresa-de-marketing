@@ -10,7 +10,7 @@
     "build": "npm run examples && astro check && astro build",
     "preview": "astro preview",
     "test": "playwright test --trace off",
-    "examples": "npm --prefix ../template ci --no-audit --no-fund && node scripts/build-examples.mjs"
+    "examples": "npm --prefix ../template ci --no-audit --no-fund && node scripts/build-examples.mjs && npm --prefix ../template-inmobiliaria ci --no-audit --no-fund && npm --prefix ../template-gimnasio ci --no-audit --no-fund && node scripts/build-template-examples.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "5.3.0",

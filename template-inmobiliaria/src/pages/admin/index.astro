@@ -152,12 +152,12 @@ const base = import.meta.env.BASE_URL;
   const DEMO_PIN = '1234';
 
   // ---- gate ----
-  const unlocked = () => { try { return sessionStorage.getItem('inmo-admin') === '1'; } catch { return false; } };
+  const unlocked = () => { try { return sessionStorage.getItem(`inmo-admin:${base}`) === '1'; } catch { return false; } };
   function open() { $('[data-gate]').hidden = true; $('[data-panel]').hidden = false; draw(); }
   $('[data-gate-form]').addEventListener('submit', (e) => {
     e.preventDefault();
     const pin = String(new FormData(e.currentTarget as HTMLFormElement).get('pin'));
-    if (pin === DEMO_PIN) { try { sessionStorage.setItem('inmo-admin', '1'); } catch { /* still open for this page */ } open(); }
+    if (pin === DEMO_PIN) { try { sessionStorage.setItem(`inmo-admin:${base}`, '1'); } catch { /* still open for this page */ } open(); }
     else $('[data-gate-error]').hidden = false;
   });
 

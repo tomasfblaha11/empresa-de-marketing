@@ -34,6 +34,15 @@ usados y cualquiera con catálogo. El cliente carga y edita sus fichas desde su 
 |---|---|---|
 | Nueva Zelanda | NZ$ 249 | NZ$ 990 |
 | Australia | A$ 249 | A$ 990 |
+| Reino Unido | £ 149 | £ 590 |
+| Irlanda | € 169 | € 690 |
+| Estados Unidos y otros países | US$ 179 | US$ 690 |
+| Chile y Uruguay | US$ 119 | US$ 390 |
+| Argentina | ARS 120.000 (provisorio, revisar por inflación) | ARS 250.000 |
+
+Criterio (2026-12-01): NZ/AU aprobado por Tomas; el resto lo fijé en proporción al plan web de cada
+país (unas 2,5 a 3 veces la cuota) y al mercado local (en Argentina, las webs inmobiliarias con panel
+se cobran $400.000–800.000 de pago único o $39.000–79.000 por mes en planes de plantilla).
 
 - **Alta gratis** si paga el año por adelantado.
 - **Permanencia: mínimo 6 meses**, después mes a mes.
@@ -46,7 +55,7 @@ usados y cualquiera con catálogo. El cliente carga y edita sus fichas desde su 
 - **Costo estimado por cliente:** US$ 10–30/mes (base de datos, fotos y mails), más el Vercel Pro.
 - **Antes del primer cliente Pro:** pasar el panel de la plantilla inmobiliaria de demo
   (localStorage) a uno real (login, base de datos y fotos en la nube).
-- En la web se muestra como "From NZ$249 per month" en /nz/ y /au/, con link a la demo de inmobiliaria.
+- En la web se muestra en todas las páginas de país ("From …" / "Desde …") y en las internacionales, con link a la inmobiliaria de muestra.
 
 ## Si el cliente se va
 
