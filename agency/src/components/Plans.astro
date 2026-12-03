@@ -1,0 +1,90 @@
+---
+// Three plans for Argentina, in pesos (prices in countries.ts, copy in content.ts es.plans).
+// Business is the recommended one. Each button opens the contact form with that plan selected.
+import type { Country } from '../i18n/countries';
+import { t } from '../i18n/content';
+
+interface Props { country: Country }
+const { country } = Astro.props;
+const c = t.es.plans;
+const prices = country.plans!;
+---
+<section class="section plans" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <h2 id="pricing-title">{c.title} <span aria-hidden="true">{country.flag}</span></h2>
+    <p class="sub">{c.lead}</p>
+
+    <ol role="list" class="tiers">
+      {c.tiers.map((tier) => {
+        const top = tier.id === 'business';
+        return (
+          <li class:list={['tier', { top }]} aria-labelledby={`plan-${tier.id}`}>
+            {top && <p class="badge">{c.recommended}</p>}
+            <p class="level">{tier.level}</p>
+            <h3 id={`plan-${tier.id}`}>{tier.name}</h3>
+            <p class="for">{tier.for}</p>
+            <p class="amount">{prices[tier.id as keyof typeof prices]} <small>{c.per}</small></p>
+            <a class:list={['btn', top ? 'btn--primary' : 'btn--quiet']} href="#contact" data-plan={tier.name}>{c.cta}<span class="sr-only"> {tier.name}</span></a>
+            {tier.intro && <p class="intro">{tier.intro}</p>}
+            <ul role="list" class="feats">{tier.features.map((f) => <li>{f}</li>)}</ul>
+            <p class="ideal">{tier.ideal}</p>
+          </li>
+        );
+      })}
+    </ol>
+
+    <div class="terms">
+      <ul role="list">{c.terms.map((x) => <li>{x}</li>)}</ul>
+      <div class="extra">
+        <h3>{c.extraTitle}</h3>
+        <p>{c.extra}</p>
+      </div>
+    </div>
+    <p class="pay"><strong>{t.es.pricing.payTitle}:</strong> {country.pay}</p>
+  </div>
+</section>
+
+<script>
+  // "Solicitar propuesta" on a plan preselects it in the form.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-plan]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const select = document.querySelector<HTMLSelectElement>('#contact-form select[name="plan"]');
+      if (select) select.value = a.dataset.plan!;
+    });
+  });
+</script>
+
+<style>
+  .sub { margin-top: 1rem; color: var(--muted); font-size: var(--step-1); line-height: 1.45; max-width: 56ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .tiers { display: grid; gap: 1.25rem; margin-top: 2.5rem; align-items: start; }
+  @media (min-width: 60rem) { .tiers { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+  .tier { position: relative; display: flex; flex-direction: column; padding: 1.75rem; border-radius: calc(var(--radius) * 1.6); background: #fff; border: 1px solid var(--line); }
+  .tier.top { border: 2px solid var(--ceibo); box-shadow: 0 30px 60px -40px rgb(155 12 35 / 0.6); }
+  @media (min-width: 60rem) { .tier.top { margin-top: -0.75rem; padding-block: 2.25rem; } }
+  .badge { position: absolute; top: -0.85rem; left: 1.75rem; padding: 0.2rem 0.8rem; border-radius: 999px; background: var(--ceibo); color: #fff; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.02em; }
+  .level { font-size: var(--step--1); font-weight: 650; color: var(--ceibo-dark); text-transform: uppercase; letter-spacing: 0.06em; }
+  .tier h3 { margin-top: 0.35rem; font-size: var(--step-2); }
+  .for { margin-top: 0.6rem; color: var(--muted); font-size: var(--step--1); min-height: 3.2em; }
+  .amount { margin-top: 1.25rem; font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+  .amount small { display: block; margin-top: 0.4rem; font-size: var(--step--1); font-weight: 500; color: var(--muted); }
+  .tier .btn { margin-top: 1.25rem; width: 100%; }
+  .intro { margin-top: 1.5rem; font-weight: 650; font-size: var(--step--1); }
+  .feats { display: grid; gap: 0.55rem; margin-top: 0.9rem; font-size: var(--step--1); }
+  .tier:not(:has(.intro)) .feats { margin-top: 1.5rem; }
+  .feats li { position: relative; padding-left: 1.6rem; }
+  .feats li::before { content: ''; position: absolute; left: 0.1rem; top: 0.45em; width: 0.8rem; height: 0.45rem; border-left: 2px solid var(--river); border-bottom: 2px solid var(--river); transform: rotate(-45deg); }
+  .ideal { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+
+  .terms { display: grid; gap: 1.5rem; margin-top: 2.5rem; font-size: var(--step--1); color: var(--muted); }
+  @media (min-width: 48rem) { .terms { grid-template-columns: 1.2fr 1fr; gap: 3rem; } }
+  .terms ul { display: grid; gap: 0.5rem; }
+  .terms li { position: relative; padding-left: 1rem; }
+  .terms li::before { content: '·'; position: absolute; left: 0; font-weight: 700; color: var(--ceibo); }
+  .extra { padding: 1.25rem; border-radius: var(--radius); background: var(--paper-2); }
+  .extra h3 { font-size: var(--step-0); color: var(--ink); }
+  .extra p { margin-top: 0.4rem; }
+  .pay { margin-top: 1.5rem; font-size: var(--step--1); color: var(--muted); }
+  .pay strong { color: var(--ink); }
+</style>

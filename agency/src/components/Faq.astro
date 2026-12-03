@@ -1,0 +1,29 @@
+---
+// Questions as native <details>, no JavaScript.
+interface Props { title: string; items: readonly { q: string; a: string }[] }
+const { title, items } = Astro.props;
+---
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">{title}</h2>
+    <div class="faq">
+      {items.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .narrow { max-width: 46rem; }
+  .faq { margin-top: 2rem; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding-block: 1.1rem; font-weight: 600; font-size: var(--step-1); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--ceibo); font-weight: 500; }
+  details[open] summary::after { content: '−'; }
+  details p { padding-bottom: 1.2rem; color: var(--muted); }
+</style>

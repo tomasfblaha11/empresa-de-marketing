@@ -1,0 +1,40 @@
+---
+// Phones only: a bar fixed at the bottom with the main action, shown once the hero is out of
+// view and hidden again when the contact form is on screen.
+import { t, settings } from '../i18n/content';
+const c = t.es;
+const wa = settings.whatsapp ? `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(c.contact.waText)}` : '';
+---
+<div class="mcta" data-mcta hidden>
+  <a class="btn btn--primary" href="#contact">{c.mobileCta}</a>
+  {wa && <a class="btn btn--quiet" href={wa} rel="noopener">WhatsApp</a>}
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mcta]');
+  const hero = document.querySelector('.hero');
+  const contact = document.getElementById('contact');
+  if (bar && hero && contact && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let atContact = false;
+    const update = () => bar.classList.toggle('on', pastHero && !atContact);
+    bar.hidden = false;
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }).observe(contact);
+  }
+</script>
+
+<style>
+  .mcta {
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; gap: 0.5rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgb(252 252 250 / 0.96); border-top: 1px solid var(--line);
+    transform: translateY(110%); transition: transform 200ms ease;
+  }
+  .mcta[hidden] { display: none; }
+  .mcta.on { transform: none; }
+  @media (max-width: 47.99rem) { :global(body:has(.mcta.on)) { padding-bottom: 4.5rem; } }
+  .mcta .btn { flex: 1; }
+  @media (min-width: 48rem) { .mcta { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mcta { transition: none; } }
+</style>

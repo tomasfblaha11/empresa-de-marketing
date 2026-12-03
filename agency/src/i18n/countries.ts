@@ -13,8 +13,11 @@ export interface Country {
   name: { en: string; es: string };
   currencyCode: string;
   price: string; // monthly fee
-  extra: string; // each extra website
+  extra?: string; // each extra website (single-plan countries)
   pro?: { price: string; setup: string }; // Pro plan (own admin panel), where we offer it
+  // Three-tier plans (Argentina only, in pesos). When set, they replace price/extra/pro on the home
+  // page. Never converted to other currencies.
+  plans?: { essential: string; business: string; professional: string };
   title: string;
   description: string;
   pay: string; // how clients in this country pay
@@ -96,9 +99,10 @@ export const countries: Country[] = [
   {
     id: 'ar', lang: 'es', hreflang: 'es-AR', path: '/es/ar/', flag: '🇦🇷',
     name: { en: 'Argentina', es: 'Argentina' },
-    currencyCode: 'ARS', price: 'ARS 45.000', extra: 'ARS 40.000', pro: { price: 'ARS 120.000', setup: 'ARS 250.000' },
-    title: 'Ceibo Works | Páginas web para negocios pequeños en Argentina',
-    description: 'Páginas web para cabañas, paisajistas y pequeños negocios de Argentina. Te la armo gratis y la mantengo cada mes, en pesos, sin contrato largo.',
+    currencyCode: 'ARS', price: 'ARS 59.900',
+    plans: { essential: 'ARS 59.900', business: 'ARS 99.900', professional: 'ARS 149.900' },
+    title: 'Ceibo Works | Páginas web por suscripción mensual en Argentina',
+    description: 'Webs profesionales a medida para inmobiliarias, concesionarias, gimnasios, hoteles y empresas de servicios de Argentina. Planes desde ARS 59.900 por mes, sin costo de alta.',
     pay: 'En pesos, todos los meses, por transferencia bancaria o Mercado Pago.',
     niches: ['stay', 'gardens', 'homecare'],
     timezones: /^America\/(Argentina|Buenos_Aires|Cordoba|Mendoza|Catamarca|Jujuy)/,

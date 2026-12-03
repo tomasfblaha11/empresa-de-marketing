@@ -9,7 +9,7 @@ Actualizado el 2026-11-27. Cambio principal: **sin contrato de 12 meses** (míni
 | Nueva Zelanda | NZ$ 79 | NZ$ 69 |
 | Estados Unidos y otros países | US$ 79 | US$ 69 |
 | Chile y Uruguay | US$ 49 | US$ 39 |
-| Argentina | ARS 45.000 (provisorio, revisar por inflación) | ARS 40.000 |
+| Argentina | Ver **Planes Argentina** más abajo | — |
 
 - **Armado de la web: gratis.**
 - **Permanencia: mínimo 3 meses**, después mes a mes y cancela cuando quiera.
@@ -38,7 +38,7 @@ usados y cualquiera con catálogo. El cliente carga y edita sus fichas desde su 
 | Irlanda | € 169 | € 690 |
 | Estados Unidos y otros países | US$ 179 | US$ 690 |
 | Chile y Uruguay | US$ 119 | US$ 390 |
-| Argentina | ARS 120.000 (provisorio, revisar por inflación) | ARS 250.000 |
+| Argentina | Ver **Planes Argentina** (Professional) | — |
 
 Criterio (2026-12-01): NZ/AU aprobado por Tomas; el resto lo fijé en proporción al plan web de cada
 país (unas 2,5 a 3 veces la cuota) y al mercado local (en Argentina, las webs inmobiliarias con panel
@@ -56,6 +56,41 @@ se cobran $400.000–800.000 de pago único o $39.000–79.000 por mes en planes
 - **Antes del primer cliente Pro:** pasar el panel de la plantilla inmobiliaria de demo
   (localStorage) a uno real (login, base de datos y fotos en la nube).
 - En la web se muestra en todas las páginas de país ("From …" / "Desde …") y en las internacionales, con link a la inmobiliaria de muestra.
+
+## Planes Argentina — aprobado el 2026-12-03
+
+Exclusivos para negocios de Argentina, en pesos. No se convierten ni se muestran como precio
+internacional. En la web: solo en `/es/ar/` (y "desde ARS 59.900" en la página de Paraná).
+Datos en `agency/src/i18n/countries.ts` (`plans`) y textos en `agency/src/i18n/content.ts` (`es.plans`).
+
+| Plan | Cuota mensual | Nivel | Permanencia mínima |
+|---|---|---|---|
+| Essential | ARS 59.900 | Presencia profesional | 3 meses |
+| Business (recomendado) | ARS 99.900 | Más consultas | 3 meses |
+| Professional | ARS 149.900 | Gestión propia (panel de administración) | 6 meses |
+
+- **Sin costo de alta** en ningún plan (decisión de Tomas, 2026-12-03).
+- Pago anual por adelantado: 2 meses sin cargo. Cobro por transferencia o Mercado Pago.
+- **Essential:** diseño personalizado, hasta 5 secciones, responsive, WhatsApp, formulario de
+  contacto, Google Maps, SEO técnico básico, hosting, SSL, mantenimiento técnico, 1 modificación
+  de contenido por mes.
+- **Business:** todo lo anterior, más hasta 10 secciones, catálogo de productos o servicios,
+  galerías interactivas, formularios personalizados, SEO on-page, optimización de velocidad,
+  herramientas de medición y hasta 3 modificaciones por mes.
+- **Professional:** todo lo anterior, más catálogos dinámicos, panel de administración, fichas
+  individuales, filtros de búsqueda, gestión de fotos y publicaciones, formularios avanzados,
+  integraciones específicas dentro del alcance acordado, copias de seguridad diarias y soporte
+  prioritario.
+- **Se presupuestan aparte:** sistemas de reservas, CRM, tiendas y pagos online, integraciones
+  complejas y todo lo que exceda el alcance de cada plan.
+- Ya no se ofrece "web adicional del mismo dueño" a ARS 40.000 ni el Pro a ARS 120.000 + alta.
+
+**Pendiente de aprobar antes de publicarlo** (no está en la web):
+- Qué cuenta como una modificación (propuesta: un cambio sobre contenido existente, como un texto,
+  una foto, un precio, un horario o una ficha, de hasta unos 30 minutos; secciones o funciones
+  nuevas se presupuestan).
+- Qué pasa con la web al cancelar (ver "Si el cliente se va": es una regla interna, no publicada).
+- Si hay aviso previo para cancelar.
 
 ## Si el cliente se va
 

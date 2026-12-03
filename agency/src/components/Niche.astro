@@ -21,6 +21,8 @@ const shots = { paving, housecare, rental };
 const sampleUrl = settings.examples[page.sample];
 const priceIds: string[] = page.prices ?? (lang === 'en' ? ['nzd', 'usd'] : ['latam', 'ars']);
 const prices = settings.currencies.filter((cur) => priceIds.includes(cur.id));
+// Spanish pages name the region of each price, so pesos never read as a conversion of dollars.
+const regional = lang === 'es' && prices.length > 1;
 const others = pages.filter((p) => p.id !== page.id && p[lang]).map((p) => p[lang]!);
 const mail = `mailto:${settings.email}?subject=${encodeURIComponent(n.ctaTitle)}`;
 const abs = (p: string) => new URL(p, settings.url).href;
@@ -119,9 +121,15 @@ const jsonLd = [
         </div>
         <div class="price-box">
           <p class="from">{c.niche.from}</p>
-          <p class="amount">{prices.map((p) => p.price).join(' · ')} <small>{c.niche.per}</small></p>
+          {regional ? (
+            <ul role="list" class="regions">
+              {prices.map((p) => <li><span>{p.label.es}</span> <strong>{p.price}</strong> <small>{c.niche.per}</small></li>)}
+            </ul>
+          ) : (
+            <p class="amount">{prices.map((p) => p.price).join(' · ')} <small>{c.niche.per}</small></p>
+          )}
           <p class="foot">{c.niche.priceNote}</p>
-          <a href={`${home}#pricing`}>{c.niche.allPrices}</a>
+          <a href={priceIds.length === 1 && priceIds[0] === 'ars' ? '/es/ar/#pricing' : `${home}#pricing`}>{c.niche.allPrices}</a>
         </div>
       </div>
     </section>
@@ -185,6 +193,11 @@ const jsonLd = [
 
   .sub { margin-top: 1rem; margin-bottom: 1.5rem; color: var(--muted); font-size: var(--step-1); line-height: 1.45; }
   .narrow { max-width: 46rem; }
+  .regions { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
+  .regions li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+  .regions span { flex-basis: 100%; font-size: var(--step--1); color: var(--muted); }
+  .regions strong { font-size: var(--step-2); font-variant-numeric: tabular-nums; }
+  .regions small { color: var(--muted); }
   .price-box { padding: 1.75rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
   .from { font-weight: 650; color: var(--ceibo-dark); }
   .amount { margin-top: 0.4rem; font-size: var(--step-3); font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }

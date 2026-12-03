@@ -76,8 +76,18 @@ const zones = JSON.stringify(Object.fromEntries(countries.map((k) => [k.id, k.ti
         const link = dialog.querySelector<HTMLAnchorElement>(`a[data-country="${saved}"]`);
         if (link) location.replace(link.href + location.hash);
       } else if (!saved) {
-        dialog.showModal();
-        dialog.querySelector<HTMLAnchorElement>('.options a')?.focus(); // start on the suggested country
+        // Wait for the web font, so the open dialog does not reflow when it arrives (layout shift).
+        let opened = false;
+        const open = () => {
+          if (opened) return; // only once, even if the visitor already closed it
+          opened = true;
+          dialog.showModal();
+          dialog.querySelector<HTMLAnchorElement>('.options a')?.focus(); // start on the suggested country
+        };
+        if (document.fonts?.ready) {
+          document.fonts.ready.then(open);
+          setTimeout(open, 1500); // never wait longer than this for a slow font
+        } else open();
       }
     }
     // Close when clicking outside the box.

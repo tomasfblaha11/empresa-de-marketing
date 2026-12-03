@@ -10,15 +10,14 @@ const { lang, onHome = false, enHref, esHref, country, homeHref } = Astro.props;
 const c = t[lang];
 const home = homeHref ?? (lang === 'en' ? '/' : '/es/');
 const to = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
+const items = 'items' in c.nav ? c.nav.items : [{ id: 'how', label: c.nav.how }, { id: 'pricing', label: c.nav.pricing }, { id: 'about', label: c.nav.about }];
 ---
 <header class="header">
   <div class="wrap bar">
     <a href={home} class="home" aria-label="Ceibo Works"><Logo /></a>
     <nav aria-label={lang === 'en' ? 'Main' : 'Principal'}>
       <ul role="list" class="nav">
-        <li class="hide-sm"><a href={to('how')}>{c.nav.how}</a></li>
-        <li class="hide-sm"><a href={to('pricing')}>{c.nav.pricing}</a></li>
-        <li class="hide-sm"><a href={to('about')}>{c.nav.about}</a></li>
+        {items.map((i) => <li class="hide-sm"><a href={to(i.id)}>{i.label}</a></li>)}
         <li>
           {country ? (
             <a class="country" href="#countries" data-country-picker>

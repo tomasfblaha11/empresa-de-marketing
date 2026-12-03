@@ -1,0 +1,125 @@
+---
+// Proposal request form. Posts to /api/contact (Vercel function in agency/api/contact.js), which
+// emails it to us through Resend. With JavaScript it sends without leaving the page; without it,
+// the function answers with a short thank-you page. If sending fails, the visitor sees our email.
+import { t, settings } from '../i18n/content';
+
+interface Props { showPlan?: boolean }
+const { showPlan = false } = Astro.props;
+const c = t.es.form;
+const error = c.error.replace('{email}', settings.email);
+---
+<form id="contact-form" class="form" action="/api/contact" method="post" novalidate>
+  <div class="row two">
+    <p class="field">
+      <label for="cf-name">{c.name}</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+    </p>
+    <p class="field">
+      <label for="cf-email">{c.email}</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" spellcheck="false" />
+    </p>
+  </div>
+  <div class="row two">
+    <p class="field">
+      <label for="cf-phone">{c.phone} <span class="opt">{c.optional}</span></label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" />
+    </p>
+    <p class="field">
+      <label for="cf-sector">{c.sector}</label>
+      <select id="cf-sector" name="sector" required>
+        <option value="" selected disabled>—</option>
+        {c.sectors.map((s) => <option>{s}</option>)}
+      </select>
+    </p>
+  </div>
+  {showPlan && (
+    <p class="field">
+      <label for="cf-plan">{c.plan}</label>
+      <select id="cf-plan" name="plan">{c.plans.map((p) => <option>{p}</option>)}</select>
+    </p>
+  )}
+  <p class="field">
+    <label for="cf-message">{c.message} <span class="opt">{c.optional}</span></label>
+    <textarea id="cf-message" name="message" rows="4" maxlength="2000" aria-describedby="cf-message-hint"></textarea>
+    <span class="hint" id="cf-message-hint">{c.messageHint}</span>
+  </p>
+  <!-- Spam traps: a field people never see, and the time the form was opened. -->
+  <p class="trap" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <input type="hidden" name="t" value="" />
+  <input type="hidden" name="page" value="" />
+
+  <div class="send">
+    <button class="btn btn--primary" type="submit" data-label={c.submit} data-sending={c.sending}>{c.submit}</button>
+    <p class="privacy">{c.privacy} <a href="/es/privacidad/">{c.privacyLink}</a>.</p>
+  </div>
+  <p class="status" role="status" aria-live="polite" data-ok={c.ok} data-error={error} data-invalid={c.invalid}></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    (form.elements.namedItem('t') as HTMLInputElement).value = String(Date.now());
+    (form.elements.namedItem('page') as HTMLInputElement).value = location.pathname;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.className = 'status';
+      if (!form.checkValidity()) {
+        const bad = form.querySelector<HTMLElement>(':invalid');
+        form.classList.add('checked');
+        status.textContent = status.dataset.invalid!;
+        status.classList.add('error');
+        bad?.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = button.dataset.sending!;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        status.textContent = status.dataset.ok!;
+        status.classList.add('ok');
+        form.reset();
+        form.classList.remove('checked');
+        (form.elements.namedItem('t') as HTMLInputElement).value = String(Date.now());
+      } catch {
+        status.textContent = status.dataset.error!;
+        status.classList.add('error');
+      } finally {
+        button.disabled = false;
+        button.textContent = button.dataset.label!;
+      }
+    });
+  }
+</script>
+
+<style>
+  .form { display: grid; gap: 1rem; margin-top: 2rem; padding: clamp(1.25rem, 1rem + 2vw, 2rem); border-radius: calc(var(--radius) * 1.6); background: #fff; border: 1px solid var(--line); text-align: left; }
+  .row { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .row.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 0.35rem; max-width: none; }
+  label { font-weight: 600; font-size: var(--step--1); }
+  .opt, .hint { font-weight: 400; color: var(--muted); font-size: var(--step--1); }
+  input, select, textarea {
+    width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 1px solid #c9cec7; border-radius: 8px;
+    background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem;
+  }
+  textarea { resize: vertical; min-height: 6.5rem; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+  .checked :invalid { border-color: var(--ceibo); background: #fff6f7; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+  .send .btn[disabled] { opacity: 0.7; cursor: progress; }
+  .privacy { font-size: var(--step--1); color: var(--muted); }
+  .status:empty { display: none; }
+  .status { padding: 0.9rem 1rem; border-radius: 8px; font-weight: 600; max-width: none; }
+  .status.ok { background: #e8f1ec; color: var(--river); }
+  .status.error { background: #fff0f2; color: var(--ceibo-dark); }
+</style>

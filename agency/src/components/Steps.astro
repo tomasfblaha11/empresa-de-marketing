@@ -1,0 +1,28 @@
+---
+// "How it works" in three numbered steps (copy in content.ts).
+import { t, type Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const c = t[Astro.props.lang];
+---
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">{c.steps.title}</h2>
+    <ol role="list" class="steps">
+      {c.steps.items.map((s, i) => (
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { display: grid; gap: 2rem; margin-top: 2.5rem; }
+  .steps li { position: relative; padding-top: 3.25rem; }
+  .num { position: absolute; top: 0; left: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--ceibo); color: #fff; font-weight: 650; }
+  .steps p { margin-top: 0.5rem; color: var(--muted); }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+</style>
