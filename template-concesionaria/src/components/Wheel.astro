@@ -1,0 +1,144 @@
+---
+// Featured cars on a vertical drum: the section is tall and its stage sticks to the screen,
+// so scrolling turns the drum one car at a time. Each item is a plain link (keyboard and
+// screen readers just get a list of links); with reduced motion it becomes a sideways row.
+import type { Vehiculo } from '../lib/types';
+import { CONDICIONES, titulo } from '../lib/types';
+import { wheelItemHTML, precio, datos, href } from '../lib/render';
+import { t } from '../i18n';
+
+interface Props { items: Vehiculo[] }
+const { items } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const first = items[0];
+---
+<section id="destacadas" class="wheel" style={`--n:${items.length}`} aria-labelledby="destacadas-title" data-wheel>
+  <div class="wrap wheel-stage">
+    <div class="w-info" aria-live="polite">
+      <p class="eyebrow" id="destacadas-title">{t.wheel.title}</p>
+      <p class="w-count"><b data-w-index>01</b> / <span data-w-total>{String(items.length).padStart(2, '0')}</span></p>
+      {first && (
+        <>
+          <p class="eyebrow fade" data-w-kind>{CONDICIONES[first.condicion]} · {first.anio}</p>
+          <h2 class="w-title fade" data-w-title>{titulo(first)}</h2>
+          <p class="w-price fade" data-w-price>{precio(first)}</p>
+          <div class="fade" data-w-datos set:html={datos(first)} />
+          <p><a class="btn" href={href(first, base)} data-w-link>{t.wheel.see}</a></p>
+        </>
+      )}
+      <div class="w-progress" aria-hidden="true"><span data-w-bar></span></div>
+      <p class="w-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        {t.wheel.hint}
+      </p>
+    </div>
+    <div class="drum-wrap">
+      <div class="drum" data-drum set:html={items.map((p, i) => wheelItemHTML(p, i, base)).join('')} />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { list, localList } from '../lib/store';
+  import { wheelItemHTML, precio, datos, href } from '../lib/render';
+  import { CONDICIONES, titulo } from '../lib/types';
+
+  const section = document.querySelector<HTMLElement>('[data-wheel]');
+  const drum = document.querySelector<HTMLElement>('[data-drum]');
+  const base = document.documentElement.dataset.base || '/';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (section && drum) {
+    // The admin (demo) may have changed which cars are featured.
+    const items = list().filter((p) => p.destacada);
+    if (localList()) {
+      drum.innerHTML = items.map((p, i) => wheelItemHTML(p, i, base)).join('');
+      section.style.setProperty('--n', String(Math.max(items.length, 1)));
+      section.querySelector('[data-w-total]')!.textContent = String(items.length).padStart(2, '0');
+    }
+    if (!items.length) section.hidden = true;
+
+    const els = [...drum.querySelectorAll<HTMLElement>('.w-item')];
+    const info = section.querySelector<HTMLElement>('.w-info')!;
+    const $ = (s: string) => section.querySelector<HTMLElement>(s);
+    const STEP = 24; // degrees between two cars on the drum
+    let current = -1;
+
+    function geometry() {
+      const h = els[0]?.offsetHeight ?? 400;
+      const r = h / 2 / Math.tan((STEP / 2) * Math.PI / 180) + 8;
+      drum!.style.setProperty('--r', `${r}px`);
+      drum!.style.setProperty('--step', String(STEP));
+      return r;
+    }
+    let radius = geometry();
+
+    function show(i: number) {
+      if (i === current || !items[i]) return;
+      const first = current === -1;
+      current = i;
+      const p = items[i];
+      const apply = () => {
+        $('[data-w-index]')!.textContent = String(i + 1).padStart(2, '0');
+        $('[data-w-kind]')!.textContent = `${CONDICIONES[p.condicion]} · ${p.anio}`;
+        $('[data-w-title]')!.textContent = titulo(p);
+        $('[data-w-price]')!.textContent = precio(p);
+        $('[data-w-datos]')!.innerHTML = datos(p);
+        $('[data-w-link]')!.setAttribute('href', href(p, base));
+        info.classList.remove('is-changing');
+      };
+      if (first) return apply();
+      info.classList.add('is-changing');
+      setTimeout(apply, 180);
+    }
+
+    // Each car holds still for a moment before the drum moves on to the next.
+    const dwell = (t: number) => {
+      const i = Math.floor(t), f = t - i;
+      const g = Math.min(1, Math.max(0, (f - 0.18) / 0.64));
+      return i + g * g * (3 - 2 * g);
+    };
+
+    function frame() {
+      const n = els.length;
+      const rect = section!.getBoundingClientRect();
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+      const span = section!.offsetHeight - (innerHeight - header);
+      const p = Math.min(1, Math.max(0, (header - rect.top) / Math.max(1, span)));
+      const t = dwell(p * Math.max(0, n - 1) * 0.999);
+      drum!.style.transform = `translateZ(${-radius}px) rotateX(${t * STEP}deg)`;
+      els.forEach((el, i) => {
+        const d = Math.abs(i - t);
+        el.style.opacity = String(Math.max(0, 1 - d * 0.55));
+        el.style.pointerEvents = d < 0.5 ? 'auto' : 'none';
+        el.tabIndex = 0;
+      });
+      section!.querySelector<HTMLElement>('[data-w-bar]')!.style.setProperty('--p', String(n > 1 ? t / (n - 1) : 1));
+      show(Math.round(t));
+    }
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking || still.matches) return;
+      ticking = true;
+      requestAnimationFrame(() => { frame(); ticking = false; });
+    };
+    if (!still.matches) {
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', () => { radius = geometry(); frame(); });
+      frame();
+    } else {
+      show(0);
+    }
+
+    // Tabbing onto a car scrolls the page so the drum turns to it.
+    els.forEach((el, i) => el.addEventListener('focus', () => {
+      if (still.matches || els.length < 2) return;
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 68;
+      const span = section!.offsetHeight - (innerHeight - header);
+      const top = section!.getBoundingClientRect().top + scrollY - header;
+      const p = Math.min(1, (i + 0.05) / ((els.length - 1) * 0.999));
+      scrollTo({ top: top + p * span, behavior: 'instant' as ScrollBehavior });
+    }));
+  }
+</script>

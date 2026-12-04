@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import dealer from '../../data/concesionaria.json';
+import { vehiculos } from '../../lib/photos';
+import { detailHTML, cardHTML, precio, kmText } from '../../lib/render';
+import { CONDICIONES, COMBUSTIBLES, TRANSMISIONES, TIPOS, titulo } from '../../lib/types';
+import { t } from '../../i18n';
+
+export async function getStaticPaths() {
+  const all = await vehiculos();
+  return all.map((v) => ({ params: { slug: v.id }, props: { v, all } }));
+}
+const { v, all } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const name = titulo(v);
+// Similar cars first: same body type, then same make.
+const otros = all
+  .filter((o) => o.id !== v.id)
+  .sort((a, b) => Number(b.tipo === v.tipo) - Number(a.tipo === v.tipo) || Number(b.marca === v.marca) - Number(a.marca === v.marca))
+  .slice(0, 3);
+const url = new URL(`${base}vehiculo/${v.id}/`, dealer.siteUrl).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Car', name, url, description: v.descripcion,
+  brand: { '@type': 'Brand', name: v.marca }, model: v.modelo, vehicleConfiguration: v.version,
+  modelDate: String(v.anio), bodyType: TIPOS[v.tipo], color: v.color || undefined, numberOfDoors: v.puertas || undefined,
+  fuelType: COMBUSTIBLES[v.combustible], vehicleTransmission: TRANSMISIONES[v.transmision],
+  mileageFromOdometer: { '@type': 'QuantitativeValue', value: v.km, unitCode: 'KMT' },
+  itemCondition: v.condicion === '0km' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
+  image: v.img.map((f) => new URL(f.lg, dealer.siteUrl).href),
+  offers: {
+    '@type': 'Offer', price: v.precio, priceCurrency: v.moneda, availability: 'https://schema.org/InStock', url,
+    seller: { '@type': 'AutoDealer', name: dealer.nombre, telephone: dealer.telefono },
+  },
+};
+---
+<Base title={`${name} ${v.anio} | ${dealer.nombre}`} description={t.detail.desc(CONDICIONES[v.condicion], name, v.anio, kmText(v), precio(v))} path={`/vehiculo/${v.id}/`} image={v.img[0]?.lg}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <script is:inline slot="head" define:vars={{ id: v.id, base }}>
+    // Demo: if the admin edited the stock in this browser, show its version of the car.
+    try { if (localStorage.getItem(`auto-demo:v1:${base}`)) location.replace(`${base}vehiculo/ver/?id=${encodeURIComponent(id)}`); } catch {}
+  </script>
+  <div class="wrap">
+    <a class="back" href={`${base}#vehiculos`}>{t.detail.back}</a>
+    <Fragment set:html={detailHTML(v)} />
+  </div>
+  {otros.length > 0 && (
+    <section class="section" style="padding-top:0" aria-labelledby="otros-title">
+      <div class="wrap">
+        <h2 id="otros-title" class="more-title">{t.detail.more}</h2>
+        <div class="grid" set:html={otros.map((o) => cardHTML(o, base)).join('')} />
+      </div>
+    </section>
+  )}
+  <Gallery />
+</Base>

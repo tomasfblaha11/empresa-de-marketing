@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import dealer from '../data/concesionaria.json';
+import { t } from '../i18n';
+const mail = `<a href="mailto:${dealer.email}">${dealer.email}</a>`;
+---
+<Base title={`${t.privacy.title} | ${dealer.nombre}`} description={t.privacy.desc} path="/privacidad/">
+  <article class="wrap prose">
+    <h1>{t.privacy.title}</h1>
+    {t.privacy.body.map(([h, p]) => (
+      <>
+        {h && <h2>{h}</h2>}
+        <p set:html={p.replace('{email}', mail)} />
+      </>
+    ))}
+  </article>
+</Base>

@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import dealer from '../data/concesionaria.json';
+import { t } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description: string; path?: string; image?: string; noindex?: boolean; bare?: boolean }
+const { title, description, path = '/', image, noindex = false, bare = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(path, dealer.siteUrl).href;
+const robots = dealer.demo || noindex;
+const org = {
+  '@context': 'https://schema.org', '@type': 'AutoDealer', name: dealer.nombre, url: dealer.siteUrl,
+  telephone: dealer.telefono, email: dealer.email, address: { '@type': 'PostalAddress', addressLocality: dealer.direccionSchema.localidad, addressRegion: dealer.direccionSchema.region, addressCountry: dealer.direccionSchema.pais },
+  openingHours: dealer.horarioSchema,
+};
+---
+<!doctype html>
+<html lang={t.htmlLang} data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {robots && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#1c232b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={dealer.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.ogLocale} />
+    {image && <meta property="og:image" content={new URL(image, dealer.siteUrl).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    {dealer.demo && (
+      <p class="demo-bar">{t.demoBar} <a href={t.ceiboUrl}>Ceibo Works</a>. {t.demoBarEnd}</p>
+    )}
+    {!bare && <Header />}
+    <main id="main"><slot /></main>
+    {!bare && <Footer />}
+  </body>
+</html>

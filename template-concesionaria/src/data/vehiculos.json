@@ -1,0 +1,380 @@
+[
+  {
+    "id": "fiat-cronos-13-s-design-0km",
+    "marca": "Fiat",
+    "modelo": "Cronos",
+    "version": "1.3 GSE S-Design",
+    "anio": 2026,
+    "km": 0,
+    "condicion": "0km",
+    "tipo": "sedan",
+    "combustible": "nafta",
+    "transmision": "manual",
+    "precio": 31900000,
+    "moneda": "ARS",
+    "color": "Blanco",
+    "puertas": 4,
+    "descripcion": "El sedán más vendido del país, 0 km y listo para patentar. Baúl de 525 litros, pantalla táctil con Apple CarPlay y Android Auto, y un consumo bajo en ciudad y en ruta.",
+    "equipamiento": [
+      "Pantalla táctil 7\"",
+      "Apple CarPlay y Android Auto",
+      "Control de estabilidad",
+      "Sensor de estacionamiento",
+      "Llantas de aleación 16\"",
+      "Baúl de 525 litros"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": true,
+    "fotos": [
+      "cronos-a",
+      "cronos-b",
+      "cronos-c",
+      "cronos-d"
+    ],
+    "publicada": "2026-11-30"
+  },
+  {
+    "id": "volkswagen-amarok-v6-comfortline-2025",
+    "marca": "Volkswagen",
+    "modelo": "Amarok",
+    "version": "V6 Comfortline 4x4 AT",
+    "anio": 2025,
+    "km": 18000,
+    "condicion": "usado",
+    "tipo": "pickup",
+    "combustible": "diesel",
+    "transmision": "automatica",
+    "precio": 62500000,
+    "moneda": "ARS",
+    "color": "Blanco",
+    "puertas": 4,
+    "descripcion": "Un solo dueño, services oficiales al día y cubiertas nuevas. Tracción 4Motion permanente y caja automática de 8 marchas. Ideal para campo y ruta.",
+    "equipamiento": [
+      "Motor V6 3.0 TDI",
+      "Tracción 4x4 permanente",
+      "Caja automática de 8 marchas",
+      "Control de descenso",
+      "Cámara de retroceso",
+      "Cobertor de caja"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": true,
+    "fotos": [
+      "amarok-a",
+      "amarok-b"
+    ],
+    "publicada": "2026-11-28"
+  },
+  {
+    "id": "ford-ranger-wildtrak-2023",
+    "marca": "Ford",
+    "modelo": "Ranger",
+    "version": "Wildtrak 2.0 BiTurbo 4x4 AT",
+    "anio": 2023,
+    "km": 41000,
+    "condicion": "usado",
+    "tipo": "pickup",
+    "combustible": "diesel",
+    "transmision": "automatica",
+    "precio": 54000000,
+    "moneda": "ARS",
+    "color": "Naranja",
+    "puertas": 4,
+    "descripcion": "La nueva generación de la Ranger, en su versión más equipada. Pantalla vertical de 12\", cámara 360° y barras de techo. Impecable, con garantía de fábrica vigente.",
+    "equipamiento": [
+      "Pantalla vertical 12\"",
+      "Cámara 360°",
+      "Control crucero adaptativo",
+      "Asientos de cuero",
+      "Barras de techo",
+      "Enganche"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": true,
+    "fotos": [
+      "ranger-a",
+      "ranger-b"
+    ],
+    "publicada": "2026-11-27"
+  },
+  {
+    "id": "volkswagen-taos-highline-0km",
+    "marca": "Volkswagen",
+    "modelo": "Taos",
+    "version": "Highline 250 TSI AT",
+    "anio": 2026,
+    "km": 0,
+    "condicion": "0km",
+    "tipo": "suv",
+    "combustible": "nafta",
+    "transmision": "automatica",
+    "precio": 48700000,
+    "moneda": "ARS",
+    "color": "Gris",
+    "puertas": 5,
+    "descripcion": "El SUV mediano de Volkswagen con el nuevo frente. Motor turbo de 150 CV, tablero digital y techo panorámico. Entrega inmediata.",
+    "equipamiento": [
+      "Techo panorámico",
+      "Tablero digital",
+      "Cargador inalámbrico",
+      "Faros full LED",
+      "Asistente de mantenimiento de carril",
+      "6 airbags"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": true,
+    "fotos": [
+      "taos-a"
+    ],
+    "publicada": "2026-11-29"
+  },
+  {
+    "id": "peugeot-208-feline-2022",
+    "marca": "Peugeot",
+    "modelo": "208",
+    "version": "1.6 Feline Tiptronic",
+    "anio": 2022,
+    "km": 36000,
+    "condicion": "usado",
+    "tipo": "hatchback",
+    "combustible": "nafta",
+    "transmision": "automatica",
+    "precio": 22800000,
+    "moneda": "ARS",
+    "color": "Blanco",
+    "puertas": 5,
+    "descripcion": "La versión tope de gama del 208, con caja automática. Tablero 3D, techo panorámico y services en la red oficial. Muy cuidado.",
+    "equipamiento": [
+      "Tablero i-Cockpit 3D",
+      "Techo panorámico",
+      "Pantalla táctil 7\"",
+      "Cámara de retroceso",
+      "Llantas de aleación 16\""
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": true,
+    "fotos": [
+      "p208-a",
+      "p208-b"
+    ],
+    "publicada": "2026-11-25"
+  },
+  {
+    "id": "toyota-hilux-28-srx-2021",
+    "marca": "Toyota",
+    "modelo": "Hilux",
+    "version": "2.8 SRX 4x4 AT",
+    "anio": 2021,
+    "km": 78000,
+    "condicion": "usado",
+    "tipo": "pickup",
+    "combustible": "diesel",
+    "transmision": "automatica",
+    "precio": 44900000,
+    "moneda": "ARS",
+    "color": "Negro",
+    "puertas": 4,
+    "descripcion": "Hilux con todos los services en concesionario oficial. Cubiertas al 70 %, sin choques. Se entrega con verificación policial hecha.",
+    "equipamiento": [
+      "Tracción 4x4 con reductora",
+      "Control de tracción",
+      "Asientos de cuero",
+      "Climatizador",
+      "Cámara de retroceso"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": false,
+    "fotos": [
+      "hilux-a"
+    ],
+    "publicada": "2026-11-22"
+  },
+  {
+    "id": "peugeot-2008-allure-2021",
+    "marca": "Peugeot",
+    "modelo": "2008",
+    "version": "1.2 Allure AT",
+    "anio": 2021,
+    "km": 52000,
+    "condicion": "usado",
+    "tipo": "suv",
+    "combustible": "nafta",
+    "transmision": "automatica",
+    "precio": 27500000,
+    "moneda": "ARS",
+    "color": "Naranja",
+    "puertas": 5,
+    "descripcion": "SUV compacto con motor turbo y caja automática. Bajo consumo, cómodo y fácil de estacionar. Único dueño.",
+    "equipamiento": [
+      "Motor 1.2 turbo",
+      "Tablero digital",
+      "Pantalla táctil",
+      "Sensores de estacionamiento",
+      "Faros LED"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": false,
+    "fotos": [
+      "p2008-a"
+    ],
+    "publicada": "2026-11-20"
+  },
+  {
+    "id": "renault-duster-zen-2022",
+    "marca": "Renault",
+    "modelo": "Duster",
+    "version": "1.6 Zen",
+    "anio": 2022,
+    "km": 45000,
+    "condicion": "usado",
+    "tipo": "suv",
+    "combustible": "nafta",
+    "transmision": "manual",
+    "precio": 23400000,
+    "moneda": "ARS",
+    "color": "Blanco",
+    "puertas": 5,
+    "descripcion": "La Duster de siempre, con buen despeje y mucho baúl. Services al día y papeles listos para transferir.",
+    "equipamiento": [
+      "Pantalla táctil 8\"",
+      "Control crucero",
+      "Barras de techo",
+      "Sensor de estacionamiento"
+    ],
+    "financiacion": false,
+    "permuta": true,
+    "destacada": false,
+    "fotos": [
+      "duster-a"
+    ],
+    "publicada": "2026-11-18"
+  },
+  {
+    "id": "chevrolet-onix-plus-lt-2021",
+    "marca": "Chevrolet",
+    "modelo": "Onix Plus",
+    "version": "1.2 LT",
+    "anio": 2021,
+    "km": 64000,
+    "condicion": "usado",
+    "tipo": "sedan",
+    "combustible": "nafta",
+    "transmision": "manual",
+    "precio": 17900000,
+    "moneda": "ARS",
+    "color": "Gris plata",
+    "puertas": 4,
+    "descripcion": "Sedán económico y espacioso, ideal para el día a día o para trabajar. Mantenimiento al día.",
+    "equipamiento": [
+      "Pantalla MyLink",
+      "Aire acondicionado",
+      "Control de estabilidad",
+      "6 airbags"
+    ],
+    "financiacion": true,
+    "permuta": false,
+    "destacada": false,
+    "fotos": [
+      "onix-a"
+    ],
+    "publicada": "2026-11-16"
+  },
+  {
+    "id": "toyota-etios-xls-2019",
+    "marca": "Toyota",
+    "modelo": "Etios",
+    "version": "1.5 XLS",
+    "anio": 2019,
+    "km": 70000,
+    "condicion": "usado",
+    "tipo": "sedan",
+    "combustible": "nafta",
+    "transmision": "manual",
+    "precio": 13200000,
+    "moneda": "ARS",
+    "color": "Blanco",
+    "puertas": 4,
+    "descripcion": "El auto más confiable para empezar. Bajo costo de mantenimiento y repuestos en todos lados.",
+    "equipamiento": [
+      "Aire acondicionado",
+      "Dirección asistida",
+      "Cierre centralizado",
+      "Levantavidrios eléctricos"
+    ],
+    "financiacion": true,
+    "permuta": true,
+    "destacada": false,
+    "fotos": [
+      "etios-a"
+    ],
+    "publicada": "2026-11-12"
+  },
+  {
+    "id": "renault-kangoo-express-2021",
+    "marca": "Renault",
+    "modelo": "Kangoo",
+    "version": "Express 1.6 Confort",
+    "anio": 2021,
+    "km": 89000,
+    "condicion": "usado",
+    "tipo": "utilitario",
+    "combustible": "nafta",
+    "transmision": "manual",
+    "precio": 16500000,
+    "moneda": "ARS",
+    "color": "Blanco",
+    "puertas": 4,
+    "descripcion": "Utilitario de trabajo con puerta lateral corrediza y gran capacidad de carga. Listo para usar.",
+    "equipamiento": [
+      "Puerta lateral corrediza",
+      "Aire acondicionado",
+      "Dirección asistida",
+      "Separador de carga"
+    ],
+    "financiacion": true,
+    "permuta": false,
+    "destacada": false,
+    "fotos": [
+      "kangoo-a"
+    ],
+    "publicada": "2026-11-10"
+  },
+  {
+    "id": "volkswagen-gol-trend-pack-iii-2015",
+    "marca": "Volkswagen",
+    "modelo": "Gol Trend",
+    "version": "1.6 Pack III I-Motion",
+    "anio": 2015,
+    "km": 118000,
+    "condicion": "usado",
+    "tipo": "hatchback",
+    "combustible": "nafta",
+    "transmision": "automatica",
+    "precio": 10900000,
+    "moneda": "ARS",
+    "color": "Gris plata",
+    "puertas": 5,
+    "descripcion": "Un clásico, con caja automatizada I-Motion. Distribución recién hecha. Buen primer auto.",
+    "equipamiento": [
+      "Aire acondicionado",
+      "Levantavidrios eléctricos",
+      "Computadora de a bordo",
+      "Llantas de aleación"
+    ],
+    "financiacion": false,
+    "permuta": true,
+    "destacada": false,
+    "fotos": [
+      "gol-a",
+      "gol-b"
+    ],
+    "publicada": "2026-11-05"
+  }
+]

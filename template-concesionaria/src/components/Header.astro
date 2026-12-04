@@ -1,0 +1,26 @@
+---
+import dealer from '../data/concesionaria.json';
+import Logo from './Logo.astro';
+import { t } from '../i18n';
+const tel = dealer.telefono.replace(/[^\d+]/g, '');
+const base = import.meta.env.BASE_URL;
+---
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand" href={base}><Logo /><span>{dealer.nombre}</span></a>
+    <nav class="nav" aria-label={t.nav.label}>
+      <a href={`${base}#destacadas`}>{t.nav.featured}</a>
+      <a href={`${base}#vehiculos`}>{t.nav.listings}</a>
+      <a href={`${base}#nosotros`}>{t.nav.about}</a>
+      {dealer.whatsapp
+        ? <a class="btn" href={`https://wa.me/${dealer.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a>
+        : <a class="btn" href={`tel:${tel}`} aria-label={`${t.nav.call}: ${dealer.telefono}`}>{t.nav.call}</a>}
+    </nav>
+  </div>
+</header>
+<script>
+  const h = document.querySelector('[data-header]');
+  const on = () => h?.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', on, { passive: true });
+  on();
+</script>

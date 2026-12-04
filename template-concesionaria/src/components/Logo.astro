@@ -1,0 +1,13 @@
+---
+// The dealer's mark: a road curving into the horizon inside a round badge. Fictional brand for this sample.
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+const ring = light ? '#ffffff' : '#1c232b';
+const road = light ? '#f6c46e' : '#c4471d';
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="24" cy="24" r="19.5" stroke={ring} stroke-width="3.6" />
+  <path d="M7 27h34" stroke={ring} stroke-width="3" />
+  <path d="M21 27c-1 5-5 8-9 12M27 27c1 5 5 8 9 12" stroke={road} stroke-width="3.2" />
+  <path d="M24 31v2.5M24 37v2" stroke={road} stroke-width="2.6" />
+</svg>

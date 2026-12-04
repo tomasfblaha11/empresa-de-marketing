@@ -1,0 +1,39 @@
+{
+  "idioma": "es",
+  "nombre": "Litoral Automotores",
+  "slogan": "Autos 0 km y usados seleccionados en Paraná, con financiación y tu usado como parte de pago",
+  "ciudad": "Paraná, Entre Ríos",
+  "siteUrl": "https://litoral-automotores.example.com",
+  "demo": true,
+  "objetivos": [
+    {
+      "titulo": "Usados revisados",
+      "texto": "Cada usado pasa por el taller antes de publicarse. Te mostramos el informe y los papeles al día."
+    },
+    {
+      "titulo": "Tu usado vale",
+      "texto": "Lo cotizamos en el día y lo tomamos como parte de pago, sin vueltas."
+    },
+    {
+      "titulo": "Financiación a tu medida",
+      "texto": "Planes en pesos con bancos y financieras. Te decimos la cuota real antes de firmar."
+    }
+  ],
+  "nosotros": "Somos una concesionaria familiar de Paraná. Vendemos pocos autos por mes porque preferimos elegirlos bien, y te contamos todo lo que sabemos de cada uno: service, dueños anteriores y estado real.",
+  "telefono": "+54 343 400-0000",
+  "whatsapp": "5493430000000",
+  "email": "hola@litoral-automotores.example.com",
+  "direccion": "Paraná, Entre Ríos",
+  "horario": "Lunes a viernes de 9 a 19 h · Sábados de 9 a 13 h",
+  "legal": "Agencia de automotores (datos de ejemplo)",
+  "moneda": "ARS",
+  "direccionSchema": {
+    "localidad": "Paraná",
+    "region": "Entre Ríos",
+    "pais": "AR"
+  },
+  "horarioSchema": [
+    "Mo-Fr 09:00-19:00",
+    "Sa 09:00-13:00"
+  ]
+}

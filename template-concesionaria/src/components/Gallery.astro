@@ -1,0 +1,21 @@
+---
+// Behaviour for the property gallery (thumbnails swap the main photo). Markup comes from detailHTML.
+---
+<script>
+  function bind(root: ParentNode = document) {
+    root.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+      const main = g.querySelector<HTMLImageElement>('.gallery-main img');
+      g.querySelectorAll<HTMLButtonElement>('.thumb').forEach((t) => t.addEventListener('click', () => {
+        if (!main) return;
+        main.style.opacity = '0';
+        setTimeout(() => {
+          if (main.srcset && t.dataset.sm !== t.dataset.lg) main.srcset = `${t.dataset.sm} 800w, ${t.dataset.lg} 1600w`;
+          main.src = t.dataset.lg!; main.style.opacity = '1';
+        }, 160);
+        g.querySelectorAll('.thumb').forEach((x) => x.classList.toggle('is-on', x === t));
+      }));
+    });
+  }
+  bind();
+  addEventListener('gallery:bind', () => bind());
+</script>

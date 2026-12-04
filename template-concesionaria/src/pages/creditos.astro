@@ -1,0 +1,18 @@
+---
+// Photo credits: the CC licences ask for author, source and licence to be visible to visitors.
+import Base from '../layouts/Base.astro';
+import dealer from '../data/concesionaria.json';
+import creditos from '../data/creditos.json';
+import { t } from '../i18n';
+---
+<Base title={`${t.credits.title} | ${dealer.nombre}`} description={t.credits.desc} path="/creditos/">
+  <article class="wrap prose">
+    <h1>{t.credits.title}</h1>
+    <p>{t.credits.text}</p>
+    <ul>
+      {creditos.map((c) => (
+        <li><a href={c.fuente} rel="noopener">{c.titulo}</a>{c.autor && <> · {c.autor}</>} · <a href={c.licenciaUrl} rel="license noopener">{c.licencia}</a></li>
+      ))}
+    </ul>
+  </article>
+</Base>

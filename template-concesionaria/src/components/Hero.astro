@@ -1,0 +1,117 @@
+---
+// Opening: the dealer's logo and name over an illustration of a road into the city at dusk (drawn
+// here, no photo licence needed), a quick search that jumps to the filtered listing, and the goals.
+import dealer from '../data/concesionaria.json';
+import Logo from './Logo.astro';
+import { TIPOS, CONDICIONES } from '../lib/types';
+import { t } from '../i18n';
+
+interface Props { marcas: string[] }
+const { marcas } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#141a21" />
+          <stop offset=".5" stop-color="#2a3441" />
+          <stop offset=".78" stop-color="#b4532a" />
+          <stop offset="1" stop-color="#f0a95a" />
+        </linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#232a31" />
+          <stop offset="1" stop-color="#0f1418" />
+        </linearGradient>
+        <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a434c" />
+          <stop offset="1" stop-color="#1a2026" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="720" fill="url(#sky)" />
+      <g data-parallax=".06"><circle cx="1060" cy="470" r="84" fill="#ffc77d" opacity=".85" /></g>
+      <!-- City on the horizon -->
+      <g data-parallax=".1" fill="#151b21">
+        <path d="M0 500v-46h38v-22h26v22h22v-58h36v58h18v-26h30v26h26v-84h44v84h22v-40h28v40h26v-66h40v66h30v-34h24v34h28v-104h50v104h24v-48h36v48h22v-24h28v24h40v-76h44v76h28v-30h34v30h40v-60h46v60h30v-38h34v38h44v-90h52v90h26v-44h30v44h40v-22h30v22h48v-68h42v68h40v-30h36v30h52v-52h44v52h46V520H0Z" />
+      </g>
+      <rect y="500" width="1440" height="220" fill="url(#ground)" />
+      <!-- The road, coming towards us -->
+      <path d="M690 500h60l330 220H360Z" fill="url(#asphalt)" />
+      <path data-road d="M720 506V720" stroke="#f6c46e" stroke-width="6" stroke-dasharray="22 30" />
+
+      <path d="M690 500 360 720M750 500l330 220" stroke="#d8dde2" stroke-width="3" opacity=".5" />
+      <!-- Tail lights going into town -->
+      <g data-parallax=".03">
+        <circle cx="708" cy="530" r="3.5" fill="#ff5a3c" /><circle cx="722" cy="530" r="3.5" fill="#ff5a3c" />
+        <circle cx="736" cy="514" r="2.5" fill="#ffe3a3" /><circle cx="745" cy="514" r="2.5" fill="#ffe3a3" />
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-logo"><Logo light /><p class="eyebrow" style="color:#d9dee3">{dealer.ciudad}</p></div>
+    <h1 id="hero-title">{dealer.nombre}</h1>
+    <p class="hero-slogan">{dealer.slogan}</p>
+
+    <form class="search" action="#vehiculos" data-quick-search>
+      <fieldset class="seg">
+        <legend>{t.search.legend}</legend>
+        <label><input type="radio" name="cond" value="" checked /><span>{t.search.all}</span></label>
+        <label><input type="radio" name="cond" value="0km" /><span>{CONDICIONES['0km']}</span></label>
+        <label><input type="radio" name="cond" value="usado" /><span>{CONDICIONES.usado}</span></label>
+      </fieldset>
+      <label>{t.search.brand}
+        <select name="marca">
+          <option value="">{t.search.allBrands}</option>
+          {marcas.map((m) => <option value={m}>{m}</option>)}
+        </select>
+      </label>
+      <label>{t.search.type}
+        <select name="tipo">
+          <option value="">{t.search.allTypes}</option>
+          {Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}
+        </select>
+      </label>
+      <button class="btn" type="submit">{t.search.go}</button>
+    </form>
+  </div>
+</section>
+
+<div class="wrap goals">
+  {dealer.objetivos.map((g, i) => (
+    <article class="goal reveal">
+      <p class="goal-n">0{i + 1}</p>
+      <h2>{g.titulo}</h2>
+      <p>{g.texto}</p>
+    </article>
+  ))}
+</div>
+
+<script>
+  // Gentle parallax on the illustration, the road markings move as you scroll, and the quick
+  // search hands its values to the listing.
+  const layers = [...document.querySelectorAll<SVGGElement>('[data-parallax]')];
+  const road = document.querySelector<SVGPathElement>('[data-road]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && layers.length) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, 900);
+        for (const l of layers) l.style.transform = `translateY(${y * Number(l.dataset.parallax)}px)`;
+        if (road) road.style.strokeDashoffset = String(-y * 0.4);
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  document.querySelector<HTMLFormElement>('[data-quick-search]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget as HTMLFormElement);
+    const params = new URLSearchParams();
+    for (const k of ['cond', 'marca', 'tipo']) { const v = String(f.get(k) ?? ''); if (v) params.set(k, v); }
+    dispatchEvent(new CustomEvent('listing:apply', { detail: params }));
+    document.getElementById('vehiculos')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  });
+</script>

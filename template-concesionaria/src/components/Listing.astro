@@ -1,0 +1,178 @@
+---
+// Every car, with filters (new or used, make, body type, year, kilometres, price) and sorting. The
+// cards are rendered at build time for search engines and without JavaScript; the script then
+// filters in place, keeps the choice in the address (so a search can be shared) and shows admin changes.
+import type { Vehiculo } from '../lib/types';
+import { TIPOS, CONDICIONES } from '../lib/types';
+import { cardHTML } from '../lib/render';
+import { t, nf } from '../i18n';
+
+interface Props { items: Vehiculo[]; marcas: string[] }
+const { items, marcas } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const newest = Math.max(...items.map((v) => v.anio), new Date().getFullYear());
+const oldest = Math.min(...items.map((v) => v.anio));
+const years = Array.from({ length: newest - oldest + 1 }, (_, i) => newest - i);
+const kms = [10000, 30000, 60000, 100000];
+---
+<section id="vehiculos" class="section" aria-labelledby="vehiculos-title">
+  <div class="wrap section-head">
+    <h2 id="vehiculos-title">{t.listing.title}</h2>
+    <p>{t.listing.lead}</p>
+  </div>
+
+  <div class="filters">
+    <div class="wrap">
+      <form data-filters aria-label={t.listing.filters}>
+        <fieldset class="seg">
+          <legend>{t.search.legend}</legend>
+          <label><input type="radio" name="cond" value="" checked /><span>{t.search.all}</span></label>
+          <label><input type="radio" name="cond" value="0km" /><span>{CONDICIONES['0km']}</span></label>
+          <label><input type="radio" name="cond" value="usado" /><span>{CONDICIONES.usado}</span></label>
+        </fieldset>
+        <label class="field">{t.search.brand}
+          <select name="marca">
+            <option value="">{t.search.allBrands}</option>
+            {marcas.map((m) => <option value={m}>{m}</option>)}
+          </select>
+        </label>
+        <label class="field">{t.search.type}
+          <select name="tipo">
+            <option value="">{t.search.allTypes}</option>
+            {Object.entries(TIPOS).map(([v, l]) => <option value={v}>{l}</option>)}
+          </select>
+        </label>
+        <label class="field">{t.listing.year}
+          <select name="desde">
+            <option value="">{t.listing.anyYear}</option>
+            {years.map((y) => <option value={y}>{y}</option>)}
+          </select>
+        </label>
+        <label class="field">{t.listing.km}
+          <select name="km">
+            <option value="">{t.listing.anyKm}</option>
+            {kms.map((k) => <option value={k}>{nf.format(k)} km</option>)}
+          </select>
+        </label>
+        <label class="field">{t.listing.price}
+          <input name="max" type="number" inputmode="numeric" min="0" step="100000" placeholder={t.listing.noLimit} />
+        </label>
+        <label class="field">{t.listing.sort}
+          <select name="orden">
+            <option value="recientes">{t.listing.newest}</option>
+            <option value="precio-asc">{t.listing.cheapest}</option>
+            <option value="precio-desc">{t.listing.dearest}</option>
+            <option value="km">{t.listing.lessKm}</option>
+            <option value="anio">{t.listing.newer}</option>
+          </select>
+        </label>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="filters-meta">
+      <p aria-live="polite"><strong data-count>{items.length}</strong> <span data-count-label>{items.length === 1 ? t.listing.one : t.listing.many}</span></p>
+      <button type="button" class="link-btn" data-clear>{t.listing.clear}</button>
+    </div>
+    <div class="grid" data-grid set:html={items.map((v) => cardHTML(v, base)).join('')} />
+    <div class="empty" data-empty hidden>
+      <p><strong>{t.listing.emptyTitle}</strong></p>
+      <p class="muted">{t.listing.emptyText}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { list } from '../lib/store';
+  import { cardHTML } from '../lib/render';
+  import type { Vehiculo } from '../lib/types';
+  import { t } from '../i18n';
+
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const base = document.documentElement.dataset.base || '/';
+  const all = list();
+  const KEYS = ['cond', 'marca', 'tipo', 'desde', 'km', 'max', 'orden'] as const;
+
+  function read(): Record<string, string> {
+    const f = new FormData(form!);
+    return Object.fromEntries(KEYS.map((k) => [k, String(f.get(k) ?? '')]));
+  }
+
+  function write(params: URLSearchParams) {
+    for (const k of KEYS) {
+      const v = params.get(k) ?? '';
+      if (k === 'cond') {
+        form!.querySelectorAll<HTMLInputElement>('input[name="cond"]').forEach((r) => (r.checked = r.value === v));
+      } else {
+        const el = form!.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+        if (el) el.value = v || (k === 'orden' ? 'recientes' : '');
+      }
+    }
+  }
+
+  function matches(v: Vehiculo, f: Record<string, string>) {
+    if (f.cond && v.condicion !== f.cond) return false;
+    if (f.marca && v.marca !== f.marca) return false;
+    if (f.tipo && v.tipo !== f.tipo) return false;
+    if (f.desde && v.anio < Number(f.desde)) return false;
+    if (f.km && v.km > Number(f.km)) return false;
+    if (f.max && v.precio > Number(f.max)) return false;
+    return true;
+  }
+
+  const sorters: Record<string, (a: Vehiculo, b: Vehiculo) => number> = {
+    recientes: (a, b) => b.publicada.localeCompare(a.publicada),
+    'precio-asc': (a, b) => a.precio - b.precio,
+    'precio-desc': (a, b) => b.precio - a.precio,
+    km: (a, b) => a.km - b.km,
+    anio: (a, b) => b.anio - a.anio || a.km - b.km,
+  };
+
+  let io: IntersectionObserver | undefined;
+  function reveal() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io!.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    grid!.querySelectorAll<HTMLElement>('.card').forEach((c, i) => {
+      c.classList.add('reveal');
+      c.style.transitionDelay = `${(i % 3) * 70}ms`;
+      io!.observe(c);
+    });
+  }
+
+  function render(updateUrl = true) {
+    const f = read();
+    const found = all.filter((v) => matches(v, f)).sort(sorters[f.orden] ?? sorters.recientes);
+    grid!.innerHTML = found.map((v) => cardHTML(v, base)).join('');
+    document.querySelector('[data-count]')!.textContent = String(found.length);
+    document.querySelector('[data-count-label]')!.textContent = found.length === 1 ? t.listing.one : t.listing.many;
+    (document.querySelector('[data-empty]') as HTMLElement).hidden = found.length > 0;
+    reveal();
+    if (updateUrl) {
+      const params = new URLSearchParams();
+      for (const k of KEYS) if (f[k] && !(k === 'orden' && f[k] === 'recientes')) params.set(k, f[k]);
+      const q = params.toString();
+      history.replaceState(null, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+    }
+  }
+
+  // Makes added in the admin (demo) need an option in both make selects (here and in the hero).
+  const known = new Set(all.map((v) => v.marca));
+  document.querySelectorAll<HTMLSelectElement>('select[name="marca"]').forEach((sel) => {
+    const have = new Set([...sel.options].map((o) => o.value));
+    [...known].filter((m) => !have.has(m)).sort((a, b) => a.localeCompare(b, t.htmlLang)).forEach((m) => sel.add(new Option(m, m)));
+  });
+
+  if (form && grid) {
+    write(new URLSearchParams(location.search));
+    render(false);
+    form.addEventListener('input', () => render());
+    form.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelector('[data-clear]')?.addEventListener('click', () => { write(new URLSearchParams()); render(); });
+    addEventListener('listing:apply', (e) => { write((e as CustomEvent<URLSearchParams>).detail); render(); });
+  }
+</script>

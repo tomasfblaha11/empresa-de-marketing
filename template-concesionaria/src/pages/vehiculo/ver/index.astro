@@ -1,0 +1,35 @@
+---
+// A car shown from the browser's data: used by the demo admin for cars created or edited in this
+// browser. Not indexed; the static pages are the ones search engines see.
+import Base from '../../../layouts/Base.astro';
+import Gallery from '../../../components/Gallery.astro';
+import dealer from '../../../data/concesionaria.json';
+import { vehiculos } from '../../../lib/photos';
+import { t } from '../../../i18n';
+const all = await vehiculos();
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`${t.detail.pageTitle} | ${dealer.nombre}`} description={t.detail.pageDesc} path="/vehiculo/ver/" noindex>
+  <div class="wrap">
+    <a class="back" href={`${base}#vehiculos`}>{t.detail.back}</a>
+    <div data-detail><p class="prose">{t.detail.loading}</p></div>
+  </div>
+  <script type="application/json" id="data-vehiculos" set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
+  <script>
+    import { list } from '../../../lib/store';
+    import { detailHTML, esc } from '../../../lib/render';
+    import { titulo } from '../../../lib/types';
+    import { t } from '../../../i18n';
+    const id = new URLSearchParams(location.search).get('id');
+    const v = list().find((x) => x.id === id);
+    const box = document.querySelector<HTMLElement>('[data-detail]')!;
+    if (v) {
+      box.innerHTML = detailHTML(v);
+      document.title = `${titulo(v)} ${v.anio} | ${document.title.split('| ')[1] ?? ''}`;
+      dispatchEvent(new Event('gallery:bind'));
+    } else {
+      box.innerHTML = `<div class="prose"><h1>${esc(t.detail.missingTitle)}</h1><p>${esc(t.detail.missingText)}</p></div>`;
+    }
+  </script>
+  <Gallery />
+</Base>
