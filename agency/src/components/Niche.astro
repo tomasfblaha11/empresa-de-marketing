@@ -40,7 +40,7 @@ const jsonLd = [
     offers: prices.map((cur) => ({
       '@type': 'Offer',
       priceCurrency: cur.currency,
-      price: cur.price.replace(/[^\d]/g, ''),
+      price: cur.plans.essential.replace(/[^\d]/g, ''),
       description: lang === 'en' ? 'Monthly fee. Building the website is free.' : 'Cuota mensual. Armar la web es gratis.',
     })),
   },
@@ -123,10 +123,10 @@ const jsonLd = [
           <p class="from">{c.niche.from}</p>
           {regional ? (
             <ul role="list" class="regions">
-              {prices.map((p) => <li><span>{p.label.es}</span> <strong>{p.price}</strong> <small>{c.niche.per}</small></li>)}
+              {prices.map((p) => <li><span>{p.label.es}</span> <strong>{p.plans.essential}</strong> <small>{c.niche.per}</small></li>)}
             </ul>
           ) : (
-            <p class="amount">{prices.map((p) => p.price).join(' · ')} <small>{c.niche.per}</small></p>
+            <p class="amount">{prices.map((p) => p.plans.essential).join(' · ')} <small>{c.niche.per}</small></p>
           )}
           <p class="foot">{c.niche.priceNote}</p>
           <a href={priceIds.length === 1 && priceIds[0] === 'ars' ? '/es/ar/#pricing' : `${home}#pricing`}>{c.niche.allPrices}</a>

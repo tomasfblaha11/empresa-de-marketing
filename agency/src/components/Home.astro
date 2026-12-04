@@ -37,12 +37,13 @@ const mail = `mailto:${settings.email}`;
 const wa = settings.whatsapp ? `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(c.contact.waText)}` : '';
 const titleWords = c.hero.title.split(' ');
 const currencies = settings.currencies.filter((cur) => (cur.langs as readonly string[]).includes(lang));
+const tiers = c.plans.tiers;
 
 // Spanish pages present Ceibo Works as a studio: sectors with demos instead of the wheel, plans,
 // why a monthly fee, and a contact form. The English pages keep their original layout.
 const studio = lang === 'es';
 const es = t.es;
-const heroNote = studio && country?.plans ? es.hero.notePlans.replace('{price}', country.plans.essential) : c.hero.note;
+const heroNote = studio && country ? es.hero.notePlans.replace('{price}', country.plans.essential) : c.hero.note;
 
 const nicheLinks = pages.filter((p) => !['entre-rios', 'chile', 'uruguay'].includes(p.id) && p[lang]).map((p) => p[lang]!);
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Ceibo Works', url: `${settings.url}/`, inLanguage: lang, publisher: { '@id': `${settings.url}/#business` } };
@@ -79,7 +80,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
       </figure>
     </section>
 
-    {studio ? <Sectors showPlans={!!country?.plans} /> : <Wheel lang={lang} order={wheelOrder} />}
+    {studio ? <Sectors showPlans={!!country} /> : <Wheel lang={lang} order={wheelOrder} />}
 
     <section class="draft" aria-labelledby="draft-title">
       <div class="wrap draft-inner">
@@ -122,65 +123,41 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
       </section>
     )}
 
-    {country?.plans ? <Plans country={country} /> : (
+    {country ? <Plans country={country} /> : (
     <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap narrow">
         <h2 id="pricing-title">{c.pricing.title}</h2>
-        <p class="sub">{country ? c.country.priceLead : c.pricing.lead}</p>
-        {country ? (
-          <div class="price-box">
-            <p class="in">{c.country.priceIn} {country.name[lang]} <span aria-hidden="true">{country.flag}</span></p>
-            <p class="amount">{country.price} <small>{c.pricing.per}</small></p>
-            {country.extra && <p class="extra">{c.pricing.extra} <strong>{country.extra}</strong> {c.pricing.per}</p>}
-          </div>
-        ) : (
-          <>
-            <fieldset class="currency">
-              <legend>{c.pricing.legend}</legend>
-              {currencies.map((cur) => (
-                <label>
-                  <input type="radio" name="currency" value={cur.id} checked={cur.id === c.pricing.defaultCurrency} />
-                  <span>{cur.label[lang]}</span>
-                </label>
-              ))}
-            </fieldset>
-            <div class="price-box" aria-live="polite">
-              {currencies.map((cur) => (
-                <div class="price" data-cur={cur.id}>
-                  <p class="amount">{cur.price} <small>{c.pricing.per}</small></p>
-                  <p class="extra">{c.pricing.extra} <strong>{cur.extra}</strong> {c.pricing.per}</p>
-                  <p class="extra">{c.pro.intl} <strong>{cur.pro}</strong> {c.pricing.per}. <a href={c.pro.sampleUrl}>{c.pro.sample}</a></p>
+        <p class="sub">{c.pricing.lead}</p>
+        <fieldset class="currency">
+          <legend>{c.pricing.legend}</legend>
+          {currencies.map((cur) => (
+            <label>
+              <input type="radio" name="currency" value={cur.id} checked={cur.id === c.pricing.defaultCurrency} />
+              <span>{cur.label[lang]}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="price-box" aria-live="polite">
+          {currencies.map((cur) => (
+            <dl class="price" data-cur={cur.id}>
+              {tiers.map((tier) => (
+                <div class:list={['tier-row', { top: tier.id === 'business' }]}>
+                  <dt>{tier.name} <span>{tier.level}</span></dt>
+                  <dd><strong>{cur.plans[tier.id as keyof typeof cur.plans]}</strong> {c.pricing.per}</dd>
                 </div>
               ))}
-            </div>
-            {studio && <p class="ar-link"><a href="/es/ar/#pricing">{es.pricing.arLink} <span aria-hidden="true">→</span></a></p>}
-          </>
-        )}
+            </dl>
+          ))}
+          <p class="details"><a href="#countries" data-country-picker>{c.pricing.details} <span aria-hidden="true">→</span></a></p>
+        </div>
+        {studio && <p class="ar-link"><a href="/es/ar/#pricing">{es.pricing.arLink} <span aria-hidden="true">→</span></a></p>}
         <p class="foot">{c.pricing.foot}</p>
         <div class="pay">
           <h3>{c.pricing.payTitle}</h3>
-          {country ? (
-            <p class="pay-one">{country.pay}</p>
-          ) : (
-            <dl>
-              {c.pricing.pay.map((p) => (<><dt>{p.where}</dt><dd>{p.how}</dd></>))}
-            </dl>
-          )}
-          {country && <p class="others-link"><a href="#countries" data-country-picker>{c.country.otherCountries}</a></p>}
+          <dl>
+            {c.pricing.pay.map((p) => (<><dt>{p.where}</dt><dd>{p.how}</dd></>))}
+          </dl>
         </div>
-        {country?.pro && (
-          <div class="pro" aria-labelledby="pro-title">
-            <h3 id="pro-title">{c.pro.title}</h3>
-            <p class="sub">{c.pro.lead}</p>
-            <div class="price-box">
-              <p class="amount"><small>{c.pro.from}</small> {country.pro.price} <small>{c.pricing.per}</small></p>
-              <p class="extra">{c.pro.setup} <strong>{country.pro.setup}</strong>, {c.pro.setupFree}.</p>
-              <ul class="pro-list">{c.pro.includes.map((x) => <li>{x}</li>)}</ul>
-              <p class="extra">{c.pro.foot}</p>
-              <p class="pro-sample"><a href={c.pro.sampleUrl}>{c.pro.sample} <span aria-hidden="true">→</span></a></p>
-            </div>
-          </div>
-        )}
       </div>
     </section>
     )}
@@ -199,7 +176,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
         <p class="sub">{c.contact.lead}</p>
         {studio ? (
           <>
-            <ContactForm showPlan={!!country?.plans} />
+            <ContactForm showPlan={!!country} />
             <p class="alt">{es.contact.or} <a href={mail}>{settings.email}</a>{wa && <> · <a href={wa} rel="noopener">{c.contact.whatsapp}</a></>}</p>
           </>
         ) : (
@@ -286,15 +263,14 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
   .currency input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
   .price-box { margin-top: 1.75rem; padding: 1.75rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
   .price { display: none; }
+  .pricing:has(input[value='aud']:checked) [data-cur='aud'],
   .pricing:has(input[value='nzd']:checked) [data-cur='nzd'],
   .pricing:has(input[value='usd']:checked) [data-cur='usd'],
-  .pricing:has(input[value='ars']:checked) [data-cur='ars'],
+  .pricing:has(input[value='gbp']:checked) [data-cur='gbp'],
+  .pricing:has(input[value='eur']:checked) [data-cur='eur'],
   .pricing:has(input[value='latam']:checked) [data-cur='latam'] { display: block; }
   @media (max-width: 26rem) { .currency span { min-width: 0; padding-inline: 0.6rem; font-size: var(--step--1); } }
   .pay { margin-top: 2rem; }
-  .pay-one { margin-top: 0.6rem; color: var(--muted); }
-  .others-link { margin-top: 1rem; font-weight: 600; }
-  .in { font-weight: 650; color: var(--ceibo-dark); margin-bottom: 0.5rem; }
   .kinds { margin-top: 1.75rem; }
   .kinds p { font-size: var(--step--1); font-weight: 650; }
   .kinds ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
@@ -305,15 +281,15 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
   .pay dt { font-weight: 650; }
   .pay dd { margin: 0 0 0.6rem; color: var(--muted); }
   @media (min-width: 40rem) { .pay dl { grid-template-columns: 10rem 1fr; } .pay dd { margin: 0; } }
-  .amount { font-size: var(--step-4); font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
-  .amount small { font-size: var(--step-0); font-weight: 500; color: var(--muted); }
-  .extra { margin-top: 0.9rem; color: var(--muted); }
-  .extra strong { color: var(--ink); }
-  .pro { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-  .pro h3 { font-size: 1.6rem; }
-  .pro .sub { margin-top: .6rem; }
-  .pro-list { margin: 1.2rem 0 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
-  .pro-sample { margin-top: 1.2rem; font-weight: 600; }
+  .price { margin: 0; }
+  .tier-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+  .tier-row:first-child { padding-top: 0; }
+  .tier-row dt { font-weight: 650; font-size: var(--step-1); }
+  .tier-row dt span { display: block; font-size: var(--step--1); font-weight: 500; color: var(--muted); }
+  .tier-row dd { margin: 0; color: var(--muted); font-size: var(--step--1); }
+  .tier-row dd strong { font-size: var(--step-2); font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tier-row.top dt { color: var(--ceibo-dark); }
+  .details { margin-top: 1rem; font-weight: 600; }
   .foot { margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); }
 
 

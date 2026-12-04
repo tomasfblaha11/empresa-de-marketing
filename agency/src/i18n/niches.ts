@@ -32,8 +32,8 @@ export interface NichePage {
   es?: NicheCopy;
 }
 
-const careEn = 'Hosting, security, backups and up to 2 changes a month';
-const careEs = 'Alojamiento, seguridad, copias de respaldo y hasta 2 cambios por mes';
+const careEn = 'Hosting, SSL certificate, maintenance and changes every month (1 to 3, depending on the plan)';
+const careEs = 'Alojamiento, certificado de seguridad, mantenimiento y cambios todos los meses (de 1 a 3, según el plan)';
 
 export const pages: NichePage[] = [
   {
@@ -68,7 +68,7 @@ export const pages: NichePage[] = [
       faq: [
         { q: 'Do I need professional photos?', a: 'No. Phone photos of your finished jobs work well. I crop, straighten and optimise them so they load fast.' },
         { q: 'Can I show prices?', a: 'Yes, as “from” prices, or not at all. Many landscapers prefer to offer a free site visit, and the site can say that instead.' },
-        { q: 'Will my site show up on Google?', a: 'It is built with what Google looks for: fast loading, clear services and areas, and structured data for local businesses. I also set up your Google Business profile, which is usually where local customers find you first.' },
+        { q: 'Will my site show up on Google?', a: 'It is built with what Google looks for: fast loading, clear services and areas, and structured data for local businesses.' },
       ],
       ctaTitle: 'Want a free draft for your business?',
       ctaText: 'Send me a few photos of your work and the areas you cover. In a few days you get a real website to look at, with no obligation.',
@@ -101,7 +101,7 @@ export const pages: NichePage[] = [
       faq: [
         { q: '¿Necesito fotos profesionales?', a: 'No. Las fotos de tus trabajos sacadas con el teléfono funcionan bien. Yo las recorto, enderezo y optimizo para que carguen rápido.' },
         { q: '¿Puedo mostrar precios?', a: 'Sí, como precios “desde” o ninguno. Muchos prefieren ofrecer una visita sin cargo, y la web puede decir eso.' },
-        { q: '¿Mi web va a aparecer en Google?', a: 'Está hecha con lo que Google tiene en cuenta: carga rápida, servicios y zonas claros y datos estructurados para negocios locales. Además configuro tu perfil de Google Business, que suele ser donde te encuentran primero.' },
+        { q: '¿Mi web va a aparecer en Google?', a: 'Está hecha con lo que Google tiene en cuenta: carga rápida, servicios y zonas claros y datos estructurados para negocios locales.' },
       ],
       ctaTitle: '¿Quieres un borrador gratis para tu negocio?',
       ctaText: 'Envíame algunas fotos de tus trabajos y las zonas donde trabajas. En pocos días tienes una web real para ver, sin compromiso.',
@@ -273,7 +273,7 @@ export const pages: NichePage[] = [
         'Diseño hecho a medida para tu negocio, con tus fotos y tus textos',
         'Botón de WhatsApp y tu teléfono siempre a mano',
         'Tus servicios, horarios y la zona donde trabajas',
-        'Configuración de tu perfil de Google Business',
+        'Ubicación en Google Maps',
         'Una web que carga rápido en cualquier teléfono',
         careEs,
       ],
@@ -297,10 +297,10 @@ export const pages: NichePage[] = [
       path: '/es/paginas-web-chile/',
       short: 'Páginas web en Chile',
       title: 'Páginas web para cabañas, hostales y pymes en Chile | Ceibo Works',
-      description: 'Páginas web para cabañas, hostales, lodges y pequeños negocios de Chile. Te la armo gratis y la mantengo por US$49 al mes. Pagas con tarjeta o PayPal.',
+      description: 'Páginas web para cabañas, hostales, lodges y pequeños negocios de Chile. Tres planes desde US$49 al mes, sin costo de alta. Pagas con tarjeta o PayPal.',
       serviceType: 'Diseño de páginas web para cabañas, hostales y pymes en Chile',
       h1: 'Páginas web para cabañas, hostales y pymes de Chile',
-      lead: 'Armo páginas web para alojamientos y pequeños negocios de Chile, de Pucón a Chiloé: rápidas en el celular, con tus fotos y con reservas directas sin comisión. Te la armo gratis y, si te gusta, la mantengo por US$49 al mes.',
+      lead: 'Armo páginas web para alojamientos y pequeños negocios de Chile, de Pucón a Chiloé: rápidas en el celular, con tus fotos y con reservas directas sin comisión. Sin costo de alta y con planes desde US$49 al mes.',
       whyTitle: 'Por qué una web propia',
       why: [
         'Los turistas que planean el verano en el sur o en la costa revisan la web del alojamiento antes de reservar. Si no la encuentran, reservan en otro lado o por una plataforma que te cobra comisión.',
@@ -313,13 +313,13 @@ export const pages: NichePage[] = [
         'Tarifas, temporadas, estadía mínima y qué incluye',
         'Botón de WhatsApp y formulario de consulta directa',
         'Cómo llegar y qué hacer cerca',
-        'Configuración de tu perfil de Google Business',
+        'Ubicación en Google Maps',
         careEs,
       ],
       sampleTitle: 'Mira una web de muestra',
       sampleText: 'Una web de muestra que armé para una cabaña ficticia (en inglés). La tuya se arma en español, con tu lugar y tus fotos.',
       faq: [
-        { q: '¿Cómo pago desde Chile?', a: 'En dólares, US$49 al mes, con tarjeta de débito o crédito por un link de pago seguro, o con PayPal. No necesitas abrir ninguna cuenta nueva.' },
+        { q: '¿Cómo pago desde Chile?', a: 'En dólares (planes desde US$49 al mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal. No necesitas abrir ninguna cuenta nueva.' },
         { q: '¿Puedo tener la web en español e inglés?', a: 'Sí. Si recibes turistas extranjeros, la armo en los dos idiomas.' },
         { q: '¿Tengo que dejar Booking o Airbnb?', a: 'No. Lo normal es seguir usando las plataformas para huéspedes nuevos y tu web para las reservas directas y los que vuelven.' },
       ],
@@ -336,10 +336,10 @@ export const pages: NichePage[] = [
       path: '/es/paginas-web-uruguay/',
       short: 'Páginas web en Uruguay',
       title: 'Páginas web para alojamientos e inmobiliarias en Uruguay | Ceibo Works',
-      description: 'Páginas web para posadas, cabañas, estancias e inmobiliarias de Uruguay: Punta del Este, Rocha, Colonia y todo el país. Gratis de armar, US$49 al mes.',
+      description: 'Páginas web para posadas, cabañas, estancias e inmobiliarias de Uruguay: Punta del Este, Rocha, Colonia y todo el país. Sin costo de alta, desde US$49 al mes.',
       serviceType: 'Diseño de páginas web para alojamientos e inmobiliarias en Uruguay',
       h1: 'Páginas web para alojamientos e inmobiliarias de Uruguay',
-      lead: 'Armo páginas web para posadas, cabañas, estancias turísticas e inmobiliarias de alquiler de temporada, de Colonia a Punta del Diablo. Te la armo gratis y, si te gusta, la mantengo por US$49 al mes.',
+      lead: 'Armo páginas web para posadas, cabañas, estancias turísticas e inmobiliarias de alquiler de temporada, de Colonia a Punta del Diablo. Sin costo de alta y con planes desde US$49 al mes.',
       whyTitle: 'Por qué una web propia',
       why: [
         'En temporada, quien busca dónde quedarse en la costa mira primero la web del lugar. Una web clara, con fotos grandes y disponibilidad, convierte esas visitas en consultas directas.',
@@ -352,13 +352,13 @@ export const pages: NichePage[] = [
         'Tarifas por temporada y condiciones',
         'Botón de WhatsApp y formulario de consulta directa',
         'Cómo llegar y qué hacer cerca',
-        'Configuración de tu perfil de Google Business',
+        'Ubicación en Google Maps',
         careEs,
       ],
       sampleTitle: 'Mira una web de muestra',
       sampleText: 'Una web de muestra que armé para una cabaña ficticia (en inglés). La tuya se arma en español, con tu negocio y tus fotos.',
       faq: [
-        { q: '¿Cómo pago desde Uruguay?', a: 'En dólares, US$49 al mes, con tarjeta de débito o crédito por un link de pago seguro, o con PayPal.' },
+        { q: '¿Cómo pago desde Uruguay?', a: 'En dólares (planes desde US$49 al mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal.' },
         { q: '¿Sirve para una inmobiliaria?', a: 'Sí. Puedo armar fichas de propiedades para alquiler de temporada o venta, con fotos, características y un botón para consultar por cada una.' },
         { q: '¿La web puede estar en español, inglés y portugués?', a: 'Sí. Muchos visitantes de la costa vienen de Argentina y Brasil; la web puede tener los idiomas que necesites.' },
       ],

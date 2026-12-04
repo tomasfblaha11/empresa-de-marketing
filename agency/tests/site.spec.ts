@@ -48,6 +48,44 @@ test('Argentina shows the three plans in pesos, with Business recommended', asyn
   await expect(page.locator('.hero')).toContainText('ARS 59.900');
 });
 
+test('every country shows the same three plans in its own currency, with no setup fee', async ({ page }) => {
+  const expected: Record<string, [string, string, string]> = {
+    '/nz/': ['NZ$79', 'NZ$139', 'NZ$249'],
+    '/au/': ['A$79', 'A$139', 'A$249'],
+    '/uk/': ['£49', '£89', '£149'],
+    '/ie/': ['€55', '€99', '€169'],
+    '/us/': ['US$79', 'US$129', 'US$179'],
+    '/es/cl/': ['US$49', 'US$79', 'US$119'],
+    '/es/uy/': ['US$49', 'US$79', 'US$119'],
+  };
+  for (const [url, prices] of Object.entries(expected)) {
+    await page.goto(url);
+    const tiers = page.locator('#pricing .tier');
+    await expect(tiers, url).toHaveCount(3);
+    for (const [i, name] of ['Essential', 'Business', 'Professional'].entries()) {
+      await expect(tiers.nth(i), url).toContainText(name);
+      await expect(tiers.nth(i), url).toContainText(prices[i]);
+    }
+    for (const old of ['990', '690', '590', '390']) await expect(page.locator('main'), url).not.toContainText(old);
+  }
+});
+
+test('the international pages list the three plans for the chosen currency', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#country-picker')).toBeVisible();
+  await page.keyboard.press('Escape');
+  for (const cur of ['aud', 'nzd', 'usd', 'gbp', 'eur']) {
+    await page.locator(`label:has(input[value="${cur}"])`).click();
+    await expect(page.locator('.price:visible'), cur).toHaveCount(1);
+  }
+  await page.locator('label:has(input[value="gbp"])').click();
+  const visible = page.locator('.price:visible');
+  await expect(visible).toHaveCount(1);
+  await expect(visible).toContainText('£49');
+  await expect(visible).toContainText('£89');
+  await expect(visible).toContainText('£149');
+});
+
 test('peso prices never appear outside Argentina, and old prices are gone', async ({ page }) => {
   for (const url of ['/es/', '/es/cl/', '/es/uy/', '/', '/nz/']) {
     await page.goto(url);
@@ -110,7 +148,7 @@ test('the form shows our email if sending fails', async ({ page }) => {
   await page.selectOption('#cf-sector', 'Otro');
   await page.locator('#contact-form button[type="submit"]').click();
   await expect(page.locator('#contact-form .status')).toContainText('ceiboworks@gmail.com');
-  await expect(page.locator('#cf-plan')).toHaveCount(0); // plans only exist in Argentina
+  await expect(page.locator('#cf-plan')).toHaveCount(0); // the plan choice is only on country pages
 });
 
 test('no horizontal scroll on the home pages', async ({ page }) => {

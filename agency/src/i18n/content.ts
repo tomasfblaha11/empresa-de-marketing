@@ -10,17 +10,17 @@ export const settings = {
   // realestate, inmobiliaria and gym come from ../template-inmobiliaria and ../template-gimnasio (scripts/build-template-examples.mjs).
   examples: { paving: '/examples/paving/', housecare: '/examples/home-care/', rental: '/examples/holiday-cottage/', realestate: '/examples/real-estate/', inmobiliaria: '/examples/inmobiliaria/', gym: '/examples/gimnasio/' },
   preview: false, // true = noindex (site not launched yet)
-  // Monthly prices per region. `langs` says in which version of the site each option appears.
-  // ARS is provisional: confirm and review regularly for inflation.
+  // Monthly prices of the three plans per region, for the international pages (/ and /es/) and the
+  // niche pages. Same numbers as countries.ts. `langs` says in which version of the site each appears.
   currencies: [
-    { id: 'aud', currency: 'AUD', label: { en: 'AUD', es: 'AUD' }, price: 'A$79', extra: 'A$69', pro: 'A$249', langs: ['en'] },
-    { id: 'nzd', currency: 'NZD', label: { en: 'NZD', es: 'NZD' }, price: 'NZ$79', extra: 'NZ$69', pro: 'NZ$249', langs: ['en'] },
-    { id: 'latam', currency: 'USD', label: { en: 'Chile · Uruguay', es: 'Chile y Uruguay' }, price: 'US$49', extra: 'US$39', pro: 'US$119', langs: ['es'] },
+    { id: 'aud', currency: 'AUD', label: { en: 'AUD', es: 'AUD' }, plans: { essential: 'A$79', business: 'A$139', professional: 'A$249' }, langs: ['en'] },
+    { id: 'nzd', currency: 'NZD', label: { en: 'NZD', es: 'NZD' }, plans: { essential: 'NZ$79', business: 'NZ$139', professional: 'NZ$249' }, langs: ['en'] },
+    { id: 'latam', currency: 'USD', label: { en: 'Chile · Uruguay', es: 'Chile y Uruguay' }, plans: { essential: 'US$49', business: 'US$79', professional: 'US$119' }, langs: ['es'] },
     // Argentina has its own three plans on /es/ar/ (countries.ts). Not offered in the currency switch.
-    { id: 'ars', currency: 'ARS', label: { en: 'ARS', es: 'Argentina' }, price: 'ARS 59.900', extra: '', pro: 'ARS 149.900', langs: [] },
-    { id: 'usd', currency: 'USD', label: { en: 'USD', es: 'Otro país' }, price: 'US$79', extra: 'US$69', pro: 'US$179', langs: ['en', 'es'] },
-    { id: 'gbp', currency: 'GBP', label: { en: 'GBP', es: 'GBP' }, price: '£49', extra: '£39', pro: '£149', langs: ['en'] },
-    { id: 'eur', currency: 'EUR', label: { en: 'EUR', es: 'EUR' }, price: '€55', extra: '€45', pro: '€169', langs: ['en'] },
+    { id: 'ars', currency: 'ARS', label: { en: 'ARS', es: 'Argentina' }, plans: { essential: 'ARS 59.900', business: 'ARS 99.900', professional: 'ARS 149.900' }, langs: [] },
+    { id: 'usd', currency: 'USD', label: { en: 'USD', es: 'Otro país' }, plans: { essential: 'US$79', business: 'US$129', professional: 'US$179' }, langs: ['en', 'es'] },
+    { id: 'gbp', currency: 'GBP', label: { en: 'GBP', es: 'GBP' }, plans: { essential: '£49', business: '£89', professional: '£149' }, langs: ['en'] },
+    { id: 'eur', currency: 'EUR', label: { en: 'EUR', es: 'EUR' }, plans: { essential: '€55', business: '€99', professional: '€169' }, langs: ['en'] },
   ],
 };
 
@@ -70,21 +70,21 @@ export const t = {
     included: {
       title: 'What the monthly fee covers',
       items: [
-        'Hosting, security and backups',
-        'Up to 2 changes a month: texts, photos, prices, hours',
-        'A monthly report of the enquiries your site brings in',
-        'Setting up your Google Business profile',
+        'Hosting, SSL certificate and technical maintenance',
+        'Content changes every month (1 to 3, depending on the plan)',
+        'A contact form and a WhatsApp button',
+        'Basic SEO so Google can find you',
         'A site that loads fast on any phone',
         'Your domain stays in your name',
       ],
     },
     pricing: {
       title: 'Pricing',
-      lead: 'Building the site is free. Choose the currency you would like to pay in.',
+      lead: 'Three plans, with no setup fee. Choose the currency you would like to pay in.',
       legend: 'Currency',
       per: 'per month',
-      extra: 'Each extra website for the same owner:',
-      foot: 'No long contract: a 3-month minimum, then month to month, cancel any time. Pay a year upfront and get 2 months free. Your domain is around US$15 a year, paid by you and registered in your name.',
+      details: 'See what each plan includes',
+      foot: 'No long contract: a 3-month minimum on Essential and Business and 6 months on Professional, then month to month. Pay a year upfront and get 2 months free. Your domain is around US$15 a year, paid by you and registered in your name.',
       defaultCurrency: 'usd',
       payTitle: 'How you pay',
       pay: [
@@ -93,24 +93,43 @@ export const t = {
         { where: 'New Zealand and the US', how: 'Monthly, by debit or credit card through a secure payment link, or with PayPal.' },
       ],
     },
-    pro: {
-      title: 'Websites with your own admin panel',
-      lead: 'For businesses that change their content every week: real estate agencies, car yards and anyone with a catalogue. You add and edit listings yourself, with photos, from your phone or computer.',
-      from: 'From',
-      setup: 'Set-up, data loading and training:',
-      setupFree: 'free if you pay the year upfront',
-      includes: [
-        'Admin panel with logins for up to 3 people',
-        'Unlimited listings, photos resized automatically',
-        'Enquiries saved in the panel and sent to your email',
-        'A page for every listing, ready for Google',
-        'We load your first 30 listings for you',
-        'Daily backups and up to 4 changes a month by us',
+    plans: {
+      title: 'Plans for {country}',
+      lead: 'Three levels, depending on what your business needs. No setup fee: building the website is included in the monthly price.',
+      per: 'per month',
+      recommended: 'Recommended',
+      cta: 'Get a free draft',
+      tiers: [
+        {
+          id: 'essential', name: 'Essential', level: 'A professional presence',
+          for: 'For small businesses that need a professional presence online.',
+          ideal: 'Tradespeople, professionals and shops.',
+          intro: '',
+          features: ['Custom professional design', 'Up to 5 sections', 'Works on any phone', 'WhatsApp button', 'Contact form', 'Google Maps', 'Basic technical SEO', 'Hosting and SSL certificate', 'Technical maintenance', '1 content change a month'],
+        },
+        {
+          id: 'business', name: 'Business', level: 'More enquiries',
+          for: 'For businesses that want a fuller website that brings in enquiries.',
+          ideal: 'Hotels, B&Bs, gyms and service businesses.',
+          intro: 'Everything in Essential, plus:',
+          features: ['Up to 10 sections', 'Product or service catalogue', 'Interactive galleries', 'Custom forms', 'On-page SEO', 'Speed optimisation', 'Visitor analytics', 'Up to 3 changes a month'],
+        },
+        {
+          id: 'professional', name: 'Professional', level: 'Manage it yourself',
+          for: 'For businesses that need dynamic features and want to manage their own content.',
+          ideal: 'Real estate agencies, car yards and catalogues.',
+          intro: 'Everything in Business, plus:',
+          features: ['Dynamic catalogues', 'Admin panel', 'A page for every property, vehicle or product', 'Search filters', 'Manage your own photos and listings', 'Advanced forms', 'Specific integrations within the agreed scope', 'Daily backups', 'Priority support'],
+        },
       ],
-      foot: '6-month minimum, then month to month.',
-      sample: 'See a sample real estate website',
-      sampleUrl: '/examples/real-estate/',
-      intl: 'Websites with your own admin panel (real estate, car yards, catalogues): from',
+      terms: [
+        'A 3-month minimum on Essential and Business, and 6 months on Professional. Then month to month.',
+        'Pay a year upfront and get 2 months free.',
+        'Your domain is registered in your name and paid by you.',
+      ],
+      extraTitle: 'Quoted separately',
+      extra: 'Booking systems, CRM, online shops and payments, complex integrations and anything beyond the scope of each plan. Always with a quote you approve before we start.',
+      otherCountries: 'Prices for other countries',
     },
     about: {
       title: 'Who’s behind it',
@@ -125,7 +144,7 @@ export const t = {
       items: [
         { q: 'Is the draft really free?', a: 'Yes. If you don’t like it, you don’t pay anything and you don’t owe me anything.' },
         { q: 'How long does it take?', a: 'A first draft usually takes 3 to 5 days after I receive your photos and details.' },
-        { q: 'Is there a long contract?', a: 'No. There is a 3-month minimum, because building the site is free; after that it is month to month and you can cancel whenever you like. If you prefer to pay a year upfront, you get 2 months free.' },
+        { q: 'Is there a long contract?', a: 'No. There is a 3-month minimum on Essential and Business, and 6 months on Professional, because building the site is free; after that it is month to month and you can cancel whenever you like. If you prefer to pay a year upfront, you get 2 months free.' },
         { q: 'Who owns the domain?', a: 'You do. It is registered in your name from day one.' },
         { q: 'How do I pay?', a: 'Monthly, by debit or credit card through a secure payment link, or with PayPal. Building the site is free.' },
         { q: 'Where are you based?', a: 'In Argentina. I work remotely with businesses in Australia, New Zealand, the UK, Ireland, the United States and Latin America, by email, WhatsApp or video call.' },
@@ -146,10 +165,8 @@ export const t = {
       change: 'Country',
       close: 'Close',
       kindTitle: 'What kind of business do you have?',
-      priceIn: 'Your price in',
       otherCountries: 'Prices for other countries',
       payFaq: 'How do I pay?',
-      priceLead: 'Building the site is free. Nothing to pay upfront and no long contract.',
     },
     footer: { privacy: 'Privacy', privacyHref: '/privacy/', photo: 'Ceibo photo', servicesLabel: 'Websites for', place: 'Made in Entre Ríos, Argentina' },
     niches: {
@@ -157,7 +174,7 @@ export const t = {
       lead: 'I know these trades well, so your site starts from what your customers actually look for.',
       more: 'Read more',
     },
-    niche: { home: 'Home', from: 'From', per: 'per month', priceNote: 'Building the site is free. 3-month minimum, then month to month.', allPrices: 'See pricing details', open: 'Open the sample website', email: 'Email me', faq: 'Questions', others: 'Other kinds of business' },
+    niche: { home: 'Home', from: 'From', per: 'per month', priceNote: 'No setup fee. 3-month minimum on Essential, then month to month.', allPrices: 'See pricing details', open: 'Open the sample website', email: 'Email me', faq: 'Questions', others: 'Other kinds of business' },
   },
   es: {
     htmlLang: 'es',
@@ -260,16 +277,16 @@ export const t = {
     included: {
       title: 'Qué incluye la cuota mensual',
       items: [
-        'Alojamiento, seguridad y copias de respaldo',
-        'Hasta 2 cambios por mes: textos, fotos, precios, horarios',
-        'Un informe mensual de las consultas que recibe tu web',
-        'Configuración de tu perfil de Google Business',
+        'Alojamiento, certificado de seguridad y mantenimiento técnico',
+        'Cambios de contenido todos los meses (de 1 a 3, según el plan)',
+        'Formulario de contacto y botón de WhatsApp',
+        'SEO básico para que Google te encuentre',
         'Una web que carga rápido en cualquier teléfono',
         'Tu dominio queda a tu nombre',
       ],
     },
     plans: {
-      title: 'Planes para Argentina',
+      title: 'Planes para {country}',
       lead: 'Tres niveles de solución, según lo que tu negocio necesita. Sin costo de alta: el desarrollo está incluido en la cuota.',
       per: 'por mes',
       recommended: 'Recomendado',
@@ -298,21 +315,21 @@ export const t = {
         },
       ],
       terms: [
-        'Precios en pesos, exclusivos para negocios de Argentina.',
         'Permanencia mínima de 3 meses en Essential y Business, y de 6 meses en Professional. Después, mes a mes.',
         'Pagando el año por adelantado, 2 meses sin cargo.',
         'El dominio se registra a tu nombre y lo pagás vos.',
       ],
       extraTitle: 'Se presupuestan aparte',
       extra: 'Sistemas de reservas, CRM, tiendas y pagos online, integraciones complejas y cualquier función que exceda el alcance de cada plan. Siempre con presupuesto aprobado antes de empezar.',
+      otherCountries: 'Precios para otros países',
     },
     pricing: {
       title: 'Precios',
-      lead: 'Sin costo de alta. Elegí dónde está tu negocio.',
+      lead: 'Tres planes, sin costo de alta. Elegí dónde está tu negocio.',
       legend: 'País',
       per: 'por mes',
-      extra: 'Cada web adicional del mismo dueño:',
-      foot: 'Permanencia mínima de 3 meses y después mes a mes. Pagando el año por adelantado, 2 meses sin cargo. El dominio cuesta unos US$15 al año, lo pagás vos y queda a tu nombre.',
+      details: 'Ver qué incluye cada plan',
+      foot: 'Permanencia mínima de 3 meses en Essential y Business, y de 6 meses en Professional. Después, mes a mes. Pagando el año por adelantado, 2 meses sin cargo. El dominio cuesta unos US$15 al año, lo pagás vos y queda a tu nombre.',
       defaultCurrency: 'latam',
       payTitle: 'Cómo pagás',
       pay: [
@@ -321,25 +338,6 @@ export const t = {
         { where: 'Otros países', how: 'En dólares, con tarjeta o PayPal.' },
       ],
       arLink: '¿Tu negocio está en Argentina? Ver los planes en pesos',
-    },
-    pro: {
-      title: 'Webs con panel de carga propio',
-      lead: 'Para negocios que cambian su contenido todas las semanas: inmobiliarias, concesionarias, gimnasios con clases y cualquiera con catálogo. Cargás y editás tus fichas, con fotos, desde el teléfono o la computadora.',
-      from: 'Desde',
-      setup: 'Puesta en marcha, carga inicial y capacitación:',
-      setupFree: 'gratis si pagás el año por adelantado',
-      includes: [
-        'Panel con usuario y contraseña para hasta 3 personas',
-        'Fichas ilimitadas, con fotos que se achican solas',
-        'Consultas guardadas en el panel y enviadas a tu email',
-        'Una página por cada ficha, preparada para Google',
-        'Cargamos nosotros tus primeras 30 fichas',
-        'Copias de seguridad diarias y hasta 4 cambios por mes hechos por nosotros',
-      ],
-      foot: 'Mínimo 6 meses y después mes a mes.',
-      sample: 'Ver una inmobiliaria de muestra',
-      sampleUrl: '/examples/inmobiliaria/',
-      intl: 'Webs con panel de carga propio (inmobiliarias, concesionarias, catálogos): desde',
     },
     about: {
       title: 'Quién está detrás',
@@ -359,7 +357,7 @@ export const t = {
         { q: '¿Cuánto tarda?', a: 'La primera propuesta suele estar lista en 3 a 5 días desde que recibimos tus fotos y datos. Las webs con panel de administración llevan más tiempo; te damos una fecha al empezar.' },
         { q: '¿Hay permanencia mínima?', a: 'Sí: 3 meses, o 6 en las webs con panel de administración. Después es mes a mes y podés cancelar cuando quieras. Pagando el año por adelantado, tenés 2 meses sin cargo.' },
         { q: '¿De quién es el dominio?', a: 'Tuyo. Queda registrado a tu nombre desde el primer día y lo pagás vos.' },
-        { q: '¿Cómo pago desde Chile o Uruguay?', a: 'En dólares (US$49 por mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal. No hace falta abrir ninguna cuenta nueva.' },
+        { q: '¿Cómo pago desde Chile o Uruguay?', a: 'En dólares (planes desde US$49 por mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal. No hace falta abrir ninguna cuenta nueva.' },
         { q: '¿Dónde están?', a: 'En Entre Ríos, Argentina. Trabajamos a distancia con negocios de todo el país, Chile, Uruguay y otros países, por correo, WhatsApp o videollamada.' },
       ],
     },
@@ -399,10 +397,8 @@ export const t = {
       change: 'País',
       close: 'Cerrar',
       kindTitle: '¿Qué tipo de negocio tenés?',
-      priceIn: 'Tu precio en',
       otherCountries: 'Precios para otros países',
       payFaq: '¿Cómo pago?',
-      priceLead: 'Sin costo de alta. No pagás nada por adelantado y no hay contrato largo.',
     },
     footer: { privacy: 'Privacidad', privacyHref: '/es/privacidad/', photo: 'Foto del ceibo', servicesLabel: 'Páginas web para', place: 'Hecho en Entre Ríos, Argentina' },
     niches: {
@@ -410,6 +406,6 @@ export const t = {
       lead: 'Conozco bien estos rubros, así que tu web arranca desde lo que tus clientes realmente buscan.',
       more: 'Ver más',
     },
-    niche: { home: 'Inicio', from: 'Desde', per: 'por mes', priceNote: 'Armar la web es gratis. Mínimo 3 meses y después mes a mes.', allPrices: 'Ver detalle de precios', open: 'Abrir la web de muestra', email: 'Escríbeme', faq: 'Preguntas', others: 'Otros tipos de negocio' },
+    niche: { home: 'Inicio', from: 'Desde', per: 'por mes', priceNote: 'Sin costo de alta. Mínimo 3 meses en Essential y después mes a mes.', allPrices: 'Ver detalle de precios', open: 'Abrir la web de muestra', email: 'Escríbeme', faq: 'Preguntas', others: 'Otros tipos de negocio' },
   },
 } as const;
