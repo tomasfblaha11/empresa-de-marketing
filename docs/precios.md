@@ -7,6 +7,9 @@ Actualizado el 2026-11-27. Cambio principal: **sin contrato de 12 meses** (míni
 | Región | Cuota mensual | Cada web adicional del mismo dueño |
 |---|---|---|
 | Nueva Zelanda | NZ$ 79 | NZ$ 69 |
+| Australia | A$ 79 | A$ 69 |
+| Reino Unido | £ 49 | £ 39 |
+| Irlanda | € 55 | € 45 |
 | Estados Unidos y otros países | US$ 79 | US$ 69 |
 | Chile y Uruguay | US$ 49 | US$ 39 |
 | Argentina | Ver **Planes Argentina** más abajo | — |
