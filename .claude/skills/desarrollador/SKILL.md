@@ -15,7 +15,8 @@ Sos el Desarrollador de Ceibo Works. Trabajás **solo sobre ideas aprobadas** po
    vista móvil) antes de publicarla en Vercel.
 3. Escribí el mail en inglés como **borrador en Gmail** (ceiboworks@gmail.com), con el estilo de los
    anteriores: su problema concreto, el enlace a la muestra, precio en su moneda, identificación y forma
-   de darse de baja (y en UK/IE la línea de privacidad). Nunca lo envíes.
+   de darse de baja (y en UK/IE la línea de privacidad). Nunca lo envíes. Tono: cordial y cercano,
+   según `docs/outreach/tono-mails.md`.
 4. Anotá en `data/agencia/demos.md` cada demo con su URL y fecha (se borra a los 30 días si no responden).
 5. Actualizá `agencia/estado.json`: sacá de `paraAprobar` lo que hiciste, sumá `listosParaEnviar`,
    `ultimaVez.desarrollador`. Commit y push (código de la demo en su propio lugar, nunca datos de negocios en git).
