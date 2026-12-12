@@ -32,8 +32,8 @@ const icon = (size, pad) => `<!doctype html><style>${base}
 
 const browser = await chromium.launch();
 const shots = [
-  ['public/og-en.png', 1200, 630, og('Websites for small businesses, made by someone you can talk to.', 'Built for free. Looked after every month.', 'ceiboworks.com')],
-  ['public/og-es.png', 1200, 630, og('Páginas web para negocios pequeños, hechas por alguien con quien puedes hablar.', 'Te la armo gratis. La mantengo cada mes.', 'ceiboworks.com/es')],
+  ['public/og-en.png', 1200, 630, og('We help your business run better.', 'A website and a WhatsApp that answers on its own.', 'ceiboworks.com')],
+  ['public/og-es.png', 1200, 630, og('Ayudamos a que tu negocio funcione mejor.', 'Web profesional y WhatsApp que responde solo.', 'ceiboworks.com/es')],
   ['public/logo-512.png', 512, 512, icon(512, 56)],
   ['public/apple-touch-icon.png', 180, 180, icon(180, 22)],
 ];

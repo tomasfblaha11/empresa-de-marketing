@@ -33,40 +33,47 @@ test('internal links and anchors on the Spanish home pages work', async ({ page,
   }
 });
 
-test('Argentina shows the three plans in pesos, with Business recommended', async ({ page }) => {
+test('Argentina shows the three plans in dollars, with setup and IA recommended', async ({ page }) => {
   await page.goto('/es/ar/');
   const plans = page.locator('#pricing .tier');
   await expect(plans).toHaveCount(3);
-  await expect(plans.nth(0)).toContainText('Essential');
-  await expect(plans.nth(0)).toContainText('ARS 59.900');
-  await expect(plans.nth(1)).toContainText('Business');
-  await expect(plans.nth(1)).toContainText('ARS 99.900');
+  await expect(plans.nth(0)).toContainText('Base');
+  await expect(plans.nth(0)).toContainText('US$50');
+  await expect(plans.nth(0)).toContainText('US$200');
+  await expect(plans.nth(1)).toContainText('IA');
+  await expect(plans.nth(1)).toContainText('US$90');
+  await expect(plans.nth(1)).toContainText('US$350');
   await expect(plans.nth(1)).toContainText('Recomendado');
-  await expect(plans.nth(2)).toContainText('Professional');
-  await expect(plans.nth(2)).toContainText('ARS 149.900');
-  await expect(page.locator('#pricing')).toContainText('Se presupuestan aparte');
-  await expect(page.locator('.hero')).toContainText('ARS 59.900');
+  await expect(plans.nth(2)).toContainText('Business');
+  await expect(plans.nth(2)).toContainText('US$180');
+  await expect(plans.nth(2)).toContainText('US$900');
+  await expect(page.locator('#pricing')).toContainText('se presupuestan aparte');
+  await expect(page.locator('#pricing')).toContainText('Meta');
+  await expect(page.locator('.hero')).toContainText('US$50');
 });
 
-test('every country shows the same three plans in its own currency, with no setup fee', async ({ page }) => {
-  const expected: Record<string, [string, string, string]> = {
-    '/nz/': ['NZ$79', 'NZ$139', 'NZ$249'],
-    '/au/': ['A$79', 'A$139', 'A$249'],
-    '/uk/': ['£49', '£89', '£149'],
-    '/ie/': ['€55', '€99', '€169'],
-    '/us/': ['US$79', 'US$129', 'US$179'],
-    '/es/cl/': ['US$49', 'US$79', 'US$119'],
-    '/es/uy/': ['US$49', 'US$79', 'US$119'],
+test('every country shows the same three plans in its own currency, with setup and monthly fee', async ({ page }) => {
+  // [setup, month] for Base, IA and Business.
+  const expected: Record<string, [string, string][]> = {
+    '/nz/': [['NZ$900', 'NZ$120'], ['NZ$1,600', 'NZ$220'], ['NZ$3,500', 'NZ$450']],
+    '/au/': [['A$900', 'A$120'], ['A$1,600', 'A$220'], ['A$3,500', 'A$450']],
+    '/uk/': [['£400', '£55'], ['£700', '£99'], ['£1,600', '£199']],
+    '/ie/': [['€450', '€65'], ['€850', '€119'], ['€1,850', '€239']],
+    '/us/': [['US$500', 'US$69'], ['US$900', 'US$129'], ['US$1,900', 'US$259']],
+    '/es/cl/': [['US$250', 'US$60'], ['US$450', 'US$110'], ['US$1.200', 'US$220']],
+    '/es/uy/': [['US$250', 'US$60'], ['US$450', 'US$110'], ['US$1.100', 'US$200']],
   };
   for (const [url, prices] of Object.entries(expected)) {
     await page.goto(url);
     const tiers = page.locator('#pricing .tier');
     await expect(tiers, url).toHaveCount(3);
-    for (const [i, name] of ['Essential', 'Business', 'Professional'].entries()) {
+    for (const [i, name] of ['Base', url.startsWith('/es/') ? 'IA' : 'AI', 'Business'].entries()) {
       await expect(tiers.nth(i), url).toContainText(name);
-      await expect(tiers.nth(i), url).toContainText(prices[i]);
+      await expect(tiers.nth(i), url).toContainText(prices[i][0]);
+      await expect(tiers.nth(i), url).toContainText(prices[i][1]);
     }
-    for (const old of ['990', '690', '590', '390']) await expect(page.locator('main'), url).not.toContainText(old);
+    await expect(tiers.nth(1), url).toHaveClass(/top/);
+    for (const old of ['Essential', 'Professional', 'no setup fee', 'sin costo de alta']) await expect(page.locator('main'), url).not.toContainText(old);
   }
 });
 
@@ -74,26 +81,31 @@ test('the international pages list the three plans for the chosen currency', asy
   await page.goto('/');
   await expect(page.locator('#country-picker')).toBeVisible();
   await page.keyboard.press('Escape');
-  for (const cur of ['aud', 'nzd', 'usd', 'gbp', 'eur']) {
+  for (const cur of ['nzd', 'aud', 'usd', 'gbp', 'eur']) {
     await page.locator(`label:has(input[value="${cur}"])`).click();
     await expect(page.locator('.price:visible'), cur).toHaveCount(1);
   }
   await page.locator('label:has(input[value="gbp"])').click();
   const visible = page.locator('.price:visible');
   await expect(visible).toHaveCount(1);
-  await expect(visible).toContainText('£49');
-  await expect(visible).toContainText('£89');
-  await expect(visible).toContainText('£149');
+  await expect(visible).toContainText('£55');
+  await expect(visible).toContainText('£99');
+  await expect(visible).toContainText('£199');
+  await expect(visible).toContainText('£400');
+
+  await page.goto('/es/');
+  await page.keyboard.press('Escape');
+  for (const cur of ['ar', 'cl', 'uy', 'otro']) {
+    await page.locator(`label:has(input[value="${cur}"])`).click();
+    await expect(page.locator('.price:visible'), cur).toHaveCount(1);
+  }
 });
 
-test('peso prices never appear outside Argentina, and old prices are gone', async ({ page }) => {
-  for (const url of ['/es/', '/es/cl/', '/es/uy/', '/', '/nz/']) {
+test('peso prices and old plans are gone everywhere', async ({ page }) => {
+  for (const url of [...SPANISH_HOMES, '/', '/nz/']) {
     await page.goto(url);
     await expect(page.locator('main'), url).not.toContainText('ARS');
-  }
-  for (const url of SPANISH_HOMES) {
-    await page.goto(url);
-    for (const old of ['45.000', '120.000', '250.000']) await expect(page.locator('body'), url).not.toContainText(old);
+    for (const old of ['59.900', '99.900', '149.900', '45.000', '120.000', '250.000']) await expect(page.locator('body'), url).not.toContainText(old);
   }
 });
 
@@ -111,8 +123,8 @@ test('sector tabs switch the demo panel', async ({ page }) => {
 
 test('a plan button opens the form with that plan selected', async ({ page }) => {
   await page.goto('/es/ar/');
-  await page.locator('a[data-plan="Professional"]').click();
-  await expect(page.locator('#cf-plan')).toHaveValue('Professional');
+  await page.locator('a[data-plan="Business"]').click();
+  await expect(page.locator('#cf-plan')).toHaveValue('Business');
 });
 
 test('the contact form validates and sends', async ({ page }) => {
@@ -162,6 +174,7 @@ test('no horizontal scroll on the home pages', async ({ page }) => {
 test('English pages keep their layout', async ({ page }) => {
   await page.goto('/nz/');
   await expect(page.locator('#work')).toHaveCount(1);
-  await expect(page.locator('#pricing')).toContainText('NZ$79');
+  await expect(page.locator('#pricing')).toContainText('NZ$120');
+  await expect(page.locator('#pricing')).toContainText('NZ$900');
   await expect(page.locator('#contact-form')).toHaveCount(0);
 });

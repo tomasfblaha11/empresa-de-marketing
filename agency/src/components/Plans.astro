@@ -1,9 +1,9 @@
 ---
 // The three plans of one country, in its currency (prices in countries.ts, copy in content.ts
-// <lang>.plans). Business is the recommended one. On Spanish pages each button opens the contact form
+// <lang>.plans). recommendedPlan (IA) is highlighted; each plan shows its monthly fee and one-off setup.
 // with that plan selected; on English pages it goes to the contact section.
 import type { Country } from '../i18n/countries';
-import { t } from '../i18n/content';
+import { t, recommendedPlan, type PlanId } from '../i18n/content';
 
 interface Props { country: Country }
 const { country } = Astro.props;
@@ -18,14 +18,16 @@ const title = c.title.replace('{country}', country.name[country.lang]);
 
     <ol role="list" class="tiers">
       {c.tiers.map((tier) => {
-        const top = tier.id === 'business';
+        const top = tier.id === recommendedPlan;
+        const price = prices[tier.id as PlanId];
         return (
           <li class:list={['tier', { top }]} aria-labelledby={`plan-${tier.id}`}>
             {top && <p class="badge">{c.recommended}</p>}
             <p class="level">{tier.level}</p>
             <h3 id={`plan-${tier.id}`}>{tier.name}</h3>
             <p class="for">{tier.for}</p>
-            <p class="amount">{prices[tier.id as keyof typeof prices]} <small>{c.per}</small></p>
+            <p class="amount">{price.month} <small>{c.per}</small></p>
+            <p class="setup">{c.setup.replace('{price}', price.setup)}</p>
             <a class:list={['btn', top ? 'btn--primary' : 'btn--quiet']} href="#contact" data-plan={tier.name}>{c.cta}<span class="sr-only"> {tier.name}</span></a>
             {tier.intro && <p class="intro">{tier.intro}</p>}
             <ul role="list" class="feats">{tier.features.map((f) => <li>{f}</li>)}</ul>
@@ -34,6 +36,8 @@ const title = c.title.replace('{country}', country.name[country.lang]);
         );
       })}
     </ol>
+
+    {c.launch && <p class="launch">{c.launch}</p>}
 
     <div class="terms">
       <ul role="list">{[country.plansNote, ...c.terms].filter(Boolean).map((x) => <li>{x}</li>)}</ul>
@@ -72,7 +76,9 @@ const title = c.title.replace('{country}', country.name[country.lang]);
   .for { margin-top: 0.6rem; color: var(--muted); font-size: var(--step--1); min-height: 3.2em; }
   .amount { margin-top: 1.25rem; font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
   .amount small { display: block; margin-top: 0.4rem; font-size: var(--step--1); font-weight: 500; color: var(--muted); }
+  .setup { margin-top: 0.6rem; font-size: var(--step--1); font-weight: 600; color: var(--ink); }
   .tier .btn { margin-top: 1.25rem; width: 100%; }
+  .launch { margin-top: 2rem; padding: 0.9rem 1.25rem; border-radius: var(--radius); border: 1px dashed var(--ceibo); color: var(--ceibo-dark); font-weight: 600; font-size: var(--step--1); }
   .intro { margin-top: 1.5rem; font-weight: 650; font-size: var(--step--1); }
   .feats { display: grid; gap: 0.55rem; margin-top: 0.9rem; font-size: var(--step--1); }
   .tier:not(:has(.intro)) .feats { margin-top: 1.5rem; }

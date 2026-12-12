@@ -9,11 +9,13 @@ rápidas, adaptadas a cada nicho y fáciles de mantener.
 ## Alcance
 
 - Sí: webs empresariales estáticas (landing, sitio corporativo, catálogo simple, contacto).
-- Tres planes iguales en todos los países (aprobado el 2026-12-04): Essential, Business y
-  Professional, cada país en su moneda y sin costo de alta. Professional incluye panel de
-  administración propio, con login y base de datos, para que el cliente cargue sus fichas
-  (inmobiliarias, concesionarias). Precios en `docs/precios.md`. Cada cliente con su propia base y
-  sus propias credenciales.
+- Enfoque (2026-12-12): no solo webs, sino ayudar a que el negocio funcione mejor con
+  automatizaciones de WhatsApp (n8n) y agentes de IA.
+- Tres planes iguales en todos los países (2026-12-12): Base (web + WhatsApp con respuestas fijas),
+  IA (web más completa + agente de IA) y Business (panel de administración con base de datos para
+  el stock + agente que lo conoce). Cada uno con implementación (pago único) y cuota mensual, cada
+  país en su moneda. Precios en `docs/precios.md`. Cada cliente con su propia base y sus propias
+  credenciales.
 - No, por ahora: cobros/pagos, CRM, portal de clientes, plataforma SaaS compartida entre clientes.
   Si una tarea lo requiere, parar y preguntar.
 

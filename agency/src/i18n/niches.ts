@@ -32,8 +32,8 @@ export interface NichePage {
   es?: NicheCopy;
 }
 
-const careEn = 'Hosting, SSL certificate, maintenance and changes every month (1 to 3, depending on the plan)';
-const careEs = 'Alojamiento, certificado de seguridad, mantenimiento y cambios todos los meses (de 1 a 3, según el plan)';
+const careEn = 'Hosting, SSL certificate, maintenance and small changes every month, plus automatic WhatsApp replies';
+const careEs = 'Alojamiento, certificado de seguridad, mantenimiento y cambios menores todos los meses, más respuestas automáticas por WhatsApp';
 
 export const pages: NichePage[] = [
   {
@@ -44,7 +44,7 @@ export const pages: NichePage[] = [
       path: '/websites-for-landscapers/',
       short: 'Websites for landscapers',
       title: 'Websites for Landscapers and Paving Companies | Ceibo Works',
-      description: 'Websites for landscaping, paving and garden businesses: big photos of your work, fast on any phone, built for free and looked after every month.',
+      description: 'Websites for landscaping, paving and garden businesses: big photos of your work, fast on any phone, with a WhatsApp that answers on its own. Free draft first.',
       serviceType: 'Website design for landscaping and paving businesses',
       h1: 'Websites for landscapers and paving companies',
       lead: 'Your work is what sells. I build landscaping, paving and garden businesses a website that shows your finished jobs in big photos, loads fast on a phone and turns visitors into quote requests.',
@@ -77,7 +77,7 @@ export const pages: NichePage[] = [
       path: '/es/paginas-web-paisajismo/',
       short: 'Páginas web para paisajistas',
       title: 'Páginas web para paisajistas, jardineros y empresas de pavimentos | Ceibo Works',
-      description: 'Páginas web para paisajismo, jardinería y pavimentos: fotos grandes de tus trabajos, rápidas en el teléfono, armadas gratis y mantenidas cada mes.',
+      description: 'Páginas web para paisajismo, jardinería y pavimentos: fotos grandes de tus trabajos, rápidas en el teléfono y con un WhatsApp que responde solo. Primero, un borrador gratis.',
       serviceType: 'Diseño de páginas web para paisajistas y empresas de pavimentos',
       h1: 'Páginas web para paisajistas, jardineros y empresas de pavimentos',
       lead: 'Lo que vende es tu trabajo. Armo páginas web para negocios de paisajismo, jardinería y pavimentos que muestran tus obras terminadas en fotos grandes, cargan rápido en el teléfono y convierten visitas en pedidos de presupuesto.',
@@ -115,7 +115,7 @@ export const pages: NichePage[] = [
       path: '/websites-for-house-sitters/',
       short: 'Websites for house sitters and caretakers',
       title: 'Websites for House Sitters, Caretakers and Home Watch Services | Ceibo Works',
-      description: 'Websites for house sitting, property caretaking and home watch businesses. Earn owners’ trust before the first call. Built for free, looked after monthly.',
+      description: 'Websites for house sitting, property caretaking and home watch businesses. Earn owners’ trust before the first call, and answer every enquiry on WhatsApp. Free draft first.',
       serviceType: 'Website design for house sitting, caretaking and home watch businesses',
       h1: 'Websites for house sitters, caretakers and home watch services',
       lead: 'People leaving a house empty hand their keys to someone they found online. I build caretaking and home watch businesses a website that earns that trust before the first phone call.',
@@ -148,7 +148,7 @@ export const pages: NichePage[] = [
       path: '/es/paginas-web-cuidado-de-casas/',
       short: 'Páginas web para cuidado de casas',
       title: 'Páginas web para cuidado de casas y administración de propiedades | Ceibo Works',
-      description: 'Páginas web para cuidadores de casas, caseros y administradores de propiedades. Genera confianza antes del primer llamado. Armada gratis, mantenida cada mes.',
+      description: 'Páginas web para cuidadores de casas, caseros y administradores de propiedades. Genera confianza antes del primer llamado y responde cada consulta por WhatsApp. Primero, un borrador gratis.',
       serviceType: 'Diseño de páginas web para cuidado de casas y administración de propiedades',
       h1: 'Páginas web para cuidado de casas y administración de propiedades',
       lead: 'Quien deja su casa vacía le entrega las llaves a alguien que encontró en internet. Armo páginas web para cuidadores y administradores de propiedades que generan esa confianza antes del primer llamado.',
@@ -186,7 +186,7 @@ export const pages: NichePage[] = [
       path: '/websites-for-holiday-rentals/',
       short: 'Websites for holiday homes and cottages',
       title: 'Websites for Holiday Homes, Cottages and B&Bs | Ceibo Works',
-      description: 'Websites for holiday homes, cottages, B&Bs and small motels. Take direct bookings without commission. Built for free and looked after every month.',
+      description: 'Websites for holiday homes, cottages, B&Bs and small motels. Take direct bookings without commission and answer guests on WhatsApp, day and night. Free draft first.',
       serviceType: 'Website design for holiday homes, cottages and B&Bs',
       h1: 'Websites for holiday homes, cottages and B&Bs',
       lead: 'Booking sites bring you guests, but take a commission every time. Your own website lets returning guests, and the friends they send, book directly with you.',
@@ -219,7 +219,7 @@ export const pages: NichePage[] = [
       path: '/es/paginas-web-cabanas/',
       short: 'Páginas web para cabañas y alquileres temporarios',
       title: 'Páginas web para cabañas, alquileres temporarios y hosterías | Ceibo Works',
-      description: 'Páginas web para cabañas, casas de alquiler temporario, hosterías y B&B. Recibe reservas directas sin comisión. Armada gratis y mantenida cada mes.',
+      description: 'Páginas web para cabañas, casas de alquiler temporario, hosterías y B&B. Recibe reservas directas sin comisión y responde por WhatsApp de día y de noche. Primero, un borrador gratis.',
       serviceType: 'Diseño de páginas web para cabañas, alquileres temporarios y hosterías',
       h1: 'Páginas web para cabañas, alquileres temporarios y hosterías',
       lead: 'Las plataformas de reservas te traen huéspedes, pero se quedan con una comisión cada vez. Con tu propia web, los huéspedes que vuelven, y los amigos que te recomiendan, reservan directamente contigo.',
@@ -253,7 +253,7 @@ export const pages: NichePage[] = [
     id: 'entre-rios',
     sample: 'rental',
     areaServed: ['Paraná', 'Entre Ríos', 'AR'],
-    prices: ['ars'],
+    prices: ['ar'],
     es: {
       path: '/es/paginas-web-parana-entre-rios/',
       short: 'Páginas web en Paraná, Entre Ríos',
@@ -271,7 +271,7 @@ export const pages: NichePage[] = [
       includesTitle: 'Qué incluye tu web',
       includes: [
         'Diseño hecho a medida para tu negocio, con tus fotos y tus textos',
-        'Botón de WhatsApp y tu teléfono siempre a mano',
+        'WhatsApp que responde solo las preguntas de siempre, a cualquier hora',
         'Tus servicios, horarios y la zona donde trabajas',
         'Ubicación en Google Maps',
         'Una web que carga rápido en cualquier teléfono',
@@ -282,7 +282,7 @@ export const pages: NichePage[] = [
       faq: [
         { q: '¿Trabajas solo con negocios de Paraná?', a: 'No. Trabajo con negocios de toda Entre Ríos y del resto de Argentina, y también con clientes de Nueva Zelanda y Estados Unidos.' },
         { q: '¿Qué tipo de negocios?', a: 'Sobre todo cabañas y alojamientos, paisajismo y jardinería, cuidado de casas y servicios para el hogar, pero cualquier negocio chico que necesite una web clara puede consultarme.' },
-        { q: '¿Cuánto cuesta?', a: 'Armar la web es gratis. Si te gusta, pagas una cuota mensual en pesos que cubre alojamiento, mantenimiento y cambios. El precio está en esta misma página.' },
+        { q: '¿Cuánto cuesta?', a: 'El borrador es gratis. Si te gusta, pagas una implementación única y una cuota mensual en dólares que cubre alojamiento, mantenimiento, cambios y las respuestas automáticas de WhatsApp. Los precios están en esta misma página.' },
       ],
       ctaTitle: '¿Quieres un borrador gratis para tu negocio?',
       ctaText: 'Cuéntame qué hace tu negocio y dónde está. En pocos días tienes una web real para ver, sin compromiso.',
@@ -292,15 +292,15 @@ export const pages: NichePage[] = [
     id: 'chile',
     sample: 'rental',
     areaServed: ['CL'],
-    prices: ['latam'],
+    prices: ['cl'],
     es: {
       path: '/es/paginas-web-chile/',
       short: 'Páginas web en Chile',
       title: 'Páginas web para cabañas, hostales y pymes en Chile | Ceibo Works',
-      description: 'Páginas web para cabañas, hostales, lodges y pequeños negocios de Chile. Tres planes desde US$49 al mes, sin costo de alta. Pagas con tarjeta o PayPal.',
+      description: 'Páginas web para cabañas, hostales, lodges y pequeños negocios de Chile. Web + WhatsApp que responde solo, desde US$60 al mes. Pagas con tarjeta o PayPal.',
       serviceType: 'Diseño de páginas web para cabañas, hostales y pymes en Chile',
       h1: 'Páginas web para cabañas, hostales y pymes de Chile',
-      lead: 'Armo páginas web para alojamientos y pequeños negocios de Chile, de Pucón a Chiloé: rápidas en el celular, con tus fotos y con reservas directas sin comisión. Sin costo de alta y con planes desde US$49 al mes.',
+      lead: 'Armo páginas web para alojamientos y pequeños negocios de Chile, de Pucón a Chiloé: rápidas en el celular, con tus fotos y con reservas directas sin comisión. Con WhatsApp que responde solo y planes desde US$60 al mes.',
       whyTitle: 'Por qué una web propia',
       why: [
         'Los turistas que planean el verano en el sur o en la costa revisan la web del alojamiento antes de reservar. Si no la encuentran, reservan en otro lado o por una plataforma que te cobra comisión.',
@@ -311,7 +311,7 @@ export const pages: NichePage[] = [
       includes: [
         'Galería grande de fotos de las cabañas o habitaciones, la vista y el entorno',
         'Tarifas, temporadas, estadía mínima y qué incluye',
-        'Botón de WhatsApp y formulario de consulta directa',
+        'WhatsApp que responde solo y formulario de consulta directa',
         'Cómo llegar y qué hacer cerca',
         'Ubicación en Google Maps',
         careEs,
@@ -319,7 +319,7 @@ export const pages: NichePage[] = [
       sampleTitle: 'Mira una web de muestra',
       sampleText: 'Una web de muestra que armé para una cabaña ficticia (en inglés). La tuya se arma en español, con tu lugar y tus fotos.',
       faq: [
-        { q: '¿Cómo pago desde Chile?', a: 'En dólares (planes desde US$49 al mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal. No necesitas abrir ninguna cuenta nueva.' },
+        { q: '¿Cómo pago desde Chile?', a: 'En dólares (planes desde US$60 al mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal. No necesitas abrir ninguna cuenta nueva.' },
         { q: '¿Puedo tener la web en español e inglés?', a: 'Sí. Si recibes turistas extranjeros, la armo en los dos idiomas.' },
         { q: '¿Tengo que dejar Booking o Airbnb?', a: 'No. Lo normal es seguir usando las plataformas para huéspedes nuevos y tu web para las reservas directas y los que vuelven.' },
       ],
@@ -331,15 +331,15 @@ export const pages: NichePage[] = [
     id: 'uruguay',
     sample: 'rental',
     areaServed: ['UY'],
-    prices: ['latam'],
+    prices: ['uy'],
     es: {
       path: '/es/paginas-web-uruguay/',
       short: 'Páginas web en Uruguay',
       title: 'Páginas web para alojamientos e inmobiliarias en Uruguay | Ceibo Works',
-      description: 'Páginas web para posadas, cabañas, estancias e inmobiliarias de Uruguay: Punta del Este, Rocha, Colonia y todo el país. Sin costo de alta, desde US$49 al mes.',
+      description: 'Páginas web para posadas, cabañas, estancias e inmobiliarias de Uruguay: Punta del Este, Rocha, Colonia y todo el país. Web + WhatsApp que responde solo, desde US$60 al mes.',
       serviceType: 'Diseño de páginas web para alojamientos e inmobiliarias en Uruguay',
       h1: 'Páginas web para alojamientos e inmobiliarias de Uruguay',
-      lead: 'Armo páginas web para posadas, cabañas, estancias turísticas e inmobiliarias de alquiler de temporada, de Colonia a Punta del Diablo. Sin costo de alta y con planes desde US$49 al mes.',
+      lead: 'Armo páginas web para posadas, cabañas, estancias turísticas e inmobiliarias de alquiler de temporada, de Colonia a Punta del Diablo. Con WhatsApp que responde solo y planes desde US$60 al mes.',
       whyTitle: 'Por qué una web propia',
       why: [
         'En temporada, quien busca dónde quedarse en la costa mira primero la web del lugar. Una web clara, con fotos grandes y disponibilidad, convierte esas visitas en consultas directas.',
@@ -350,7 +350,7 @@ export const pages: NichePage[] = [
       includes: [
         'Galería de fotos de las habitaciones, cabañas o propiedades',
         'Tarifas por temporada y condiciones',
-        'Botón de WhatsApp y formulario de consulta directa',
+        'WhatsApp que responde solo y formulario de consulta directa',
         'Cómo llegar y qué hacer cerca',
         'Ubicación en Google Maps',
         careEs,
@@ -358,7 +358,7 @@ export const pages: NichePage[] = [
       sampleTitle: 'Mira una web de muestra',
       sampleText: 'Una web de muestra que armé para una cabaña ficticia (en inglés). La tuya se arma en español, con tu negocio y tus fotos.',
       faq: [
-        { q: '¿Cómo pago desde Uruguay?', a: 'En dólares (planes desde US$49 al mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal.' },
+        { q: '¿Cómo pago desde Uruguay?', a: 'En dólares (planes desde US$60 al mes), con tarjeta de débito o crédito por un link de pago seguro, o con PayPal.' },
         { q: '¿Sirve para una inmobiliaria?', a: 'Sí. Puedo armar fichas de propiedades para alquiler de temporada o venta, con fotos, características y un botón para consultar por cada una.' },
         { q: '¿La web puede estar en español, inglés y portugués?', a: 'Sí. Muchos visitantes de la costa vienen de Argentina y Brasil; la web puede tener los idiomas que necesites.' },
       ],

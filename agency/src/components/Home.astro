@@ -16,7 +16,8 @@ import Plans from './Plans.astro';
 import Subscription from './Subscription.astro';
 import ContactForm from './ContactForm.astro';
 import MobileCta from './MobileCta.astro';
-import { t, settings, type Lang } from '../i18n/content';
+import { t, settings, recommendedPlan, type Lang, type PlanId } from '../i18n/content';
+import WhatsAppFloat from './WhatsAppFloat.astro';
 import { countries, nicheLabels, type Country } from '../i18n/countries';
 
 // Without `country` this is the international home (/ or /es/) with a currency switch and the
@@ -43,7 +44,7 @@ const tiers = c.plans.tiers;
 // why a monthly fee, and a contact form. The English pages keep their original layout.
 const studio = lang === 'es';
 const es = t.es;
-const heroNote = studio && country ? es.hero.notePlans.replace('{price}', country.plans.essential) : c.hero.note;
+const heroNote = studio && country ? es.hero.notePlans.replace('{price}', country.plans.base.month) : c.hero.note;
 
 const nicheLinks = pages.filter((p) => !['entre-rios', 'chile', 'uruguay'].includes(p.id) && p[lang]).map((p) => p[lang]!);
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Ceibo Works', url: `${settings.url}/`, inLanguage: lang, publisher: { '@id': `${settings.url}/#business` } };
@@ -141,9 +142,9 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
           {currencies.map((cur) => (
             <dl class="price" data-cur={cur.id}>
               {tiers.map((tier) => (
-                <div class:list={['tier-row', { top: tier.id === 'business' }]}>
+                <div class:list={['tier-row', { top: tier.id === recommendedPlan }]}>
                   <dt>{tier.name} <span>{tier.level}</span></dt>
-                  <dd><strong>{cur.plans[tier.id as keyof typeof cur.plans]}</strong> {c.pricing.per}</dd>
+                  <dd><strong>{cur.plans[tier.id as PlanId].month}</strong> {c.pricing.per}<span class="setup">{c.pricing.setup.replace('{price}', cur.plans[tier.id as PlanId].setup)}</span></dd>
                 </div>
               ))}
             </dl>
@@ -192,6 +193,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
   <CountryPicker lang={lang} current={country} autoOpen={!country} />
   <SiteFooter lang={lang} photoCredit />
   {studio && <MobileCta />}
+  <WhatsAppFloat lang={lang} hideOnPhones={studio} />
 </Base>
 
 <style>
@@ -263,12 +265,15 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
   .currency input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
   .price-box { margin-top: 1.75rem; padding: 1.75rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
   .price { display: none; }
-  .pricing:has(input[value='aud']:checked) [data-cur='aud'],
   .pricing:has(input[value='nzd']:checked) [data-cur='nzd'],
+  .pricing:has(input[value='aud']:checked) [data-cur='aud'],
   .pricing:has(input[value='usd']:checked) [data-cur='usd'],
   .pricing:has(input[value='gbp']:checked) [data-cur='gbp'],
   .pricing:has(input[value='eur']:checked) [data-cur='eur'],
-  .pricing:has(input[value='latam']:checked) [data-cur='latam'] { display: block; }
+  .pricing:has(input[value='ar']:checked) [data-cur='ar'],
+  .pricing:has(input[value='cl']:checked) [data-cur='cl'],
+  .pricing:has(input[value='uy']:checked) [data-cur='uy'],
+  .pricing:has(input[value='otro']:checked) [data-cur='otro'] { display: block; }
   @media (max-width: 26rem) { .currency span { min-width: 0; padding-inline: 0.6rem; font-size: var(--step--1); } }
   .pay { margin-top: 2rem; }
   .kinds { margin-top: 1.75rem; }
@@ -287,6 +292,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'C
   .tier-row dt { font-weight: 650; font-size: var(--step-1); }
   .tier-row dt span { display: block; font-size: var(--step--1); font-weight: 500; color: var(--muted); }
   .tier-row dd { margin: 0; color: var(--muted); font-size: var(--step--1); }
+  .tier-row dd .setup { display: block; text-align: right; font-weight: 600; color: var(--ink); }
   .tier-row dd strong { font-size: var(--step-2); font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
   .tier-row.top dt { color: var(--ceibo-dark); }
   .details { margin-top: 1rem; font-weight: 600; }

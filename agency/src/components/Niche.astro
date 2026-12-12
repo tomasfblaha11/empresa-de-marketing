@@ -19,9 +19,9 @@ const c = t[lang];
 const home = lang === 'en' ? '/' : '/es/';
 const shots = { paving, housecare, rental };
 const sampleUrl = settings.examples[page.sample];
-const priceIds: string[] = page.prices ?? (lang === 'en' ? ['nzd', 'usd'] : ['latam', 'ars']);
+const priceIds: string[] = page.prices ?? (lang === 'en' ? ['nzd', 'usd'] : ['cl', 'ar']);
 const prices = settings.currencies.filter((cur) => priceIds.includes(cur.id));
-// Spanish pages name the region of each price, so pesos never read as a conversion of dollars.
+// Spanish pages name the region of each price, since each country has its own.
 const regional = lang === 'es' && prices.length > 1;
 const others = pages.filter((p) => p.id !== page.id && p[lang]).map((p) => p[lang]!);
 const mail = `mailto:${settings.email}?subject=${encodeURIComponent(n.ctaTitle)}`;
@@ -40,8 +40,8 @@ const jsonLd = [
     offers: prices.map((cur) => ({
       '@type': 'Offer',
       priceCurrency: cur.currency,
-      price: cur.plans.essential.replace(/[^\d]/g, ''),
-      description: lang === 'en' ? 'Monthly fee. Building the website is free.' : 'Cuota mensual. Armar la web es gratis.',
+      price: cur.plans.base.month.replace(/[^\d]/g, ''),
+      description: lang === 'en' ? 'Monthly fee of the Base plan (website and automatic WhatsApp replies), plus a one-off setup.' : 'Cuota mensual del plan Base (web y respuestas automáticas por WhatsApp), más una implementación de pago único.',
     })),
   },
   {
@@ -123,13 +123,13 @@ const jsonLd = [
           <p class="from">{c.niche.from}</p>
           {regional ? (
             <ul role="list" class="regions">
-              {prices.map((p) => <li><span>{p.label.es}</span> <strong>{p.plans.essential}</strong> <small>{c.niche.per}</small></li>)}
+              {prices.map((p) => <li><span>{p.label.es}</span> <strong>{p.plans.base.month}</strong> <small>{c.niche.per}</small></li>)}
             </ul>
           ) : (
-            <p class="amount">{prices.map((p) => p.plans.essential).join(' · ')} <small>{c.niche.per}</small></p>
+            <p class="amount">{prices.map((p) => p.plans.base.month).join(' · ')} <small>{c.niche.per}</small></p>
           )}
           <p class="foot">{c.niche.priceNote}</p>
-          <a href={priceIds.length === 1 && priceIds[0] === 'ars' ? '/es/ar/#pricing' : `${home}#pricing`}>{c.niche.allPrices}</a>
+          <a href={priceIds.length === 1 && priceIds[0] === 'ar' ? '/es/ar/#pricing' : `${home}#pricing`}>{c.niche.allPrices}</a>
         </div>
       </div>
     </section>
