@@ -17,6 +17,10 @@ sienta una conexión con nosotros.
 5. **Ideas, no exigencias.** "Algunas cosas que se podrían sumar", con 3 o 4 puntos.
 6. **Ofrecer sin presionar.** Muestra gratis y sin compromiso; si no es el momento, está bien.
 7. **Siempre:** sin links, cuota mensual sin costo de alta, línea para darse de baja.
+8. **Adaptarse, no arreglar** (pedido 2026-12-15). Reconocer que hoy el negocio funciona bien y
+   presentar la mejora como un paso más para mantenerse al día con cómo buscan y preguntan los
+   clientes (celular, de noche, WhatsApp), nunca como la solución a un error. Plantillas en
+   `emails-2026-12.md`.
 
 ## Ejemplo (inmobiliaria)
 
