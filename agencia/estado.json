@@ -1,10 +1,10 @@
 {
-  "actualizado": "2026-11-29",
+  "actualizado": "2026-12-15",
   "prospectos": {
-    "total": 545,
-    "nuevos": 25,
+    "total": 665,
+    "nuevos": 120,
     "porPais": {
-      "AU": 308,
+      "AU": 428,
       "NZ": 206,
       "UK": 8,
       "IE": 2,
@@ -20,7 +20,7 @@
     "seguidores": null
   },
   "ultimaVez": {
-    "buscador": "2026-11-29",
+    "buscador": "2026-12-15",
     "analista": null,
     "desarrollador": null,
     "cm": null
