@@ -105,6 +105,12 @@ Cuatro roles que Tomas activa a mano con `/buscador`, `/analista`, `/desarrollad
 `agencia/estado.json`. Es una herramienta interna, no un CRM ni una plataforma para clientes.
 Ver `agencia/README.md`.
 
+## Videos
+
+Los reels en animación 3D de cubos viven en `videos/` y los hace el subagente `editor-de-videos` con la skill
+`reels-voxel` (`.claude/`). Personajes fijos: Tomás (bigote, remera verde con flor de ceibo) y su papá, definidos en
+`videos/engine/cast.js`. Ver `videos/README.md`.
+
 ## Convenciones
 
 - Código y nombres de archivos en inglés; contenido y documentación interna en español.

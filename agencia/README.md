@@ -10,6 +10,9 @@ automático: con el plan de US$20 conviene usar un rol por vez y cuando haga fal
 | `/desarrollador` | Arma la muestra y el borrador de mail de cada idea aprobada | Muestras y borradores **listos para enviar** |
 | `/cm` | Revisa Metricool, informa qué funcionó y propone reels | Informe semanal y reels **para aprobar** |
 
+Además está el **editor de videos** (`videos/`): un subagente que hace los reels animados con Tomás y su papá en
+cubos. Se le pide con palabras ("hacé un reel sobre…") o con `/reels-voxel`. Entrega el video; publicarlo es de `/cm`.
+
 Ritmo sugerido: lunes `/cm`, martes `/buscador`, miércoles `/analista`, jueves `/desarrollador` (si
 aprobaste algo). Tomas aprueba escribiendo, por ejemplo, "apruebo 1 y 3".
 

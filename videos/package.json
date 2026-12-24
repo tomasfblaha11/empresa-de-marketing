@@ -1,0 +1,17 @@
+{
+  "name": "ceibo-videos",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "voz": "node engine/voice.mjs",
+    "render": "node engine/render.mjs",
+    "audio": "node engine/audio.mjs",
+    "armar": "node engine/encode.mjs",
+    "revisar": "node engine/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "5.2.8",
+    "three": "0.188.0"
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<style>
+@font-face{font-family:"Instrument Sans Variable";src:url(/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:400 700}
+body{margin:0;background:#000}canvas{width:1080px;height:1920px;display:block}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","engine/":"/engine/"}}</script>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+const reel = new URLSearchParams(location.search).get('reel');
+await Promise.all([400, 650, 700].map((w) => document.fonts.load(`${w} 50px "Instrument Sans Variable"`, 'Añ')));
+const times = await (await fetch(`/reels/${reel}/tiempos.json`)).json();
+const { default: build } = await import(`/reels/${reel}/scene.js`);
+const out = document.getElementById('out').getContext('2d');
+const film = await build(times, `/reels/${reel}/`);
+window.frame = async (t, quality = 0.94) => {
+  film.render(t); out.drawImage(film.canvas, 0, 0); film.overlay(out, t);
+  const blob = await new Promise((r) => out.canvas.toBlob(r, 'image/jpeg', quality));
+  const b = new Uint8Array(await blob.arrayBuffer()); let s = '';
+  for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768));
+  return btoa(s);
+};
+window.ready = times.dur;
+</script></html>

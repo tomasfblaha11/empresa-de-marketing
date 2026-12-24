@@ -1,0 +1,21 @@
+{
+  "titulo": "La historia de La Manzana",
+  "fuente": "https://claude.ai/artifact/KDC9V4yEsLUEsciMbSgYRf",
+  "voz": {
+    "id": "VvYiNBPylZtUh8Bf6u8l",
+    "nombre": "Juan (ElevenLabs, es-AR). Reemplazar por la voz clonada de Tomás cuando exista",
+    "modelo": "eleven_multilingual_v2",
+    "ajustes": { "stability": 0.38, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true, "speed": 1.04 }
+  },
+  "inicio": 0.08,
+  "cola": 1.1,
+  "mostrar": { "web.": "web." },
+  "escenas": [
+    { "id": "cancha", "pausa": 0.25, "texto": "Esta es La Manzana, la cancha de mi viejo en Paraná.", "fuerte": ["Manzana,", "viejo"] },
+    { "id": "cuaderno", "pausa": 0.3, "texto": "Antes, cada turno se reservaba por teléfono y se anotaba en un cuaderno. A veces no se entendía la letra, y eso terminaba en líos para cobrar.", "fuerte": ["teléfono", "cuaderno.", "letra,", "líos", "cobrar."] },
+    { "id": "sola", "pausa": 0.5, "texto": "No necesitábamos una app gigante. Necesitábamos que la gente pudiera reservar sola.", "fuerte": ["gigante.", "reservar", "sola."] },
+    { "id": "reserva", "pausa": 0.3, "texto": "Así que armé la web. Nos escribís por WhatsApp, te llega el link, elegís horario, pagás la seña con Mercado Pago y listo.", "fuerte": ["web.", "WhatsApp,", "link,", "horario,", "seña", "listo."] },
+    { "id": "panel", "pausa": 0.45, "texto": "Y en vez del cuaderno, tenemos un panel donde vemos cada turno.", "fuerte": ["panel", "turno."] },
+    { "id": "cierre", "pausa": 0, "texto": "Esto se ordena. Eso hacemos en Ceibo Works: un equipo chico de Paraná que entiende tu rubro y te resuelve un problema concreto. Comentá web y te cuento cómo.", "fuerte": ["ordena.", "Ceibo", "Works:", "rubro", "resuelve", "WEB"], "mostrar": { "web": "WEB" } }
+  ]
+}

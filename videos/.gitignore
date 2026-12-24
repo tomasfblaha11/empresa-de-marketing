@@ -1,0 +1,7 @@
+node_modules/
+reels/*/out/frames/
+reels/*/out/stills/
+reels/*/out/*.wav
+reels/*/out/hoja*.jpg
+reels/*/out/*.mp4
+reels/*/out/portada.jpg
