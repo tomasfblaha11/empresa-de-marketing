@@ -1,6 +1,7 @@
 // Renders the Ceibo Works social media kit with the website's font, colours and assets:
 // profile picture, Facebook cover, the feed posts (1080x1350, Instagram portrait) and stories (1080x1920).
 // Run from the repo root: node social/make-posts.mjs   → social/out/*.png
+// Only some: node social/make-posts.mjs es-   (names that start with "es-")
 // Captions live in social/captions.md. Keep both in sync when a post changes.
 
 import { createRequire } from 'node:module';
@@ -18,6 +19,7 @@ const shots = {
   paving: await img(`${A}/src/assets/examples/paving-mobile.jpg`),
   housecare: await img(`${A}/src/assets/examples/housecare-mobile.jpg`),
   rental: await img(`${A}/src/assets/examples/rental-mobile.jpg`),
+  inmobiliaria: await img(`${A}/src/assets/examples/inmobiliaria-mobile.jpg`),
   realestate: await img('social/shots/realestate-mobile.jpg'),
   realestateListing: await img('social/shots/realestate-listing.jpg'),
 };
@@ -199,6 +201,83 @@ const posts = [
 ];
 
 
+// Spanish posts (2026-12-24): the account now speaks to Argentina, Uruguay and Chile.
+// Captions: social/captions-es.md. Prices must match docs/precios.md.
+const onDark = brand.replace('class="brand"', 'class="brand" style="color:#fff"').replace('<svg', '<svg style="filter:brightness(0) invert(1)"');
+const bubble = (side, text) => `<div style="max-width:78%;align-self:${side === 'in' ? 'flex-start' : 'flex-end'};background:${side === 'in' ? '#fff' : '#d8f3dc'};color:var(--ink);padding:24px 30px;border-radius:26px;border-bottom-${side === 'in' ? 'left' : 'right'}-radius:6px;font-size:33px;line-height:1.32">${text}</div>`;
+const postsEs = [
+  ['es-01-hola', page(1080, 1350, `
+    <div class="pad">
+      ${brand}
+      <h1 style="margin-top:70px">Tu web y tu WhatsApp, <span class="red">atendiendo</span> aunque estés ocupado.</h1>
+      <div style="display:flex;gap:40px;align-items:flex-end;margin-top:auto">
+        <p class="lead" style="flex:1">Soy Tomas, de Entre Ríos. Armo webs y WhatsApp automático para negocios de Argentina, Uruguay y Chile.</p>
+        <img src="${ceibo}" style="width:330px;height:420px;object-fit:cover;object-position:50% 35%;border-radius:999px 999px 18px 18px">
+      </div>
+      <div style="height:40px"></div>${foot()}
+    </div><span class="credit">Foto: Bidgee, CC BY-SA 3.0</span>`)],
+  ['es-02-whatsapp', page(1080, 1350, `
+    <div class="pad" style="background:var(--river);color:#fff">
+      ${onDark}
+      <h2 style="margin-top:56px">Son las 23:40. Alguien quiere reservar.</h2>
+      <div style="display:flex;flex-direction:column;gap:22px;margin-top:52px">
+        ${bubble('in', 'Hola! Tienen lugar para 4 este finde?')}
+        ${bubble('out', '¡Hola! Para 4 tenemos la cabaña grande, con parrilla y cochera. ¿Te paso el precio?')}
+        ${bubble('in', 'Dale, y cómo llego?')}
+        ${bubble('out', 'Te mando el precio y la ubicación. ¿Me decís tu nombre? Le aviso a Laura y te confirma si hay lugar.')}
+      </div>
+      <p class="lead" style="margin-top:44px;color:#dfe9e2">Tu WhatsApp responde solo y a vos te llega el aviso.</p>
+      <div class="foot" style="color:#dfe9e2"><span>Ejemplo con datos ficticios · plan IA</span><span>@ceibo_works</span></div>
+    </div>`)],
+  ['es-03-como-funciona', page(1080, 1350, `
+    <div class="pad">
+      ${brand}
+      <h2 style="margin-top:80px">Cómo funciona</h2>
+      <div style="display:grid;gap:52px;margin-top:64px">
+        ${[['Me contás de tu negocio', 'Qué vendés y qué te preguntan siempre por WhatsApp.'], ['Te muestro una propuesta gratis', 'La web y las respuestas automáticas, antes de publicar nada.'], ['Lo publico y lo mantengo', 'Con tu dominio y tu número. Yo me ocupo de que funcione.']].map(([t, d], i) => `
+          <div style="display:grid;grid-template-columns:96px 1fr;gap:30px;align-items:start">
+            <div style="width:96px;height:96px;border-radius:50%;background:var(--ceibo);color:#fff;display:grid;place-items:center;font-size:46px;font-weight:650">${i + 1}</div>
+            <div><p style="font-size:44px;font-weight:640;line-height:1.15">${t}</p><p class="lead" style="margin-top:10px;font-size:32px">${d}</p></div>
+          </div>`).join('')}
+      </div>
+      ${foot('Si no te convence, no pagás nada.')}
+    </div>`)],
+  ['es-04-inmobiliaria', page(1080, 1350, `
+    <div class="pad" style="background:var(--paper2)">
+      ${brand}
+      <div style="display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;margin-top:60px;flex:1">
+        <div><span class="tag">Web de muestra</span><h2 style="margin-top:34px">Una web para tu inmobiliaria</h2>
+          <p class="lead" style="margin-top:30px">Buscador con filtros, una ficha por propiedad y un panel para cargarlas desde el celular.</p></div>
+        <div class="phone"><img src="${shots.inmobiliaria}"></div>
+      </div>
+      ${foot('Inmobiliaria ficticia · plan Business')}
+    </div>`)],
+  ['es-05-planes', page(1080, 1350, `
+    <div class="pad">
+      ${brand}
+      <h2 style="margin-top:56px">Tres planes, precios claros</h2>
+      <div style="display:grid;gap:26px;margin-top:44px">
+        ${[['Base', 'Web + WhatsApp con respuestas fijas', '50', '200'], ['IA', 'Web más completa + un asistente que conoce tu negocio', '90', '350'], ['Business', 'Panel para cargar tu stock + un asistente que lo consulta', '180', '900']].map(([n, d, m, s], i) => `
+          <div style="display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:34px 40px;border-radius:24px;background:#fff;border:${i === 1 ? '4px solid var(--ceibo)' : '2px solid #e2e5df'}">
+            <div><p style="font-size:46px;font-weight:650">${n}</p><p style="font-size:29px;line-height:1.3;color:var(--muted);margin-top:8px">${d}</p></div>
+            <div style="text-align:right"><p style="font-size:58px;font-weight:650;line-height:1;white-space:nowrap">US$ ${m}<span style="font-size:28px;color:var(--muted)"> /mes</span></p><p style="font-size:27px;color:var(--muted);margin-top:12px;white-space:nowrap">+ US$ ${s} al empezar</p></div>
+          </div>`).join('')}
+      </div>
+      <p style="font-size:27px;line-height:1.4;color:var(--muted);margin-top:34px">Precios para Argentina. Mínimo 3 meses (6 en Business), después mes a mes.</p>
+      ${foot('ceiboworks.com/es/ar')}
+    </div>`)],
+  ['es-06-ceibo', page(1080, 1350, `
+    <div style="height:100%;display:grid;grid-template-rows:620px 1fr">
+      <img src="${ceibo}" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%">
+      <div class="pad" style="padding-top:60px">
+        <span class="tag" style="align-self:flex-start">¿Por qué “Ceibo”?</span>
+        <p style="font-size:40px;line-height:1.35;margin-top:30px">El ceibo crece a orillas de los ríos de Entre Ríos, de donde soy. Firme, de raíces profundas y lleno de flores rojas. Así quiero que sea mi trabajo.</p>
+        <div style="margin-top:auto">${foot('Tomas Blaha, fundador')}</div>
+      </div>
+    </div><span class="credit">Foto: Bidgee, CC BY-SA 3.0</span>`)],
+];
+
+
 // Small round avatars (Gmail, WhatsApp): the flower must still read at 40px inside a circle.
 const avatar = (bg, petal, petalDark, stem) => page(1024, 1024, `<div style="height:100%;display:grid;place-items:center;background:${bg}">
   <svg viewBox="0 0 64 64" style="width:800px;height:800px;transform:translate(-62px,-6px)">
@@ -271,8 +350,10 @@ const stories = [
 ];
 
 await mkdir('social/out', { recursive: true });
-const browser = await chromium.launch();
-for (const [name, w, h, html] of [...posts.map(([n, html]) => [n, 1080, 1350, html]), ...stories.map(([n, html]) => [n, 1080, 1920, html]), ...extras]) {
+const only = process.argv[2]; // optional name prefix
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+for (const [name, w, h, html] of [...[...posts, ...postsEs].map(([n, html]) => [n, 1080, 1350, html]), ...stories.map(([n, html]) => [n, 1080, 1920, html]), ...extras]) {
+  if (only && !name.startsWith(only)) continue;
   const p = await browser.newPage({ viewport: { width: w, height: h } });
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);

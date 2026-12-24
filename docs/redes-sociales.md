@@ -1,5 +1,10 @@
 # Redes sociales con Metricool: cómo funciona
 
+> **Cambio del 24/12/2026 (decisión de Tomas):** Instagram y Facebook pasan a hablar solo en español, para
+> Argentina, Uruguay y Chile. A los países de habla inglesa se llega por mail o por conocidos. La publicación
+> "Now in Australia" quedó en borrador. Textos nuevos: `social/captions-es.md`. Lo que sigue sobre calendario
+> y reels en inglés es historial.
+
 ## Qué es Metricool
 
 Una herramienta para planificar, publicar y medir redes sociales. Lo que nos sirve:
