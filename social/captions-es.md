@@ -2,7 +2,7 @@
 
 La cuenta pasa a hablarle solo a Argentina, Uruguay y Chile. Imágenes: `social/out/es-*.png`, se regeneran con
 `node social/make-posts.mjs es-`. Precios: tienen que coincidir con `docs/precios.md`.
-**Estado: para aprobar. Nada programado todavía.**
+**Estado: aprobadas por Tomas y programadas en Metricool (Instagram y Facebook) el 24/12/2026.**
 
 ## Perfil (propuesto)
 
