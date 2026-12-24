@@ -75,10 +75,10 @@ export default async function build(times, dir) {
   const tap = (g, t, t0, x, y) => { const s = t - t0 + 0.12; if (s < 0 || s > 0.5) return; g.strokeStyle = `rgba(200,16,46,${1 - s * 2})`; g.lineWidth = 16; g.beginPath(); g.arc(x, y, 30 + s * 190, 0, 7); g.stroke(); g.fillStyle = `rgba(200,16,46,${0.45 * (1 - s * 2)})`; g.beginPath(); g.arc(x, y, 46, 0, 7); g.fill(); };
   // Capturas reales: imgA (inicio), imgB (día elegido), imgC (horario y datos de ejemplo cargados). Coordenadas en px de la web × 2.
   function site(g, w, h, t) {
-    const im = t < T4.tapDay ? imgA : t < T4.tapSlot ? imgB : imgC;
+    const im = t < T4.tapDay - 0.12 ? imgA : t < T4.tapSlot ? imgB : imgC;
     const y = track(t, [[T4.tapLink + 0.1, 1120], [T4.tapDay - 0.12, 1290], [T4.tapDay + 0.18, 1290], [T4.tapSlot - 0.2, 2840], [T4.tapSlot + 0.22, 2840], [T4.tapPay - 0.28, 4560], [99, 4560]]);
     g.drawImage(im, 0, y, 780, h, 0, 0, w, h); g.drawImage(imgA, 0, 0, 780, 122, 0, 0, w, 122);
-    tap(g, t, T4.tapDay, 640, 1978 - y); tap(g, t, T4.tapSlot, 342, 3692 - y); tap(g, t, T4.tapPay, 390, 5558 - y);
+    tap(g, t, T4.tapDay, 476, 1978 - y); tap(g, t, T4.tapSlot, 342, 3692 - y); tap(g, t, T4.tapPay, 390, 5558 - y);
   }
   // Panel: recreación con datos inventados, sin nombres.
   function panel(g, w, h, t) {
