@@ -28,7 +28,7 @@ El reel de ejemplo es `reels/01-la-manzana/`: copiá su estructura.
 
 `engine/cast.js` es la única fuente de cómo se ven. Para revisar un cambio: `node engine/render.mjs 00-fichas stills 0,1,2,3`.
 
-- **Tomás**: el bigote es su rasgo distintivo y se mueve cuando habla. Remera verde con flor de ceibo roja, siempre.
+- **Tomás**: el bigote es su rasgo distintivo: chico y fino, estilo surfer (pedido suyo del 24/12/2026), nunca grande. Se mueve apenas cuando habla. Remera verde con flor de ceibo roja, siempre.
 - **Papá**: pelo gris, chomba clara con cuello verde. Es quien sufre el problema y da el visto bueno. Tiene cerca una paleta de pádel.
 - **Gesto que se repite**: en el momento de la solución, Tomás clava un cubo rojo de ceibo y el problema se ordena.
 - **Frase que se repite**: "Esto se ordena."

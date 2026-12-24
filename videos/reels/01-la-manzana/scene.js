@@ -177,7 +177,7 @@ export default async function build(times, dir) {
     dust.group.position.set(0.5, 0.2, 1.1); dust.draw(t - slam); petals.group.position.set(0.4, 3.0, 1.5); petals.draw(t - ok);
     check.visible = t > ok; check.position.set(0.55, 2.75, 1.35); check.scale.setScalar(Math.max(0.01, back((t - ok) / 0.3))); check.rotation.y = -0.1 + (1 - easeOut((t - ok) / 0.4)) * 3;
     const wide = [0, 2.5, 13.4, -0.12, 2.0, 1, 40], chatK = [0.25, 2.9, 9.6, 0.28, 2.05, 1, 40], close = [0.42, 2.6, 8.3, 0.4, 2.05, 1, 40];
-    cam(t, [[S4.t0, [-0.9, 1.9, 8.2, -0.95, 1.7, 2, 40]], [slam - 0.1, [-0.7, 1.9, 8.4, -0.75, 1.75, 2, 40]], [slam + 0.45, wide], [T4.chat, wide], [T4.reply, chatK], [T4.tapLink, chatK], [T4.tapSlot - 0.1, close], [ok - 0.4, [0.42, 2.7, 7.5, 0.42, 2.2, 1, 40]], [ok + 0.1, wide], [S5.t0, [0, 2.5, 12.8, -0.12, 2.1, 1, 40]]], Math.abs(wobble(t - slam, 26, 6)) * 0.1 * (t > slam ? 1 : 0));
+    cam(t, [[S4.t0, [-1.35, 1.9, 9.4, -1.45, 1.75, 2, 40]], [slam - 0.1, [-1.2, 1.9, 9.6, -1.3, 1.8, 2, 40]], [slam + 0.45, wide], [T4.chat, wide], [T4.reply, chatK], [T4.tapLink, chatK], [T4.tapSlot - 0.1, close], [ok - 0.4, [0.42, 2.7, 7.5, 0.42, 2.2, 1, 40]], [ok + 0.1, wide], [S5.t0, [0, 2.5, 12.8, -0.12, 2.1, 1, 40]]], Math.abs(wobble(t - slam, 26, 6)) * 0.1 * (t > slam ? 1 : 0));
     stage.render(C, [0.55, 0.42, 0.6]);
   }
 

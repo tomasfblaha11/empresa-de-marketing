@@ -5,7 +5,7 @@ import { Vox, clamp, lerp, rng } from './vox.js';
 export const S = 0.08; // size of one cube of a character
 export const TOMAS = {
   name: 'Tomás', skin: '#eeb58d', skinDark: '#d99a72', hair: '#3a2418', brow: '#2b1a11', hairStyle: 'swoop',
-  moustache: '#2b1a11', // rasgo distintivo: siempre presente
+  moustache: '#4a2e1c', // rasgo distintivo: siempre presente, chico y fino (estilo surfer), nunca grande
   shirt: '#2f8a4c', shirtDark: '#24703d', flower: true, pants: '#2b3a5c', shoes: '#f2f0ea', sole: '#c9c6bd',
 };
 export const PADRE = {
@@ -52,14 +52,15 @@ export function makePerson(o) {
   }
   neck.add(M(h, [-0.5, -0.5, -0.5])); neck.position.y = 11 * S; body.add(neck);
   if (o.moustache) {
-    const m = new Vox().art(['...######...', '.##########.', '####....####', '##........##'], { '#': o.moustache }, -6, 0, 1, 1).art(['..######..', '.########.'], { '#': o.moustache }, -5, 2, 2, 1);
-    neck.moustache = M(m, [-0.5, 3, 0.5]); neck.moustache.position.set(0, 3.5 * S, 6 * S); neck.add(neck.moustache);
+    // chico y fino, estilo surfer: cubitos de medio tamaño, apenas más ancho que la nariz
+    const m = new Vox().art(['..####.####..', '######.######'], { '#': o.moustache }, -6, 0, 0, 1);
+    neck.moustache = m.mesh(S / 2, { pivot: [0, 0.5, -0.5], jitter: 0.05 }); neck.moustache.position.set(0, 3.1 * S, 6 * S); neck.add(neck.moustache);
   }
   const part = (v, x, y, z) => { const g = M(v, [-0.5, 0, 0], { shadow: false, jitter: 0 }); g.position.set(x * S, y * S, z * S); neck.add(g); return g; };
   const eye = () => new Vox().art(['ko', 'kk', 'kk'], { k: '#1b1412', o: '#ffffff' }, -1, -1, 0);
   neck.eyes = [part(eye(), -3, 7, 5.6), part(eye(), 3, 7, 5.6)];
   neck.brows = [-3.5, 3.5].map((x) => part(new Vox().box(-2, 0, 0, 1, 0, 0, o.brow), x, 10, 5.95));
-  neck.mouth = part(new Vox().box(-2, 0, 0, 1, 0, 0, '#8c3b34'), 0, o.moustache ? 0.4 : 1.6, 5.6);
+  neck.mouth = part(new Vox().box(-2, 0, 0, 1, 0, 0, '#8c3b34'), 0, o.moustache ? 1 : 1.6, 5.6);
 
   neck.smile = o.moustache ? null : part(new Vox().set(-3, 0, 0, '#8c3b34').set(2, 0, 0, '#8c3b34'), 0, 2.6, 5.6);
 
@@ -77,6 +78,8 @@ export function makePerson(o) {
     l.box(-2, -8, -2, 2, 0, 2, (x, y) => (y < -7 ? o.sole : y < -5 ? o.shoes : o.shorts && y < -3 ? o.skin : o.pants)).box(-2, -8, 3, 2, -7, 4, (x, y) => (y < -7 ? o.sole : o.shoes));
     g.add(M(l, [0, 0.5, 0])); g.position.set(side * 3 * S, 0, 0); body.add(g); return g;
   });
+
+  if (o.moustache) { neck.smile = new Vox().set(-4, 0, 0, '#8c3b34').set(4, 0, 0, '#8c3b34').mesh(S / 2, { shadow: false, jitter: 0 }); neck.smile.position.set(0, 1.5 * S, 5.85 * S); neck.add(neck.smile); }
 
   const p = { root, body, neck, arms, legs, spec: o, seed: rng([...o.name].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) | 0)() * 10 };
   if (o.name === 'extra') p.seed = o.seed ?? 1;
@@ -111,9 +114,9 @@ export function pose(p, t, o = {}) {
   p.neck.eyes.forEach((e) => e.scale.set(wide, blink * wide, 1));
   p.neck.brows.forEach((b, i) => { b.position.y = (10 + (o.lift ?? 0) + breathe * 4) * S; b.rotation.z = (i ? -1 : 1) * -brows * 0.35; });
   const chat = talk * (0.5 + 0.5 * Math.sin(t * 34)) * (0.6 + 0.4 * Math.sin(t * 13 + 1));
-  p.neck.mouth.scale.set(1 + 0.3 * (o.happy ?? 0), 1 + chat * 2.2, 1);
+  if (p.neck.moustache) p.neck.mouth.scale.set(0.7 + 0.15 * (o.happy ?? 0), 0.65 + chat * 0.75, 1); else p.neck.mouth.scale.set(1 + 0.3 * (o.happy ?? 0), 1 + chat * 2.2, 1);
   if (p.neck.smile) p.neck.smile.visible = (o.happy ?? 0) > 0.4;
-  if (p.neck.moustache) { p.neck.moustache.position.y = (3.5 + chat * 0.7 + (o.happy ?? 0) * 0.25) * S; p.neck.moustache.rotation.z = talk * Math.sin(t * 21) * 0.05; p.neck.moustache.scale.x = 1 + (o.happy ?? 0) * 0.06; }
+  if (p.neck.moustache) { p.neck.moustache.position.y = (3.1 + chat * 0.35 + (o.happy ?? 0) * 0.12) * S; p.neck.moustache.rotation.z = talk * Math.sin(t * 21) * 0.05; p.neck.moustache.scale.x = 1 + (o.happy ?? 0) * 0.06; }
 }
 export const mixPose = (a, b, k) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((n) => {
   const none = n === 'wide' ? 1 : 0, x = a[n] ?? (Array.isArray(b[n]) ? b[n] : none), y = b[n] ?? (Array.isArray(a[n]) ? a[n] : none);

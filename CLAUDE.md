@@ -108,7 +108,7 @@ Ver `agencia/README.md`.
 ## Videos
 
 Los reels en animación 3D de cubos viven en `videos/` y los hace el subagente `editor-de-videos` con la skill
-`reels-voxel` (`.claude/`). Personajes fijos: Tomás (bigote, remera verde con flor de ceibo) y su papá, definidos en
+`reels-voxel` (`.claude/`). Personajes fijos: Tomás (bigote chico y fino, remera verde con flor de ceibo) y su papá, definidos en
 `videos/engine/cast.js`. Ver `videos/README.md`.
 
 ## Convenciones

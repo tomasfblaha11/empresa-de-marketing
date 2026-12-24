@@ -15,7 +15,7 @@ export default function build() {
     render(t) {
       const r = turns[Math.floor(t) % 4];
       pose(a, 1, { at: [-1, 0, 0], turn: r, happy: 0.6 }); pose(b, 1, { at: [1, 0, 0], turn: r, happy: 0.6 });
-      stage.look([0, 1.9, 9.6], [0, 1.45, 0], 34); stage.render(scene, [0.5, 0.5, 0]);
+      stage.look([0, 1.9, 11.4], [0, 1.45, 0], 34); stage.render(scene, [0.5, 0.5, 0]);
     },
     overlay() {},
   };
