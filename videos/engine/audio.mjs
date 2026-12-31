@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const reel = process.argv[2], dir = `reels/${reel}`, SR = 44100, TAU = Math.PI * 2;
 const times = JSON.parse(await readFile(`${dir}/tiempos.json`, 'utf8')), N = Math.ceil(times.dur * SR);
-const at = (word, n = 0) => { const w = times.words.filter((q) => q.w.replace(/[.,:]/g, '').toLowerCase() === word.toLowerCase())[n]; if (!w) throw new Error('No está la palabra: ' + word); return w.t0; };
+const at = (word, n = 0) => { const w = times.words.filter((q) => q.w.replace(/[.,:¿?¡!]/g, '').toLowerCase() === word.toLowerCase())[n]; if (!w) throw new Error('No está la palabra: ' + word); return w.t0; };
 const { default: plan } = await import(pathToFileURL(`${process.cwd()}/${dir}/sonidos.js`));
 const { efectos, musica } = plan(times, at);
 let seed = 7; const noise = () => { seed = (seed * 1664525 + 1013904223) | 0; return seed / 2147483648; };

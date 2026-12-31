@@ -16,6 +16,12 @@ Pasos y comandos: `.claude/skills/reels-voxel/SKILL.md`.
 | # | Tema | Estado |
 |---|---|---|
 | 01 | La historia de La Manzana (español) | Primera versión, para revisar. No publicar sin el ok del papá de Tomás |
+| 02 | TURNOS: reservas de La Manzana | Para el 5/1, a revisar. Necesita el ok del papá |
+| 03 | CASA: inmobiliaria | Para el 7/1, a revisar |
+| 04 | GYM: gimnasio | Para el 9/1, a revisar |
+| 05 | PLANES: precios para Argentina | Para el 12/1, a revisar. Revisar precios antes de publicar |
+| 06 | CABAÑA: reservas directas | Para el 14/1, a revisar |
+| 07 | PRESUPUESTO: oficios | Para el 16/1, a revisar |
 
 ## De dónde sale cada cosa
 
@@ -26,6 +32,9 @@ Pasos y comandos: `.claude/skills/reels-voxel/SKILL.md`.
 | Voz "Juan" de ElevenLabs | Según el plan de la cuenta | El uso comercial necesita un plan pago |
 | Efectos y música | Propios | Se generan por código en `engine/audio.mjs` |
 | Capturas de lamanzana.website | Del negocio | Con datos de ejemplo |
+| Capturas de Ribera Propiedades y Tacurú | Propias | Demos de `template-inmobiliaria/` y `template-gimnasio/`, negocios ficticios |
+| Foto del departamento (reel 03) | CC BY 3.0, Anastasiya Lvova | Crédito en el video; ponerlo también en el texto |
+| Foto del lago (reel 06) | CC0 | Sin crédito obligatorio |
 
 Se revisaron dos proyectos de terceros y no se instaló ninguno. De
 [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) (MIT) se tomaron ideas de método:

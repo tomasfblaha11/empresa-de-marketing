@@ -1,0 +1,88 @@
+{
+ "titulo": "La clase de prueba de las 7",
+ "palabra": "GYM",
+ "fuente": "https://claude.ai/artifact/MHw9h8G2C2iKFoPe9cB7BV",
+ "voz": {
+  "id": "VvYiNBPylZtUh8Bf6u8l",
+  "nombre": "Juan (ElevenLabs, es-AR). Reemplazar por la voz clonada de Tomás cuando exista",
+  "modelo": "eleven_multilingual_v2",
+  "ajustes": {
+   "stability": 0.38,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 1.04
+  }
+ },
+ "inicio": 0.02,
+ "cola": 1.3,
+ "escenas": [
+  {
+   "id": "gancho",
+   "pausa": 0.3,
+   "texto": "En enero todos quieren arrancar el gimnasio. El que contesta primero se queda con el alumno.",
+   "fuerte": [
+    "enero",
+    "gimnasio.",
+    "primero",
+    "alumno."
+   ]
+  },
+  {
+   "id": "ocupado",
+   "pausa": 0.3,
+   "texto": "Son las diez de la noche, te preguntan precios y horarios, y vos estás dando clase.",
+   "fuerte": [
+    "diez",
+    "precios",
+    "horarios,",
+    "clase."
+   ]
+  },
+  {
+   "id": "web",
+   "pausa": 0.25,
+   "texto": "Con tu web, ven la grilla de clases y los planes con precio, sin preguntar.",
+   "fuerte": [
+    "web,",
+    "grilla",
+    "planes",
+    "precio,"
+   ]
+  },
+  {
+   "id": "chat",
+   "pausa": 0.3,
+   "texto": "Y el WhatsApp les reserva la clase de prueba: funcional, lunes a las siete.",
+   "fuerte": [
+    "WhatsApp",
+    "prueba:",
+    "funcional,",
+    "siete."
+   ]
+  },
+  {
+   "id": "lunes",
+   "pausa": 0.35,
+   "texto": "El domingo a la noche les manda el recordatorio. Y el lunes, a entrenar.",
+   "fuerte": [
+    "recordatorio.",
+    "entrenar."
+   ]
+  },
+  {
+   "id": "cierre",
+   "pausa": 0,
+   "texto": "Esto se ordena. Eso hacemos en Ceibo Works. Comentá gym y te muestro cómo quedaría con tus clases.",
+   "fuerte": [
+    "ordena.",
+    "Ceibo",
+    "Works.",
+    "GYM"
+   ],
+   "mostrar": {
+    "gym": "GYM"
+   }
+  }
+ ]
+}

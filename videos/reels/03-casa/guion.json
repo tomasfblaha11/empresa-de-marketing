@@ -1,0 +1,87 @@
+{
+ "titulo": "La consulta de las 23:40",
+ "palabra": "CASA",
+ "fuente": "https://claude.ai/artifact/MHw9h8G2C2iKFoPe9cB7BV",
+ "voz": {
+  "id": "VvYiNBPylZtUh8Bf6u8l",
+  "nombre": "Juan (ElevenLabs, es-AR). Reemplazar por la voz clonada de Tomás cuando exista",
+  "modelo": "eleven_multilingual_v2",
+  "ajustes": {
+   "stability": 0.38,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 1.04
+  }
+ },
+ "inicio": 0.02,
+ "cola": 1.3,
+ "escenas": [
+  {
+   "id": "gancho",
+   "pausa": 0.3,
+   "texto": "Son las 23:40 y te escriben por un depto. ¿Quién contesta?",
+   "fuerte": [
+    "23:40",
+    "depto.",
+    "contesta?"
+   ]
+  },
+  {
+   "id": "cerrado",
+   "pausa": 0.3,
+   "texto": "La oficina está cerrada. Y si nadie responde, esa pareja le escribe a otra inmobiliaria.",
+   "fuerte": [
+    "cerrada.",
+    "nadie",
+    "otra"
+   ]
+  },
+  {
+   "id": "web",
+   "pausa": 0.25,
+   "texto": "Con una web con buscador, eligen barrio y precio, y encuentran el depto solos.",
+   "fuerte": [
+    "buscador,",
+    "barrio",
+    "precio,",
+    "solos."
+   ]
+  },
+  {
+   "id": "chat",
+   "pausa": 0.3,
+   "texto": "Y el WhatsApp les manda la ficha en el momento, y les ofrece una visita: sábado a las diez.",
+   "fuerte": [
+    "WhatsApp",
+    "ficha",
+    "visita:",
+    "diez."
+   ]
+  },
+  {
+   "id": "agenda",
+   "pausa": 0.35,
+   "texto": "A la mañana abrís la oficina, y la visita ya está en la agenda.",
+   "fuerte": [
+    "mañana",
+    "visita",
+    "agenda."
+   ]
+  },
+  {
+   "id": "cierre",
+   "pausa": 0,
+   "texto": "Esto se ordena. Eso hacemos en Ceibo Works. Comentá casa y te muestro cómo quedaría con tus propiedades.",
+   "fuerte": [
+    "ordena.",
+    "Ceibo",
+    "Works.",
+    "CASA"
+   ],
+   "mostrar": {
+    "casa": "CASA"
+   }
+  }
+ ]
+}

@@ -49,3 +49,32 @@ export function drawLabel(g, l, t) {
   tag(g, -w / 2 + 4, -h / 2 + 8, w, h, 'rgba(10,14,20,.4)'); tag(g, -w / 2, -h / 2, w, h, l.color ?? INK);
   g.fillStyle = l.ink ?? '#fff'; g.fillText(l.text, 0, size * 0.05); g.restore();
 }
+
+// Gancho: la frase entera en pantalla desde el cuadro 0, con cada palabra marcada en rojo cuando se dice.
+// Se parte en páginas en cada punto o signo de pregunta. big: tamaño de las páginas cortas.
+export function hookPages(words) {
+  const pages = [[]]; words.forEach((w) => { pages.at(-1).push(w); if (/[.?!]$/.test(w.w)) pages.push([]); });
+  return pages.filter((p) => p.length);
+}
+export function drawHook(g, pages, t, end, { y = 250, big = 190 } = {}) {
+  const i = Math.max(0, pages.findLastIndex((p) => t >= p[0].t0 - 0.12)), p = pages[i]; if (t >= end) return;
+  const short = p.length <= 3; let size = short ? big : 84, lines;
+  const clean = (w) => w.w.replace(/[.,]$/, ''), pad = size * 0.18, gap = size * 0.13, width = (w) => g.measureText(clean(w)).width + pad * 2;
+  for (;;) {
+    g.font = `700 ${size}px ${FONT}`; lines = [[]]; let x = 0;
+    for (const w of p) { const q = width(w); if (x && x + q > 900) { lines.push([]); x = 0; } lines.at(-1).push([w, q]); x += q + gap; }
+    if (Math.max(...lines.map((l) => l.reduce((a, [, q]) => a + q + gap, -gap))) <= 930 || size < 50) break; size *= 0.93;
+  }
+  const h = size * 1.24, pop = i ? 0.6 + 0.4 * back((t - p[0].t0 + 0.12) / 0.22) : 1 + 0.05 * Math.exp(-t * 7);
+  g.save(); g.translate(540, y); g.scale(pop, pop); g.textBaseline = 'middle'; g.textAlign = 'center';
+  lines.forEach((l, r) => {
+    let x = -l.reduce((a, [, q]) => a + q + gap, -gap) / 2;
+    for (const [w, q] of l) {
+      const said = t >= w.t0 - 0.03, now = said && t < w.t1 + 0.05, red = said && (w.f || now), b = now ? 1.06 : 1;
+      g.save(); g.translate(x + q / 2, h / 2 + r * (h + gap)); g.scale(b, b);
+      tag(g, -q / 2 + 6, -h / 2 + 10, q, h, 'rgba(10,14,20,.5)', 9); tag(g, -q / 2, -h / 2, q, h, red ? RED : PAPER, 9);
+      g.fillStyle = red ? '#fff' : INK; g.font = `700 ${size}px ${FONT}`; g.fillText(clean(w), 0, size * 0.04); g.restore(); x += q + gap;
+    }
+  });
+  g.restore();
+}

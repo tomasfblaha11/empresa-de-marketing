@@ -6,7 +6,8 @@ description: Hace reels verticales (1080x1920) en animación 3D de cubos con los
 # Reels voxel
 
 Todo está en `videos/` y todos los comandos se corren desde ahí. La primera vez en una sesión: `npm ci --ignore-scripts`.
-El reel de ejemplo es `reels/01-la-manzana/`: copiá su estructura.
+El modelo para copiar es `reels/03-casa/`: usa `engine/kit.js` (gancho, celular gigante, chat, cierre) y `engine/sets.js`
+(lugares y objetos). El 01 es anterior al kit y tiene todo escrito a mano.
 
 ## Pasos
 
@@ -17,9 +18,10 @@ El reel de ejemplo es `reels/01-la-manzana/`: copiá su estructura.
 3. **Escena** → `scene.js`: una función por escena. Todo entra con `at('palabra')`, nunca con segundos escritos a mano,
    así si cambia la voz el video se acomoda solo.
 4. **Sonidos** → `sonidos.js`, con las mismas palabras. `node engine/audio.mjs <reel>`.
+   Lo que se repite está en `engine/cues.js`.
 5. **Fotos** → `node engine/render.mjs <reel> stills 0,2.9,6.5,…` y mirar `out/hoja.jpg`. Al menos 3 por escena, y las
    dudosas en grande (`out/stills/`). Corregir y repetir.
-6. **Render** → `node engine/render.mjs <reel> full` de fondo (en la nube, unos 10 a 20 minutos para 42 s). Se saltea lo ya
+6. **Render** → `node engine/render.mjs <reel> full` de fondo (en la nube, unos 10 a 20 minutos para 42 s; `PAGES` = páginas en paralelo, y no más de 4 en total). Se saltea lo ya
    hecho: si cambia un tramo, borrar solo esos cuadros de `out/frames/` (cuadro = segundo × 30).
 7. **Armado y control** → `node engine/encode.mjs <reel> <segundo de portada>` y `node engine/check.mjs <reel>`.
    Todo tiene que dar OK. Mirar `out/hoja-final.jpg`.
@@ -47,10 +49,18 @@ izquierda de la pantalla). Alcance: unas 1,0 unidades desde el hombro. `mixPose(
 - Cada escena esconde lo que no usa (`hide(...)`): los decorados se comparten.
 - Una luz muy fuerte (`glow` > 1.5) quema los colores; las pantallas van con `light` cerca de 0.86.
 
+## El gancho (los primeros 3 segundos)
+
+- Entre 67 y 89% de la gente pasa los reels ahí (dato de Tomás, diciembre 2026). Es lo primero que se diseña y se revisa.
+- La frase ENTERA se lee desde el cuadro 0, y cada palabra se pone roja cuando se dice (`film(...)` del kit lo hace solo).
+- El cuadro 0 ya cuenta el problema con la imagen, sin sonido: alguien haciendo algo, en movimiento. Mirarlo siempre en grande.
+- 6 escenas y de 32 a 42 s. Cierre fijo: "Esto se ordena." + "Eso hacemos en Ceibo Works." + "Comentá PALABRA y te muestro…".
+
 ## Reglas de contenido
 
 - No inventar cifras, testimonios ni datos. Las webs reales se muestran con capturas reales y datos de ejemplo
-  (ver `engine/capture-lamanzana.mjs`: nunca envía el formulario). Lo recreado se avisa a Tomás.
+  (ver `engine/capture-lamanzana.mjs`: nunca envía el formulario; `engine/capture-demos.mjs` para las demos de inmobiliaria y gimnasio).
+  Demos y chats llevan el rótulo "datos de ejemplo" (`k.demo`). Si la foto pide crédito, va en el video y en el texto. Lo recreado se avisa a Tomás.
 - Nada de nombres ni teléfonos de clientes. Personas y negocios reales, solo con su ok antes de publicar.
 - Estilo propio: sin texturas, logos ni personajes de Minecraft, Roblox u otros.
 - Al publicar, marcar "contenido generado con IA" (voz). Publicar es tarea de `/cm`, con el ok de Tomás.
